@@ -241,13 +241,15 @@ html body>footer{background:var(--esc),var(--grafite);box-shadow:var(--chapa)}
 .fer #abas{display:flex;gap:17px;overflow-x:auto;padding:12px 18px 15px;scrollbar-width:none}.fer #abas a{flex:none;margin:0;display:flex;align-items:center;min-height:46px;padding:8px 16px;font-size:17px;--c:#2f74ee}.fer #abas a:first-child{--c:#9aa6b4}.fer #abas a[aria-current]{--c:#ffb32e}
 .fer>main{flex:1;min-height:0;padding:0;margin:0;max-width:none}.fer iframe{display:block;width:100%;height:100%;border:0}
 @media(min-width:900px){.fer #abas{justify-content:center}}
+/* aviso de versão nova */
+html body>.mm-nova{--c:#ffb32e;display:block;margin:14px auto;min-height:54px;padding:10px 22px;font-size:18px;cursor:pointer}@media print{.mm-nova{display:none!important}}
 
 }
 </style></head><body>
 <header><div class="w"><a href="#">Manual do ministro</a><button id="menos" aria-label="Diminuir a letra">A−</button><button id="mais" aria-label="Aumentar a letra">A+</button></div><nav id="abas" aria-label="Ferramentas do pastor"></nav></header>
 <main id="tela"></main>
 <footer><div class="w"><p>Textos bíblicos: Bíblia Livre, <a href="https://creativecommons.org/licenses/by/3.0/br/">CC BY 3.0 BR</a>, com pequenas correções de digitação e sem os títulos dos salmos. Siga também o estatuto da sua igreja e o regimento da sua convenção.</p><p data-versao></p></div></footer>
-<script src="manual-dentro.js?v=18" data-v="18" data-d="24/12/2026"></script>
+<script src="manual-dentro.js?v=19" data-v="19" data-d="24/12/2026"></script>
 <script>
 // [nome, grupo, preparo[], passos[[título, texto]]]   "FALA:" = palavras do ministro
 const CERIMONIAS = [
@@ -1075,7 +1077,6 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const mem={get(k){try{return localStorage.getItem('mm-'+k)}catch{return null}},set(k,v){try{localStorage.setItem('mm-'+k,v)}catch{}}};
 const GRUPOS=[['Ordenanças','O que Jesus mandou fazer.'],['Família','Do noivado às bodas.'],['Consolo','Doença, luto e visitas.'],['Igreja','Vida dos membros.'],['Ministério','Obreiros e líderes.'],['Templo','Obra e casa de oração.'],['Cultos','Roteiros para cada reunião.'],['Datas especiais','O calendário da igreja.'],['Documentos','Cartas com a logo e a assinatura, em PDF.'],['Textos bíblicos','Versículos já separados.'],['Doutrina','A base da nossa fé.']];
-const SOLAS=[['Sola Scriptura','Somente a Escritura'],['Sola Fide','Somente a fé'],['Sola Gratia','Somente a graça'],['Solus Christus','Somente Cristo'],['Soli Deo Gloria','Glória somente a Deus']];
 const FERR=[['pedidos-oracao.html','Pedidos de oração','Anote, ore e registre as respostas.'],['visitas-pastorais.html','Visitas e aconselhamento','Quem visitar e quando.'],['gerador-esboco.html','Gerador de esboço','Do texto bíblico ao esboço.'],['biblia-explicada.html','Bíblia explicada','Livros, capítulos e versículos.'],['curiosidades.html','Curiosidades da Bíblia','Pergunte o que quiser e conheça os 66 livros.'],['conselhos.html','Ajuda e conselhos para o pregador','Memória, oratória, postura e calma no púlpito.']];
 // cada ferramenta abre como aba, dentro desta página
 const ABAS=[['gerador','gerador-esboco.html','Esboço'],['conselhos','conselhos.html','Conselhos'],['biblia','biblia-explicada.html','Bíblia explicada'],['curiosidades','curiosidades.html','Curiosidades'],['oracao','pedidos-oracao.html','Oração'],['visitas','visitas-pastorais.html','Visitas']];
@@ -1116,7 +1117,7 @@ async function instalar(){if(pedido){const p=pedido;pedido=null;p.prompt();await
  const dentroDeApp=/; wv\)|FBAN|FBAV|Instagram|WhatsApp/.test(navigator.userAgent);
  $('como').innerHTML=IOS?'<ol><li>Abra esta página no Safari.</li><li>Toque no botão Compartilhar.</li><li>Toque em "Adicionar à Tela de Início".</li></ol>':'<ol>'+(dentroDeApp?'<li>Abra esta página no Chrome.</li>':'')+'<li>Toque nos três pontinhos, no alto do Chrome.</li><li>Toque em "Instalar app" ou "Adicionar à tela inicial".</li><li>Confirme em "Instalar".</li></ol>'}
 function inicio(){
- $('tela').innerHTML='<section class="capa"><div class="w"><div class="texto"><h1>Manual do ministro</h1><p>'+CERIMONIAS.length+' roteiros de cerimônias, cultos, versículos e documentos.</p><p class="versao">'+versao+'</p>'+(podeInst()?'<p><button class="bt" id="inst">Instalar no celular</button></p><div id="como" role="status"></div>':'')+'<label class="busca">O que você vai celebrar?<input type="search" id="q" placeholder="Casamento, ceia, funeral..." autocomplete="off"></label></div></div></section><section class="solas" aria-label="Os cinco solas da Reforma Protestante"><ul class="w">'+SOLAS.map(x=>'<li><b lang="la">'+x[0]+'</b><span>'+x[1]+'</span></li>').join('')+'</ul></section><div class="w"><section class="ferr"><h2>Ferramentas do pastor</h2><div>'+FERR.map(f=>'<a href="'+link(f[0])+'"><b>'+f[1]+'</b>'+f[2]+'</a>').join('')+'</div></section><div class="filtro" id="filtro" role="group" aria-label="Escolher o assunto"><button data-g="">Tudo</button>'+GRUPOS.map(g=>'<button data-g="'+g[0]+'">'+g[0]+'</button>').join('')+'</div><div id="lista"></div></div>';
+ $('tela').innerHTML='<section class="capa"><div class="w"><div class="texto"><h1>Manual do ministro</h1><p>'+CERIMONIAS.length+' roteiros de cerimônias, cultos, versículos e documentos.</p><p class="versao">'+versao+'</p>'+(podeInst()?'<p><button class="bt" id="inst">Instalar no celular</button></p><div id="como" role="status"></div>':'')+'<label class="busca">O que você vai celebrar?<input type="search" id="q" placeholder="Casamento, ceia, funeral..." autocomplete="off"></label></div></div></section><div class="w"><section class="ferr"><h2>Ferramentas do pastor</h2><div>'+FERR.map(f=>'<a href="'+link(f[0])+'"><b>'+f[1]+'</b>'+f[2]+'</a>').join('')+'</div></section><div class="filtro" id="filtro" role="group" aria-label="Escolher o assunto"><button data-g="">Tudo</button>'+GRUPOS.map(g=>'<button data-g="'+g[0]+'">'+g[0]+'</button>').join('')+'</div><div id="lista"></div></div>';
  if($('inst'))$('inst').onclick=instalar;
  $('q').value=termo;$('q').oninput=e=>{termo=e.target.value;grupo='';listar()};
  $('filtro').onclick=e=>{const b=e.target.closest('button');if(b){grupo=b.dataset.g;termo=$('q').value='';listar()}};listar()}
