@@ -1,0 +1,13 @@
+/* Visual das ferramentas do Manual do ministro: branco, azul e amarelo, sempre claro */
+:root,:root:not([data-theme="light"]){color-scheme:light;--bg:#fff;--card:#fff;--line:#c9d6ec;--tx:#14213d;--mu:#4b5a78;--in:#f4f8ff;--br:#0f4fc4;--on:#fff;--ok:#1d7a45;--ruim:#b3261e;--am:#8a5a00;--fg:#14213d;--ca:#fff;--ac:#0f4fc4;--ln:#c9d6ec;--n1:#fff0b8;--n2:#eaf2ff}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html body{margin:0;padding:0 0 90px;max-width:none;background:#fff;color:var(--tx);font:18px/1.55 Figtree,'Segoe UI',Arial,sans-serif}
+button,input,select,textarea{font-family:inherit!important}
+:focus-visible{outline:3px solid #ffc928;outline-offset:2px;box-shadow:0 0 0 2px #0a2f7a}
+.mm-topo{display:block;margin:0 0 28px;background:#0f4fc4;color:#fff}
+.mm-topo div{max-width:900px;margin:auto;padding:16px 20px 28px}
+.mm-topo a{display:inline-block;padding:10px 0;color:#fff;font-weight:600}
+.mm-topo h1{margin:6px 0;font-size:clamp(30px,6vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.015em}
+.mm-topo p{margin:0;font-size:18px}
+.mm-corpo{max-width:900px;margin:auto;padding:0 20px}
+@media print{.mm-topo{display:none!important}html body{padding:0}.mm-corpo{padding:0;max-width:none}}
