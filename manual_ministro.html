@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manual do Ministro</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d0f15);--ink:light-dark(#2a1118,#f7e9e6);--soft:light-dark(#fbeae4,#331a24);--wine:light-dark(#7a1534,#5d1029);--link:light-dark(#8f1a3e,#ff9f8f);--line:light-dark(#e3c5bd,#5a3340);--mut:light-dark(#6a4850,#d3b1b0);--mark:light-dark(#ffd37a,#8a4b12);--sea:light-dark(#b9dfe6,#17424d);--land:light-dark(#f3dfb8,#5b4a33);--ok:light-dark(#246b3a,#8fd9a0);font-size:var(--fs,18px)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:125px}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 'Alegreya Sans',Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Alegreya,Georgia,serif;line-height:1.1;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(2rem,6vw,2.9rem)}h2{font-size:clamp(1.7rem,5vw,2.3rem)}h3{font-size:1.3rem}
+p{margin:0 0 .8em;max-width:68ch}
+button,input,select{font:inherit;color:inherit;font-size:max(1rem,16px)}
+button{cursor:pointer}
+main a{color:var(--link);font-weight:500;padding-block:8px}
+:focus-visible{outline:3px solid #e8743b;outline-offset:2px}
+header{background:var(--wine);color:#fff;position:sticky;top:0;z-index:5}
+.top{display:flex;align-items:center;gap:8px;padding:8px max(16px,4vw)}
+.top a{color:#fff;text-decoration:none;font:700 1.25rem Alegreya,Georgia,serif;margin-right:auto}
+.top button{background:none;border:1px solid #ffffff88;color:#fff;border-radius:8px;min-width:46px;height:44px;font-weight:700}
+.in{max-width:1080px;margin:auto;padding:28px 16px 64px}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:0 32px}
+.menu a{display:block;padding:16px 0;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
+.menu b{display:block;font:700 1.35rem Alegreya,Georgia,serif;color:var(--link)}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;align-items:end}
+.row label{flex:1 1 150px;font-weight:500}.row .big{flex:3 1 280px}
+input[type=search],select{display:block;width:100%;height:48px;border:2px solid var(--line);border-radius:8px;background:var(--bg);padding:0 12px}
+.chk{display:flex;gap:8px;align-items:center;min-height:44px;margin-bottom:12px}.chk input{width:22px;height:22px;accent-color:#8f1a3e}
+.btn{background:var(--wine);color:#fff;border:0;border-radius:8px;min-height:48px;padding:8px 18px;font-weight:700}
+.alt{background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:6px 14px}
+.alt[aria-pressed=true]{background:var(--wine);color:#fff}
+.ref{background:none;border:0;padding:2px 1px;color:var(--link);font-weight:700;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.v{padding:12px 0;border-bottom:1px solid var(--line);max-width:72ch}.v p{margin:0}
+mark{background:var(--mark);color:inherit;border-radius:3px}
+blockquote.b{margin:.5em 0 1em;padding:14px 16px;background:var(--soft);border-radius:8px;font:500 1.15rem/1.5 Alegreya,Georgia,serif;max-width:68ch}
+.fala{font-size:1.12rem;font-weight:500}.fala b{color:var(--link)}
+details{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:13px 0;font-weight:700;font-size:1.1rem}
+dt{font:700 1.25rem Alegreya,Georgia,serif;margin-top:16px}dd{margin:2px 0 0;padding-bottom:14px;border-bottom:1px solid var(--line);max-width:72ch}dl{margin:0}
+.letra{margin:28px 0 .2em;color:var(--link)}.seg{display:block;margin-top:4px;padding:6px 10px;background:var(--soft);border-radius:6px;color:var(--mut)}.pts{font-size:1.15rem;font-weight:500}#man p,#apo p{overflow-wrap:anywhere}[hidden]{display:none!important}button:disabled{opacity:.45}.cal{list-style:none;padding:0;margin:0}.cal li{display:flex;flex-wrap:wrap;gap:2px 14px;padding:12px 8px;border-bottom:1px solid var(--line)}.cal b{width:8.5em;color:var(--link)}.cal span{flex:1 1 11em}.cal small{color:var(--mut);font-size:.9rem}.cal .px{background:var(--soft);font-weight:700}
+.passo{margin:0 0 24px}.passo h3{color:var(--link);margin-bottom:.3em}
+.lst{margin:0 0 20px;padding-left:1.2em;max-width:70ch}.lst li{margin-bottom:.5em}
+.ok{color:var(--ok);font-weight:700}.mut{color:var(--mut)}
+footer{background:var(--wine);color:#fff;padding:20px 16px;font-size:.95rem}footer p{max-width:1048px;margin:auto}footer a{color:#fff}
+.passo p{white-space:normal}.acoes{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+@media print{header,footer,.acoes,.volta{display:none}.in{padding:0}body{background:#fff;color:#000}}
+</style></head><body>
+<header><div class="top"><a href="#">Manual do Ministro</a><button id="menos" aria-label="Diminuir a letra">A−</button><button id="mais" aria-label="Aumentar a letra">A+</button></div></header>
+<main><div class="in" id="man"></div></main>
+<footer><p>Textos bíblicos: Bíblia Livre, <a href="https://creativecommons.org/licenses/by/3.0/br/">CC BY 3.0 BR</a>.</p></footer>
+<script>
+// [nome, grupo, preparo[], passos[[título, texto]]]   "FALA:" = palavras do ministro
+const CERIMONIAS = [
+['Santa Ceia','Ordenanças',['Pão e suco de uva (ou vinho, conforme o costume da igreja), já preparados e cobertos.','Bandejas, cálices e toalha limpa.','Diáconos avisados e com as mãos limpas.'],[
+['Abertura','Hino e oração.'],
+['Leitura','[[1Co 11.23-26]]'],
+['Exame pessoal','FALA: Amados irmãos, este é um momento santo. Cada um examine a si mesmo diante de Deus. Se há pecado, confesse agora. O Senhor é fiel para perdoar.\n[[1Co 11.28]]\nMomento de oração em silêncio.'],
+['O pão','FALA: Senhor, nós te agradecemos por este pão, que representa o corpo de Jesus, dado por nós. Abençoa cada irmão que dele vai participar. Em nome de Jesus, amém.\nOs diáconos servem o pão.\nFALA: Jesus disse: "Isto é o meu corpo". Comamos todos em memória dele.'],
+['O cálice','FALA: Senhor, nós te agradecemos por este cálice, que representa o sangue da nova aliança, derramado para perdão dos pecados. Em nome de Jesus, amém.\nOs diáconos servem o cálice.\nFALA: Bebamos todos, lembrando a morte do Senhor, até que ele venha.'],
+['Encerramento','Hino de gratidão, comunhão entre os irmãos e bênção.\n[[2Co 13.14]]']]],
+['Batismo nas águas','Ordenanças',['Candidatos ensinados na doutrina e com testemunho de fé.','Roupas adequadas, toalhas e lugar para se trocar.','Dois obreiros para ajudar na água.','Cuidar da profundidade e dar apoio a idosos e doentes.'],[
+['Abertura','Hino e oração.'],
+['Leitura','[[Mt 28.18-20]]\n[[Rm 6.3-4]]'],
+['Palavra breve','FALA: O batismo não salva. É o testemunho público de quem já foi salvo. Descer às águas mostra a morte para o pecado. Subir mostra a nova vida com Cristo.'],
+['Perguntas aos candidatos','FALA: Você crê que Jesus Cristo é o Filho de Deus e o seu único Salvador?\nResposta: Creio.\nFALA: Você se arrependeu dos seus pecados e deseja viver em novidade de vida?\nResposta: Sim.\nFALA: Promete, com a ajuda de Deus, servir ao Senhor com fidelidade até o fim?\nResposta: Prometo.'],
+['O batismo','FALA: Irmão(ã) ________, conforme a sua confissão de fé, eu te batizo em nome do Pai, e do Filho, e do Espírito Santo. Amém.\nO candidato é imerso uma vez.'],
+['Encerramento','Oração pelos batizados, entrega dos certificados, hino e bênção.']]],
+['Apresentação de crianças','Família',['Anotar o nome da criança e dos pais.','Preparar o certificado.','Explicar aos pais: é apresentação, não é batismo.'],[
+['Chamada','Os pais vêm à frente com a criança.'],
+['Leitura','[[Mc 10.13-16]]\n[[Lc 2.22]]'],
+['Palavra aos pais','FALA: Os filhos são herança do Senhor. Hoje vocês fazem como José e Maria: trazem o seu filho para apresentar a Deus.\n[[Sl 127.3]]'],
+['Compromisso','FALA: Vocês prometem criar esta criança no caminho do Senhor, com amor, oração e bom exemplo?\nPais: Prometemos.\nFALA: Igreja, vocês prometem orar e ajudar esta família?\nIgreja: Prometemos.'],
+['Oração','O ministro toma a criança nos braços, ou põe a mão sobre ela.\nFALA: Senhor, nós te apresentamos ________. Guarda a sua vida, dá saúde e sabedoria. Que cedo conheça Jesus como Salvador. Abençoa seus pais e seu lar. Em nome de Jesus, amém.'],
+['Bênção','[[Nm 6.24-26]]\nEntrega do certificado.']]],
+['Casamento','Família',['Conversar antes com o casal (aconselhamento).','Para ter efeito civil, os noivos fazem a habilitação no cartório. A certidão vale 90 dias.','Depois da cerimônia, o registro deve ser feito no cartório em até 90 dias. Confirme os papéis com o cartório local.','Conferir alianças, padrinhos, músicas e nomes completos.'],[
+['Entrada','Noivo, padrinhos e, por fim, a noiva. A igreja fica de pé.'],
+['Abertura','FALA: Irmãos e amigos, estamos aqui na presença de Deus para unir ________ e ________ em santo matrimônio. O casamento foi criado por Deus e deve ser honrado por todos.\nOração.'],
+['Leitura','[[Gn 2.18]]\n[[Gn 2.24]]\n[[1Co 13.4-7]]\n[[Ef 5.25]]'],
+['Palavra aos noivos','Mensagem de cinco a dez minutos: amor, respeito, perdão e Cristo no centro do lar.\n[[Ec 4.12]]'],
+['Consentimento','FALA: ________, é de livre vontade que você recebe ________ como sua esposa?\nNoivo: Sim.\nFALA: ________, é de livre vontade que você recebe ________ como seu esposo?\nNoiva: Sim.'],
+['Votos','Cada um repete:\nFALA: Eu, ________, recebo você, ________, e prometo ser fiel, amar e respeitar você, na alegria e na tristeza, na saúde e na doença, todos os dias da nossa vida.'],
+['Alianças','FALA: A aliança não tem começo nem fim. Assim deve ser o amor de vocês.\nCada um diz: Receba esta aliança como sinal do meu amor e da minha fidelidade.'],
+['Declaração','Os noivos se ajoelham para a oração. Depois, de pé:\nFALA: Diante de Deus e destas testemunhas, eu os declaro marido e mulher, em nome do Pai, e do Filho, e do Espírito Santo. O que Deus uniu, ninguém separe.\n[[Mt 19.6]]'],
+['Encerramento','Cumprimento dos noivos, assinaturas, bênção e saída.\n[[Nm 6.24-26]]']]],
+['Bodas de prata ou de ouro','Família',['Prata: 25 anos. Ouro: 50 anos.','Convidar filhos e netos para participar.'],[
+['Entrada do casal','Com filhos e netos. Hino de gratidão.'],
+['Leitura','[[Sl 128.1-6]]\n[[1Sm 7.12]]'],
+['Palavra','FALA: Até aqui o Senhor ajudou vocês. Este casal é um testemunho vivo da fidelidade de Deus.'],
+['Renovação dos votos','FALA: ________ e ________, depois destes anos, desejam renovar diante de Deus o compromisso de amor?\nCasal: Sim, com a graça de Deus.'],
+['Oração e bênção','Impor as mãos sobre o casal e orar com a família em volta.']]],
+['Aniversário e 15 anos','Família',['Combinar a ordem com a família.'],[
+['Abertura','Hino e oração de gratidão.'],
+['Leitura','[[Sl 90.12]]\nPara jovens: [[1Tm 4.12]]\n[[Ec 12.1]]'],
+['Palavra','Mensagem curta: gratidão pelo passado, entrega do futuro a Deus.'],
+['Oração','FALA: Senhor, obrigado pela vida de ________. Dá saúde, sabedoria e um coração fiel a ti. Em nome de Jesus, amém.'],
+['Encerramento','Parabéns e bênção.']]],
+['Dedicação de casa','Família',['Chegar no horário e ser breve.'],[
+['Saudação','FALA: Paz seja nesta casa!\n[[Lc 10.5]]'],
+['Leitura','[[Js 24.15]]\n[[Sl 127.1]]'],
+['Palavra','A casa que tem Jesus tem fundamento.\n[[Mt 7.24-25]]'],
+['Oração','FALA: Senhor, consagramos esta casa a ti. Que aqui haja paz, saúde, pão e a tua presença. Guarda a entrada e a saída desta família. Em nome de Jesus, amém.'],
+['Bênção','[[Sl 121.7-8]]']]],
+['Culto fúnebre','Consolo',['Ouvir a família e respeitar a dor.','Ser breve: cerca de 20 a 30 minutos.','Confirmar o nome da pessoa e a ordem com a família.','Não julgar o destino eterno de ninguém. Anunciar a esperança em Cristo.'],[
+['Abertura','FALA: Estamos aqui para agradecer a Deus pela vida de ________ e buscar no Senhor o consolo para a família.\nOração.'],
+['Leitura','[[Sl 23.1-6]]\n[[Jo 11.25-26]]'],
+['Hino','Um hino de esperança, escolhido pela família.'],
+['Palavra de consolo','FALA: A saudade dói, mas não estamos sós. Jesus também chorou diante do túmulo de um amigo. E ele venceu a morte.\n[[1Ts 4.13-14]]\n[[Ap 21.4]]'],
+['Homenagem','Uma ou duas palavras da família, se desejarem.'],
+['Oração','FALA: Deus de toda consolação, abraça esta família. Dá força para hoje e esperança para amanhã. Em nome de Jesus, amém.']]],
+['Sepultamento','Consolo',['Cerimônia bem curta, de cinco a dez minutos.','Falar alto e devagar.'],[
+['Leitura','[[Jo 14.1-3]]\n[[1Co 15.51-55]]'],
+['Entrega','FALA: O pó volta à terra, e o espírito volta a Deus, que o deu. Entregamos este corpo à terra, confiando no Senhor Jesus, que é a ressurreição e a vida.\n[[Ec 12.7]]'],
+['Oração e bênção','Orar pela família.\n[[2Co 13.14]]\nDepois, visitar a família nas semanas seguintes.']]],
+['Unção dos enfermos','Consolo',['Azeite de oliva em um frasco pequeno.','Pedir licença ao doente ou à família.','Orientar a pessoa a continuar com o médico e os remédios.'],[
+['Leitura','[[Tg 5.14-15]]\n[[Is 53.4-5]]'],
+['Palavra de fé','FALA: Quem cura é o Senhor Jesus. O azeite é um sinal da presença do Espírito Santo.'],
+['Unção','Tocar a testa com um pouco de azeite.\nFALA: Irmão(ã) ________, eu te unjo com óleo em nome do Senhor Jesus. Senhor, estende a tua mão e cura, conforme a tua vontade. Dá alívio, paz e força. Em nome de Jesus, amém.'],
+['Encerramento','Ação de graças e uma palavra de ânimo.\n[[Sl 103.2-3]]']]],
+['Visita ao hospital','Consolo',['Respeitar o horário e as regras do hospital.','Lavar as mãos antes e depois.','Ficar de cinco a dez minutos. Falar baixo.','Não ir se estiver doente.'],[
+['Chegada','Cumprimentar com calma e ouvir mais do que falar.'],
+['Leitura curta','[[Sl 46.1]]\n[[Is 41.10]]'],
+['Oração','Breve e em voz baixa.'],
+['Santa Ceia ao enfermo','Se ele pedir e puder engolir, confirmar com a enfermagem. Ler [[1Co 11.23-26]] orar e servir.']]],
+['Recebimento de membros','Igreja',['Conferir batismo, carta de mudança ou aclamação, conforme o estatuto da igreja.'],[
+['Apresentação','Chamar os novos membros pelo nome.'],
+['Leitura','[[Ef 2.19]]\n[[At 2.42]]'],
+['Compromisso','FALA: Prometem viver conforme a Palavra de Deus, amar os irmãos e cooperar com esta igreja?\nResposta: Prometemos.\nFALA: Igreja, vocês os recebem com amor?\nIgreja: Recebemos.'],
+['Boas-vindas','Estender a mão da comunhão e orar.\nFALA: Sejam bem-vindos à família de Deus!']]],
+['Reconciliação','Igreja',['Conversar antes, em particular, com amor e sigilo.'],[
+['Leitura','[[Lc 15.22-24]]\n[[Gl 6.1]]'],
+['Palavra','FALA: Há alegria no céu quando alguém volta. O Pai recebe você de braços abertos, e a igreja também.'],
+['Oração','A pessoa ora entregando a vida a Cristo. A igreja ora por ela.'],
+['Acolhida','Abraço dos irmãos. Indicar alguém para acompanhar.']]],
+['Consagração de diáconos','Ministério',['Candidatos provados e aprovados pela igreja.','Azeite para a unção, se for costume.'],[
+['Leitura','[[At 6.3-6]]\n[[1Tm 3.8-13]]'],
+['Compromisso','FALA: Aceitam servir a Deus e à igreja com humildade, honestidade e fidelidade?\nResposta: Sim, com a ajuda de Deus.'],
+['Imposição de mãos','Os candidatos se ajoelham. O ministério impõe as mãos.\nFALA: Senhor, nós separamos estes irmãos para o diaconato. Enche-os do Espírito Santo, de fé e de sabedoria. Em nome de Jesus, amém.'],
+['Palavra final','[[Mc 10.45]]\nEntrega de certificados e cumprimentos.']]],
+['Ordenação de presbítero ou pastor','Ministério',['Seguir o estatuto e a aprovação da convenção.','Presença de ministros já ordenados.'],[
+['Apresentação','Um ministro apresenta o candidato e sua família.'],
+['Leitura','[[1Tm 3.1-7]]\n[[1Pe 5.2-4]]\n[[2Tm 4.1-5]]'],
+['Perguntas','FALA: Você crê que foi chamado por Deus para este ministério?\nResposta: Creio.\nFALA: Promete pregar a Palavra, cuidar do rebanho e viver de modo digno?\nResposta: Prometo, com a graça de Deus.'],
+['Unção e imposição de mãos','FALA: Em nome do Senhor Jesus, nós te separamos para o santo ministério. Senhor, dá graça, coragem e amor pelas almas. Derrama a tua unção. Amém.'],
+['Entrega da Bíblia','FALA: Receba este livro. Pregue-o, viva-o e guarde-o.\nPalavra breve do novo ministro e bênção.']]],
+['Posse de pastor','Ministério',['Combinar a ordem com a liderança e a convenção.','Preparar a ata.'],[
+['Abertura','Hino, oração e leitura da ata ou da nomeação.'],
+['Leitura','[[Jr 3.15]]\n[[Hb 13.17]]'],
+['Compromisso do pastor','FALA: Aceita cuidar desta igreja com amor, oração e ensino da Palavra?\nPastor: Aceito, com a ajuda do Senhor.'],
+['Compromisso da igreja','FALA: Igreja, promete orar, honrar e cooperar com o seu pastor?\nIgreja: Prometemos.'],
+['Oração de posse','Ministério e família do pastor à frente, com imposição de mãos. Palavra do novo pastor e bênção.']]],
+['Envio de missionários','Ministério',['Apresentar o campo e as necessidades.'],[
+['Leitura','[[At 13.2-3]]\n[[Is 6.8]]'],
+['Compromisso','FALA: Igreja, vocês prometem sustentar este irmão com oração e ofertas?\nIgreja: Prometemos.'],
+['Oração de envio','Imposição de mãos.\nFALA: Senhor da seara, vai à frente, guarda no caminho e dá muito fruto. Em nome de Jesus, amém.']]],
+['Pedra fundamental','Templo',['Preparar a pedra ou caixa com Bíblia, ata e lista de membros.','Convidar autoridades e vizinhos.'],[
+['Abertura','Hino e oração no terreno.'],
+['Leitura','[[Ed 3.10-11]]\n[[1Co 3.10-11]]'],
+['Palavra','Cristo é o único fundamento da igreja.'],
+['Colocação da pedra','FALA: Em nome do Pai, e do Filho, e do Espírito Santo, lançamos esta pedra. Que neste lugar se levante uma casa de oração para a glória de Deus.'],
+['Encerramento','Oração pelos trabalhadores da obra, assinatura da ata e bênção.']]],
+['Dedicação de templo','Templo',['Fita, chaves, Bíblia e autoridades convidadas.','Conferir alvará e segurança do prédio.'],[
+['Abertura das portas','Oração e corte da fita.\n[[Sl 100.4]]'],
+['Entrada','A igreja entra cantando.'],
+['Leitura','[[1Rs 8.27-30]]\n[[2Cr 7.14-16]]'],
+['Mensagem','A glória maior não está nas paredes, mas na presença de Deus.'],
+['Ato de dedicação','FALA: Para a adoração a Deus.\nIgreja: Dedicamos este templo.\nFALA: Para a pregação da Palavra.\nIgreja: Dedicamos este templo.\nFALA: Para a salvação das almas e o consolo dos aflitos.\nIgreja: Dedicamos este templo.'],
+['Oração de dedicação','Todos de pé ou ajoelhados. Hino, agradecimentos e bênção.']]],
+['Culto público','Cultos',['Chegar cedo e orar antes.','Duração média: uma hora e meia a duas horas.'],[
+['Oração inicial','De cinco a dez minutos.'],
+['Louvor','Hinos da harpa ou cânticos com a igreja.'],
+['Leitura bíblica','A igreja de pé.\n[[Sl 122.1]]'],
+['Testemunhos e participações','Poucos e breves.'],
+['Dízimos e ofertas','[[2Co 9.7]]\nOração pelas ofertas.'],
+['Pregação','De trinta a quarenta minutos.'],
+['Apelo e oração','Salvação, cura e batismo no Espírito Santo.'],
+['Avisos e bênção','Saudar os visitantes.\n[[2Co 13.14]]']]],
+['Culto de oração','Cultos',['Recolher os pedidos em papel.'],[
+['Hino e leitura','[[Jr 33.3]]\n[[Mt 18.19-20]]'],
+['Palavra breve','No máximo dez minutos.'],
+['Oração por blocos','Gratidão. Perdão. Família. Enfermos. Igreja e missões. Autoridades e nação.\n[[1Tm 2.1-2]]'],
+['Oração pelos presentes','Imposição de mãos com respeito.'],
+['Encerramento','Testemunhos de respostas e bênção.']]],
+['Culto de ensino e Escola Bíblica','Cultos',['Estudar o tema antes.','Levar perguntas para a turma.'],[
+['Abertura','Oração e um hino.'],
+['Leitura do texto','[[Ne 8.8]]'],
+['Ensino','Explicar em palavras simples, com exemplos.'],
+['Perguntas','Deixar todos participarem.'],
+['Aplicação','O que vamos fazer nesta semana? Oração final.']]],
+['Vigília','Cultos',['Dividir em horas e escolher responsáveis.','Cuidar do som, por respeito aos vizinhos.','Oferecer água e café. Idosos e doentes podem sair antes.'],[
+['Primeira hora','Louvor e adoração.'],
+['Segunda hora','Palavra e arrependimento.\n[[Mt 26.41]]'],
+['Terceira hora','Intercessão pelas famílias e pela igreja.'],
+['Última parte','Busca do Espírito Santo, gratidão e bênção.\n[[At 16.25]]']]],
+['Culto de missões','Cultos',['Mapas, bandeiras e notícias do campo.'],[
+['Abertura','Hino missionário e oração.'],
+['Leitura','[[Mc 16.15]]\n[[Rm 10.14-15]]'],
+['Notícias do campo','Relato curto ou vídeo.'],
+['Mensagem e desafio','Orar, contribuir e ir.'],
+['Oferta missionária','Oração pelos missionários, pelo nome.']]],
+['Culto de Ano Novo','Datas especiais',['Começar por volta das 22 horas.'],[
+['Gratidão','Testemunhos do ano que passou.\n[[Sl 103.1-2]]'],
+['Palavra','[[Lm 3.22-23]]\n[[Fp 3.13-14]]'],
+['Meia-noite','A igreja de joelhos, em oração.'],
+['Entrada do ano','FALA: Senhor, este ano é teu. Vai à nossa frente. Em nome de Jesus, amém.\nAbraços e bênção.']]],
+['Páscoa e Natal','Datas especiais',['Ensaiar cânticos e participações das crianças.'],[
+['Páscoa','[[Mt 28.5-6]]\n[[1Co 15.20]]\nTema: a cruz e o túmulo vazio. Pode incluir a Santa Ceia.'],
+['Natal','[[Is 9.6]]\n[[Lc 2.10-11]]\nTema: Deus veio morar conosco. Boa ocasião para convidar vizinhos.'],
+['Encerramento','Apelo para salvação, oração e bênção.']]]
+];
+CERIMONIAS.push(
+['Noivado','Família',['Conversar antes com o casal e com os pais.'],[
+['Abertura','Oração e boas-vindas às famílias.'],['Leitura','[[Pv 3.5-6]]\n[[Am 3.3]]'],
+['Palavra','FALA: O noivado é tempo de conhecer, planejar e guardar a pureza. Coloquem Cristo no centro.'],
+['Alianças','FALA: Vocês prometem honrar um ao outro e buscar a vontade de Deus até o casamento?\nNoivos: Prometemos.'],
+['Oração','FALA: Senhor, guia ________ e ________. Dá sabedoria, respeito e paz. Em nome de Jesus, amém.']]],
+['Culto no lar','Família',['Duração: 20 a 30 minutos.'],[
+['Início','Um cântico conhecido e oração.'],['Leitura','[[Dt 6.6-7]]'],['Conversa','O que este texto ensina para a nossa família?'],['Pedidos','Cada um fala um pedido. Todos oram.'],['Bênção','[[Sl 128.1-4]]']]],
+['Bênção da gestante','Família',['Pedir licença antes de impor as mãos. De preferência, que as irmãs e o marido o façam.'],[
+['Leitura','[[Sl 139.13-16]]'],['Oração','FALA: Senhor, tu formas esta vida. Guarda a mãe e o bebê, dá uma boa gestação e um parto em paz. Em nome de Jesus, amém.'],['Bênção','[[Nm 6.24-26]]']]],
+['Acolhida de filho adotivo','Família',['Falar com a família sobre o que pode ser dito.'],[
+['Leitura','[[Ef 1.5]]\n[[Sl 68.5-6]]'],['Palavra','FALA: Todos nós fomos adotados por Deus. Hoje celebramos o amor que acolhe.'],['Compromisso','FALA: Vocês prometem amar e criar ________ no caminho do Senhor?\nPais: Prometemos.'],['Oração','Família reunida, com imposição de mãos e bênção.']]],
+['Formatura','Família',['Chamar os formandos pelo nome.'],[
+['Leitura','[[Pv 2.6]]\n[[Cl 3.23-24]]'],['Palavra','FALA: O estudo é uma bênção. Use o que aprendeu para servir a Deus e às pessoas.'],['Oração','FALA: Senhor, obrigado por esta vitória. Abre portas e dá sabedoria a ________. Em nome de Jesus, amém.']]],
+['Dedicação de comércio ou empresa','Família',['Ser breve, para não atrapalhar o trabalho.'],[
+['Leitura','[[Pv 16.3]]\n[[Dt 8.18]]'],['Palavra','Trabalho honesto honra a Deus.\n[[Pv 11.1]]'],['Oração','FALA: Senhor, consagramos este trabalho a ti. Dá honestidade, clientes, proteção e sustento às famílias. Em nome de Jesus, amém.']]],
+['Dedicação de veículo','Família',['Lembrar o motorista de dirigir com prudência.'],[
+['Leitura','[[Sl 121.8]]'],['Oração','FALA: Senhor, obrigado por este veículo. Guarda quem dirige e quem viaja. Que ele sirva para o bem. Em nome de Jesus, amém.']]],
+['Homenagem aos idosos','Família',['Lugar confortável, perto e sem escadas.'],[
+['Leitura','[[Is 46.4]]\n[[Sl 92.12-15]]'],['Palavra','FALA: Os cabelos brancos são coroa de honra. Obrigado por sua fé e exemplo.'],['Oração','Os jovens oram pelos idosos.'],['Encerramento','Uma lembrança, um abraço e bênção.']]],
+['Funeral de criança','Consolo',['Falar pouco e com ternura.','Nunca dizer que "Deus quis levar" nem procurar culpados.'],[
+['Abertura','FALA: Não temos todas as respostas. Mas temos o abraço do Pai. Jesus ama as crianças.'],['Leitura','[[Mc 10.14-16]]\n[[2Sm 12.23]]\n[[Is 40.11]]'],['Oração','FALA: Pai, recebe ________ em teus braços. Segura estes pais quando faltarem as forças. Em nome de Jesus, amém.'],['Depois','Visitar a família toda semana, no começo.']]],
+['Funeral de quem não era membro','Consolo',['Respeitar a crença da família.','Não falar do destino da pessoa. Falar da esperança em Cristo aos vivos.'],[
+['Abertura','FALA: Obrigado por nos receberem. Viemos chorar com vocês.'],['Leitura','[[Sl 46.1]]\n[[Mt 11.28]]'],['Palavra','Deus está perto dos que sofrem.\n[[Sl 34.18]]'],['Oração','Pela família, pelo nome.']]],
+['Culto em memória','Consolo',['Combinar com a família. Pode ser no sétimo dia, em um mês ou um ano.','Não se ora pelo falecido, mas pela família.'],[
+['Gratidão','Testemunhos curtos sobre a vida de ________.'],['Leitura','[[Sl 90.1-2]]\n[[Ap 14.13]]'],['Palavra','A esperança do reencontro em Cristo.'],['Oração','Consolo para a família e bênção.']]],
+['Visita ao enlutado','Consolo',['Chegar com calma. A presença vale mais que as palavras.'],[
+['Ouvir','Deixar a pessoa falar e chorar.\n[[Rm 12.15]]'],['Leitura','[[2Co 1.3-4]]'],['Oração','Curta. Perguntar do que a família precisa: comida, documentos ou companhia.']]],
+['Visita ao presídio','Consolo',['Fazer o cadastro e seguir as regras da unidade.','Ir em grupo. Não levar nem trazer recados ou objetos.'],[
+['Leitura','[[Mt 25.36]]\n[[Lc 4.18]]'],['Palavra','Mensagem curta sobre perdão e recomeço.\n[[2Co 5.17]]'],['Oração e apelo','Orar também pelas famílias.']]],
+['Visita ao lar de idosos','Consolo',['Combinar com a direção. Falar alto e devagar.'],[
+['Louvor','Hinos antigos e conhecidos.'],['Leitura','[[Sl 71.17-18]]'],['Oração','Um por um, pelo nome, pegando na mão.']]],
+['Oração por libertação','Consolo',['Fazer com pessoas maduras e com testemunhas. Nunca sozinho.','Nada de gritos, força física ou humilhação.','Problemas de saúde mental precisam de médico. Não mandar parar remédio.'],[
+['Leitura','[[Lc 10.19-20]]\n[[Tg 4.7]]'],['Conversa','A pessoa deseja entregar a vida a Jesus? Há algo a confessar ou perdoar?'],['Oração','FALA: Em nome de Jesus, declaramos que ________ pertence a Deus. Todo mal, saia. Senhor, enche esta vida do teu Espírito e da tua paz. Amém.'],['Cuidado','[[Jo 8.36]]\nAcompanhar com discipulado, oração e, se preciso, tratamento.']]],
+['Ação de graças','Igreja',['Combinar quem dará testemunho.'],[
+['Abertura','[[Sl 107.1]]\nHinos de gratidão.'],['Testemunho','Breve: antes, o que Deus fez, e agora.'],['Palavra','[[Lc 17.15-18]]'],['Oração','Gratidão, sem pressa de pedir.']]],
+['Lava-pés','Igreja',['Bacias, água morna e toalhas limpas.','Homens com homens e mulheres com mulheres. Só quem quiser.'],[
+['Leitura','[[Jo 13.12-15]]'],['Palavra','FALA: Jesus é Senhor e lavou pés. Quem quer ser grande, sirva.'],['Ato','Em silêncio ou com hino suave. Depois, um ora pelo outro.'],['Encerramento','Abraço e bênção.']]],
+['Busca do batismo no Espírito Santo','Igreja',['Explicar com calma, sem forçar e sem ensinar palavras.'],[
+['Leitura','[[Lc 11.13]]\n[[At 1.8]]\n[[At 2.4]]'],['Palavra','FALA: É um presente do Pai. Não se compra nem se merece. Peça, creia e adore.'],['Oração','Louvor e adoração. O ministério ora com imposição de mãos.\n[[At 19.6]]'],['Orientação','Quem ainda não recebeu continue buscando, sem culpa. Deus é bom.']]],
+['Acolhida do novo convertido','Igreja',['Ficha com nome e telefone. Um irmão para acompanhar.'],[
+['Oração de entrega','FALA: Repita comigo: Senhor Jesus, eu creio que o Senhor morreu e ressuscitou por mim. Perdoa os meus pecados. Entra na minha vida. Eu te recebo como meu Salvador. Amém.\n[[Rm 10.9]]'],['Boas-vindas','[[Lc 15.10]]\nEntregar uma Bíblia ou um evangelho.'],['Próximos passos','Contato em 24 horas. Visita na semana. Classe de discipulado e, depois, batismo.']]],
+['Assembleia de membros','Igreja',['Convocar no prazo do estatuto, com a pauta.','Conferir o quórum. Escolher secretário.'],[
+['Abertura','Oração e leitura.\n[[1Co 14.40]]'],['Trabalhos','Ler a ata anterior. Tratar um assunto por vez. Dar a palavra com ordem.'],['Votação','Contar e anotar os votos.'],['Encerramento','Ler ou aprovar a ata, assinar e orar.']]],
+['Disciplina na igreja','Igreja',['O alvo é restaurar, nunca humilhar.','Ouvir os dois lados. Guardar sigilo. Seguir o estatuto.'],[
+['Passos de Jesus','[[Mt 18.15-17]]'],['Atitude','[[Gl 6.1]]'],['Durante o tempo','Visitar, orar e acompanhar.'],['Restauração','Quando houver arrependimento, receber de volta com amor.\n[[2Co 2.7-8]]']]],
+['Despedida de membro que muda','Igreja',['Preparar a carta de mudança (veja Documentos).'],[
+['Leitura','[[At 20.32]]'],['Palavra','Gratidão pelo serviço prestado.'],['Oração','FALA: Senhor, vai com esta família. Dá uma boa igreja, amigos e trabalho. Em nome de Jesus, amém.']]],
+['Consagração de evangelista ou missionária','Ministério',['Candidatos aprovados pelo ministério, conforme o estatuto.'],[
+['Leitura','[[2Tm 4.5]]\n[[Rm 10.14-15]]'],['Compromisso','FALA: Você promete anunciar Jesus com fidelidade e viver o que prega?\nResposta: Prometo, com a ajuda de Deus.'],['Imposição de mãos','FALA: Senhor, separamos ________ para a obra. Dá ousadia, amor pelas almas e unção. Em nome de Jesus, amém.'],['Encerramento','Entrega do certificado e palavra breve.']]],
+['Posse de líderes e professores','Ministério',['Lista de nomes e funções.'],[
+['Leitura','[[Rm 12.6-8]]\n[[1Pe 4.10-11]]'],['Compromisso','FALA: Aceitam servir com alegria, pontualidade e união?\nResposta: Aceitamos.\nFALA: Igreja, prometem apoiar?\nIgreja: Prometemos.'],['Oração','Imposição de mãos e bênção.']]],
+['Jubilação de pastor','Ministério',['Homenagem com fotos e família presente.'],[
+['Leitura','[[2Tm 4.7-8]]\n[[Hb 6.10]]'],['Gratidão','Palavra da igreja, do ministério e da família.'],['Oração','FALA: Senhor, obrigado por este servo. Dá saúde, descanso e muitos frutos. Em nome de Jesus, amém.'],['Encerramento','Palavra do pastor, placa e bênção.']]],
+['Aniversário da igreja','Templo',['Resumo da história, fotos e convite às igrejas irmãs.'],[
+['Abertura','[[Sl 126.3]]\nHinos de gratidão.'],['História','Lembrar os pioneiros, pelo nome.'],['Mensagem','[[Mt 16.18]]'],['Consagração','Oração pelos próximos anos.']]],
+['Abertura de congregação','Templo',['Conferir contrato, alvará e segurança.'],[
+['Leitura','[[Is 54.2]]\n[[At 16.13-15]]'],['Apresentação','Apresentar o dirigente e a equipe.'],['Oração','Pelo bairro, pelas casas e pelos obreiros.'],['Mensagem','Evangelística, com apelo.']]],
+['Consagração de instrumentos e do louvor','Templo',['Músicos e equipe de som presentes.'],[
+['Leitura','[[Sl 150.1-6]]\n[[1Cr 25.1]]'],['Palavra','O instrumento mais importante é o coração.'],['Oração','FALA: Senhor, consagramos estes instrumentos e estas vidas ao teu louvor. Em nome de Jesus, amém.']]],
+['Culto de jovens','Cultos',['Dar tarefas aos próprios jovens.'],[
+['Abertura','Louvor e dinâmica curta.'],['Leitura','[[1Tm 4.12]]'],['Palavra','Até 25 minutos, com exemplos do dia a dia.'],['Oração','Em duplas. Depois, comunhão com lanche.']]],
+['Círculo de oração e culto de mulheres','Cultos',['Dirigente, recepção e cuidado com as crianças.'],[
+['Abertura','Hino e oração.'],['Leitura','[[Pv 31.30]]\n[[Lc 1.45]]'],['Clamor','Família, filhos, enfermos e igreja.'],['Palavra e testemunhos','Breves. Encerrar com bênção.']]],
+['Culto de homens','Cultos',['Pode ser em um café da manhã.'],[
+['Leitura','[[1Co 16.13-14]]\n[[Js 24.15]]'],['Palavra','Pai presente, marido fiel, homem de oração.'],['Oração','Cada um ora pelo irmão ao lado.']]],
+['Culto infantil','Cultos',['Sempre dois adultos na sala. Autorização dos pais para fotos.'],[
+['Início','Cânticos com gestos.'],['História','Uma história da Bíblia, com figuras. Dez minutos.'],['Versículo','[[Mc 10.14]]\nRepetir juntos.'],['Atividade','Desenho ou brincadeira ligada à história. Oração final.']]],
+['Culto evangelístico ao ar livre','Cultos',['Pedir autorização à prefeitura. Cuidar do som e do trânsito.'],[
+['Louvor','Três cânticos alegres.'],['Testemunho','De três minutos.'],['Mensagem','Dez a quinze minutos.\n[[Jo 3.16]]'],['Apelo','Orar com quem decidir e anotar o contato. Entregar folhetos.']]],
+['Culto da família','Cultos',['Famílias sentadas juntas.'],[
+['Leitura','[[Js 24.15]]\n[[Sl 128.1-4]]'],['Palavra','Perdão e diálogo dentro de casa.\n[[Cl 3.13]]'],['Oração','Famílias de mãos dadas. Lembrar com carinho quem veio só.']]],
+['Dia da Bíblia','Datas especiais',['No Brasil, é comemorado no segundo domingo de dezembro.'],[
+['Entrada da Bíblia','Todos de pé.'],['Leitura','[[Sl 119.105]]\n[[2Tm 3.16-17]]'],['Desafio','Ler a Bíblia toda no ano: cerca de três capítulos por dia.']]],
+['Dia das Mães','Datas especiais',['Segundo domingo de maio. Lembrar as enlutadas e as que sonham em ser mães.'],[
+['Leitura','[[Pv 31.28-30]]\n[[2Tm 1.5]]'],['Homenagem','Participação das crianças.'],['Oração','FALA: Senhor, abençoa cada mãe. Consola as que choram. Em nome de Jesus, amém.']]],
+['Dia dos Pais','Datas especiais',['Segundo domingo de agosto.'],[
+['Leitura','[[Sl 103.13]]\n[[Ef 6.4]]'],['Palavra','O Pai do céu é o nosso modelo.'],['Oração','Os filhos oram pelos pais.']]],
+['Sexta-feira da Paixão','Datas especiais',['Ambiente simples e reverente.'],[
+['Leitura','[[Is 53.3-6]]\n[[Lc 23.33-34]]\n[[Jo 19.30]]'],['Meditação','O preço da nossa salvação.'],['Resposta','Oração em silêncio, apelo e, se for costume, Santa Ceia.']]],
+['Domingo de Pentecostes','Datas especiais',['Cinquenta dias depois da Páscoa.'],[
+['Leitura','[[Jl 2.28]]\n[[At 2.1-4]]'],['Mensagem','Poder para testemunhar.\n[[At 1.8]]'],['Oração','Busca do Espírito Santo.']]],
+['Dia da Reforma','Datas especiais',['31 de outubro. Lembra Martinho Lutero, em 1517.'],[
+['Leitura','[[Rm 1.16-17]]\n[[Ef 2.8-9]]'],['Ensino','Só a Escritura. Só a fé. Só a graça. Só Cristo. Glória só a Deus.'],['Oração','Que a igreja volte sempre à Palavra.']]],
+['Carta de mudança','Documentos',['Imprimir em papel da igreja, com assinatura.'],[
+['Modelo','À igreja ________________________________\n\nPaz do Senhor.\n\nCertificamos que ________________________________ é membro desta igreja, batizado(a) em ____/____/______, e está em plena comunhão.\n\nA seu pedido, damos esta carta de mudança e o(a) recomendamos ao amor dos irmãos.\n\n[[Rm 16.1-2]]\n________________, ____ de ____________ de ______\n\n________________________________\nPastor']]],
+['Carta de recomendação','Documentos',['Vale para visita ou viagem. Colocar o prazo, por exemplo, 30 dias.'],[
+['Modelo','A quem interessar,\n\nApresentamos o(a) irmão(ã) ________________________________, membro em comunhão nesta igreja, na função de ________________.\n\nPedimos que o(a) recebam no Senhor.\n\nVálida até ____/____/______.\n\n________________________________\nPastor']]],
+['Certificado de batismo','Documentos',['Conferir o nome no documento.'],[
+['Modelo','CERTIFICADO DE BATISMO\n\nCertificamos que ________________________________, nascido(a) em ____/____/______, foi batizado(a) nas águas, em nome do Pai, do Filho e do Espírito Santo, no dia ____/____/______, em ________________.\n\n[[Mc 16.16]]\n________________________________\nPastor']]],
+['Certificado de apresentação','Documentos',['Escrever o nome completo da criança e dos pais.'],[
+['Modelo','CERTIFICADO DE APRESENTAÇÃO\n\nCertificamos que ________________________________, nascido(a) em ____/____/______, filho(a) de ________________________ e ________________________, foi apresentado(a) ao Senhor no dia ____/____/______.\n\n[[1Sm 1.27-28]]\n________________________________\nPastor']]],
+['Ata de reunião','Documentos',['Escrever sem rasuras. Seguir o estatuto.'],[
+['Modelo','ATA Nº ______\n\nAos ____ dias do mês de ____________ de ______, às ____ horas, na sede da igreja ________________________________, reuniram-se os membros, conforme lista de presença, sob a presidência do(a) ________________________.\n\nFeita a oração, foi lida a pauta: ________________________________.\n\nDepois de conversado, foi decidido: ________________________________, com ____ votos a favor e ____ contra.\n\nNada mais havendo, encerrou-se a reunião com oração. Eu, ________________________, secretário(a), escrevi esta ata, que será assinada.\n\n________________________________\nPresidente\n\n________________________________\nSecretário(a)']]],
+['Convite para pregador','Documentos',['Confirmar o tema, o horário e o tempo da mensagem.'],[
+['Modelo','Pastor(a) ________________________,\n\nPaz do Senhor.\n\nCom alegria, convidamos o(a) irmão(ã) para trazer a Palavra em nosso culto no dia ____/____/______, às ____ horas.\n\nEndereço: ________________________________\nTema: ________________________________\n\nPor favor, confirme a sua presença. Deus abençoe.\n\n________________________________']]]
+);
+// Versículos citados: referência → [nome, texto]
+const VERSOS = {"1Co 11.23-26":["1 Coríntios 11.23-26","23 Porque eu recebi do Senhor o que também vos entreguei; que o Senhor Jesus, na noite em que foi traído, tomou o pão; 24 E tendo dado graças, o partiu, e disse: Tomai, comei; isto é o meu corpo, que é partido por vós; fazei isto em memória de mim. 25 Semelhantemente também, depois de cear, tomou o copo, dizendo: Este copo é o novo Testamento em meu sangue. Fazei isto todas as vezes que o beberdes, em memória de mim. 26 Porque todas as vezes que comerdes deste pão, e beberdes deste copo, anunciai a morte do Senhor, até que ele venha."],
+"1Co 11.28":["1 Coríntios 11.28","Portanto examine-se cada um a si mesmo, e assim coma deste pão, e beba deste copo."],
+"2Co 13.14":["2 Coríntios 13.14","A graça do Senhor Jesus Cristo, e o amor de Deus, e a comunhão do Espírito Santo seja com todos vós. Amém. A Segunda Carta aos Coríntios foi escrita de Filipos, na Macedônia, e enviada por Tito e Lucas."],
+"Mt 28.18-20":["Mateus 28.18-20","18 Jesus se aproximou deles, e lhes falou: Todo o poder me é dado no céu e na terra. 19 Portanto ide, fazei discípulos a todas as nações, batizando-os em nome do Pai, do Filho, e do Espírito Santo, 20 ensinando-lhes a guardar todas as coisas que eu vos tenho mandado. E eis que eu estou convosco todos os dias, até o fim dos tempos. Amém."],
+"Rm 6.3-4":["Romanos 6.3-4","3 Ou não sabeis que todos os que somos batizados em Cristo Jesus, somos batizados em sua morte? 4 Por isso, estamos sepultados com ele pelo batismo na morte; para que, assim como Cristo ressuscitou dos mortos para a glória do Pai, assim também nós andemos em novidade de vida."],
+"Mc 10.13-16":["Marcos 10.13-16","13 E lhe traziam crianças para que ele as tocasse, mas os discípulos repreendiam aos que as traziam. 14 Porém Jesus, vendo, indignou-se, e lhe disse: Deixai vir as crianças a mim, e não as impeçais; porque delas é o Reino de Deus. 15 Em verdade vos digo, que qualquer um que não receber o Reino de Deus como criança, em maneira nenhuma nele entrará. 16 Então, tomando-as entre seus braços, e pondo as mãos sobre elas, ele as abençoou."],
+"Lc 2.22":["Lucas 2.22","E quando se completaram os dias da purificação dela, segundo a Lei de Moisés, o levaram a Jerusalém, para o apresentarem ao Senhor,"],
+"Sl 127.3":["Salmos 127.3","Eis que os filhos são um presente do SENHOR; o fruto do ventre é uma recompensa."],
+"Nm 6.24-26":["Números 6.24-26","24 O SENHOR te abençoe, e te guarde: 25 Faça resplandecer o SENHOR seu rosto sobre ti, e tenha de ti misericórdia: 26 O SENHOR levante a ti seu rosto, e ponha em ti paz."],
+"Gn 2.18":["Gênesis 2.18","E disse o SENHOR Deus: Não é bom que o homem esteja só; farei para ele ajuda idônea para ele."],
+"Gn 2.24":["Gênesis 2.24","Portanto, deixará o homem a seu pai e a sua mãe, e se achegará à sua mulher, e serão uma só carne."],
+"1Co 13.4-7":["1 Coríntios 13.4-7","4 O amor é paciente, é bondoso; o amor não é invejoso; o amor não é orgulhoso, não é arrogante. 5 O amor não trata mal; não busca os próprios interesses, não se ira, não é rancoroso. 6 Não se alegra com a injustiça, mas se alegra com a verdade. 7 Tudo aguenta, tudo crê, tudo espera, tudo suporta."],
+"Ef 5.25":["Efésios 5.25","Maridos, amai as vossas próprias esposas, assim como também Cristo amou a Igreja, e se entregou por ela;"],
+"Ec 4.12":["Eclesiastes 4.12","E se alguém prevalecer contra um, os dois resistirão contra ele; porque o cordão de três dobras não se quebra tão depressa."],
+"Mt 19.6":["Mateus 19.6","Assim eles já não são mais dois, mas sim uma única carne; portanto, o que Deus juntou, o ser humano não separe."],
+"Sl 128.1-6":["Salmos 128.1-6","1 Cântico dos degraus: Bem-aventurado todo aquele que teme ao SENHOR, e anda em seus caminhos. 2 Porque comerás do trabalho de tuas mãos; tu serás bem-aventurado, e bem lhe sucederá. 3 Tua mulher será como a videira frutífera, ao lado de tua casa; e teus filhos como plantas de oliveira ao redor de tua mesa. 4 Eis que assim é bendito o homem que teme ao SENHOR. 5 O SENHOR te abençoará desde Sião, e tu verás o bem de Jerusalém todos os dias de tua vida. 6 E verás os filhos de teus filhos, e a paz sobre Israel."],
+"1Sm 7.12":["1 Samuel 7.12","Tomou logo Samuel uma pedra, e a pôs entre Mispá e Sem, e pôs-lhe por nome Ebenézer, dizendo: Até aqui nos ajudou o SENHOR."],
+"Sl 90.12":["Salmos 90.12","Ensina -nos a contar nossos dias de tal maneira que alcancemos um coração sábio."],
+"1Tm 4.12":["1 Timóteo 4.12","Ninguém despreze a tua juventude, mas sê exemplo aos crentes, na palavra, no comportamento, no amor, em espírito, na fé, e na pureza."],
+"Ec 12.1":["Eclesiastes 12.1","Portanto lembra-te de teu Criador nos dias de tua juventude, antes que venham os dias ruins, e cheguem os anos, dos quais venhas a dizer: Não tenho neles contentamento;"],
+"Lc 10.5":["Lucas 10.5","E em qualquer casa que entrardes, dizei primeiro: Paz seja nesta casa."],
+"Js 24.15":["Josué 24.15","E se mal vos parece servir ao SENHOR, escolhei hoje a quem sirvais; se aos deuses a os quais serviram vossos pais, quando estiveram da outra parte do rio, ou aos deuses dos amorreus em cuja terra habitais: que eu e minha casa serviremos ao SENHOR."],
+"Sl 127.1":["Salmos 127.1","Cântico dos degraus, de Salomão: Se o SENHOR não estiver edificando a casa, em vão trabalham nela seus construtores; se o SENHOR não estiver guardando a cidade, em vão o guarda vigia."],
+"Mt 7.24-25":["Mateus 7.24-25","24 Portanto todo o que ouve estas minhas palavras e as pratica, eu o compararei ao homem prudente, que construiu sua casa sobre a rocha. 25 E a chuva desceu, correntezas vieram, ventos sopraram, e atingiram aquela casa; e ela não caiu, porque estava fundada sobre a rocha."],
+"Sl 121.7-8":["Salmos 121.7-8","7 O SENHOR te guardará de todo mal; ele guardará a tua alma. 8 O SENHOR guardará tua saída e tua entrada, desde agora e para sempre."],
+"Sl 23.1-6":["Salmos 23.1-6","1 Salmo de Davi: O SENHOR é meu pastor, nada me faltará. 2 Ele me faz deitar em pastos verdes, e me leva a águas quietas. 3 Ele restaura minha alma, e me guia pelos caminhos da justiça por seu nome. 4 Ainda que eu venha a andar pelo vale da sombra da morte, não temerei mal algum, porque tu estás comigo; tua vara e teu cajado me consolam. 5 Tu preparas uma mesa diante de mim à vista de meus adversários; unges a minha cabeça com azeite, meu cálice transborda. 6 Certamente o bem e a bondade me seguirão todos os dias de minha vida; e habitarei na casa do SENHOR por muitos e muitos dias."],
+"Jo 11.25-26":["João 11.25-26","25 Disse-lhe Jesus: Eu sou a ressurreição, e a vida; quem crê em mim, ainda que esteja morto, viverá. 26 E todo aquele que vive, e crê em mim, para sempre não morrerá. Crês nisto?"],
+"1Ts 4.13-14":["1 Tessalonicenses 4.13-14","13 Mas irmãos, não quero que desconheçais acerca dos que morreram, para que não vos entristeçais como os outros que não têm esperança. 14 Pois, se cremos que Jesus morreu e ressuscitou, assim também aos que morreram em Jesus, Deus os trará de volta com ele."],
+"Ap 21.4":["Apocalipse 21.4","E Deus limpará toda lágrima dos olhos deles; e não haverá mais morte, nem pranto, nem clamor, nem mais haverá dor; porque as primeiras coisas já passaram."],
+"Jo 14.1-3":["João 14.1-3","1 Não se perturbe vosso coração; credes em Deus, crede também em mim. 2 Na casa de meu Pai há muitas moradas; senão, eu vos diria; vou para vos preparar lugar. 3 E quando eu for, e vos preparar lugar, outra vez virei, e vos tomarei comigo, para que vós também estejais onde eu estiver."],
+"1Co 15.51-55":["1 Coríntios 15.51-55","51 eis que eu vos digo um mistério: nem todos em verdade dormiremos; porém todos seremos transformados. 52 Em um momento, em um piscar de olhos, à ultima trombeta; porque a trombeta soará, e os mortos ressuscitarão incorruptíveis, e nós seremos transformados. 53 Porque é necessário que este corpo corruptível vista a incorrupção, e este corpo mortal vista a imortalidade. 54 E quando este corpo se vestir de incorrupção, e este corpo mortal se vestir de imortalidade, então se cumprirá a palavra que está escrita: Na vitória, a morte é tragada. 55 Onde está, ó morte, o teu aguilhão? Onde está, ó mundo dos mortos, a tua vitória?"],
+"Ec 12.7":["Eclesiastes 12.7","E o pó volte à terra, assim como era; e o espírito volte a Deus, que o deu."],
+"Tg 5.14-15":["Tiago 5.14-15","14 Alguém entre vós está doente? Chame os anciãos da igreja, e orem sobre ele, ungindo-o com azeite no nome do Senhor. 15 E a oração da fé sarará o doente, e o Senhor o levantará; e se houver cometido pecados, lhe serão perdoados."],
+"Is 53.4-5":["Isaías 53.4-5","4 Verdadeiramente ele tomou sobre si nossas enfermidades, e nossas dores levou sobre si; e nós o considerávamos como afligido, ferido por Deus, e oprimido. 5 Porém ele foi ferido por nossas transgressões, e esmagado por nossas perversidades; o castigo que nos traz a paz estava sobre ele, e por suas feridas fomos curados."],
+"Sl 103.2-3":["Salmos 103.2-3","2 Louva ao SENHOR, ó minha alma; e não te esqueças de nenhum dos benefícios dele; 3 Que perdoa todas as tuas perversidades, e te sara de todas as tuas enfermidades."],
+"Sl 46.1":["Salmos 46.1","Cântico sobre “Alamote”; para o regente, dos filhos de Coré: Deus é nosso refúgio e força; socorro oportuno nas angústias."],
+"Is 41.10":["Isaías 41.10","Não temas, porque eu estou contigo; não te assombres, porque eu sou teu Deus. Eu te fortaleço, te ajudo, e te sustento com a minha mão direita de justiça."],
+"Ef 2.19":["Efésios 2.19","Portanto, já não sois estrangeiros, nem forasteiros, mas sim, concidadãos dos santos, e membros da família de Deus,"],
+"At 2.42":["Atos 2.42","E eles perseveravam na doutrina dos apóstolos, na comunhão, no partir do pão, e nas orações."],
+"Lc 15.22-24":["Lucas 15.22-24","22 Mas o pai disse a seus servos: Trazei a melhor roupa, e o vesti; e ponde um anel em sua mão, e sandálias nos seus pés. 23 E trazei o bezerro engordado, e o matai; e comamos, e nos alegremos. 24 Porque este meu filho estava morto, e reviveu; tinha se perdido, e foi achado. E começaram a se alegrar."],
+"Gl 6.1":["Gálatas 6.1","Irmãos, se alguém for surpreendido em algum pecado, vós que sois espirituais, restaurai o tal com espírito de mansidão, prestando atenção a ti mesmo, para que também não sejas tentado."],
+"At 6.3-6":["Atos 6.3-6","3 Portanto, irmãos, buscai sete homens dentre vós, de quem haja bom testemunho, cheios do Espírito Santo e de sabedoria, aos quais constituamos sobre esta importante tarefa. 4 Nós, porém, perseveraremos na oração e no serviço da palavra. 5 E esta palavra foi do agrado diante de toda a multidão, e escolheram a Estêvão, homem cheio de fé e do Espírito Santo, e Filipe, Prócoro, Nicanor, Timom, Parmenas e a Nicolão, o prosélito de Antioquia. 6 Aos quais se apresentaram diante dos apóstolos; e eles, orando, puseram as mãos sobre eles."],
+"1Tm 3.8-13":["1 Timóteo 3.8-13","8 De maneira semelhante, os diáconos sejam de boa conduta, não contraditórios, não dados a muito vinho, não cobiçosos de ganho desonesto, 9 mas mantenham o mistério da fé em consciência pura. 10 E também esses sejam primeiro testados, depois sirvam, se forem irrepreensíveis. 11 De semelhante maneira, as mulheres sejam de boa conduta, não maldizentes, sóbrias, e fiéis em todas as coisas. 12 Os diáconos sejam maridos de uma mulher, e governem bem os filhos e as suas próprias casas. 13 Pois os que servirem bem obtêm para si uma posição honrosa e muita confiança na fé que há em Cristo Jesus."],
+"Mc 10.45":["Marcos 10.45","Porque também não veio o Filho do homem para ser servido, mas para servir, e dar sua vida em resgate por muitos."],
+"1Tm 3.1-7":["1 Timóteo 3.1-7","1 Esta palavra é fiel: se alguém deseja ser bispo, deseja uma excelente obra. 2 É dever, portanto, que o bispo seja irrepreensível, marido de uma mulher, sóbrio, comedido, decente, hospitaleiro, apto para ensinar; 3 Não dado ao vinho, não violento, não ganancioso, mas sim moderado, não briguento, não cobiçoso por dinheiro; 4 que governe bem a sua própria casa, e tenha os seus filhos em submissão com toda dignidade. 5 (Pois, se alguém não sabe governar a sua própria casa, como cuidará da igreja de Deus?) 6 Não um novo convertido; para que não se torne arrogante, e caia na condenação do diabo. 7 É dever também que tenha bom testemunho dos que estão de fora, para que não caia em reprovação pública e na cilada do diabo."],
+"1Pe 5.2-4":["1 Pedro 5.2-4","2 Pastoreai o rebanho de Deus que está entre vós, não por obrigação, mas sim voluntariamente; não por ganância, mas sim com sincera prontidão; 3 nem como que dominando os que estão aos vossos cuidados, mas sim como exemplos ao rebanho. 4 E quando o Pastor Principal aparecer, vós recebereis a indestrutível coroa da glória."],
+"2Tm 4.1-5":["2 Timóteo 4.1-5","1 Portanto te convoco diante de Deus e do Senhor Jesus Cristo, que irá julgar os vivos e os mortos em sua aparição e seu reino: 2 prega a palavra; insiste em tempo e fora de tempo; mostra os erros; repreende e exorta, com toda paciência e ensino. 3 Pois virá tempo em que não suportarão a sã doutrina; em vez disso, terão comichão no ouvido e amontoarão para si instrutores conforme os seus próprios desejos maus; 4 desviarão os ouvidos da verdade, e se voltarão aos mitos. 5 Tu, porém, vigia-te em todas as coisas; suporta as aflições, faz a obra de evangelista, cumpre o teu serviço."],
+"Jr 3.15":["Jeremias 3.15","E vos darei pastores conforme meu coração, que vos apascentem de conhecimento e de inteligência."],
+"Hb 13.17":["Hebreus 13.17","Obedecei aos vossos líderes, e sede submissos a eles,pois eles vigiam pelas vossas almas, como os que prestarão contas delas; para que o façam com alegria, e não gemendo, porque isso não vos seria proveitoso."],
+"At 13.2-3":["Atos 13.2-3","2 E tendo eles prestado serviço ao Senhor, e jejuado, o Espirito Santo disse: Separai-me a Barnabé e a Saulo, para a obra para a qual eu os tenho chamado. 3 Então jejuando, e orando, e pondo as mãos sobre eles, os despediram."],
+"Is 6.8":["Isaías 6.8","Depois disso ouvi a voz do Senhor, que dizia: A quem enviarei? E quem irá por nós? Então eu disse: Eis-me aqui! Envia-me!"],
+"Ed 3.10-11":["Esdras 3.10-11","10 E quando os construtores do templo do SENHOR puseram os fundamentos, então ordenaram aos sacerdotes, já com as vestimentas e com trombetas, e aos levitas filhos de Asafe com címbalos, para louvarem ao SENHOR, conforme a ordenança de Davi, rei de Israel. 11 E cantavam em revezamento, louvando e celebrando ao SENHOR:Porque ele é bom, porque sua bondade sobre Israel dura para sempre!E todo o povo gritava com grande júbilo, louvando ao SENHOR, por causa da fundação da casa do SENHOR."],
+"1Co 3.10-11":["1 Coríntios 3.10-11","10 Segundo a graça de Deus que me foi dada, eu pus como sábio construtor o fundamento; e outro edifica sobre ele; mas olhe cada um como constrói sobre ele. 11 Porque ninguém pode pôr fundamento diferente do que já está posto, o qual é Jesus Cristo."],
+"Sl 100.4":["Salmos 100.4","Entrai pelas portas dele com agradecimento, por seus pátios com canto de louvor; agradecei a ele, e bendizei o seu nome."],
+"1Rs 8.27-30":["1 Reis 8.27-30","27 Porém é verdade que Deus haja de morar sobre a terra? Eis que os céus, os céus dos céus, não te podem conter: quanto menos esta casa que eu edifiquei? 28 Contudo, tu atenderás à oração de teu servo, e a sua súplica, ó SENHOR Deus meu, ouvindo propício o clamor e oração que teu servo faz hoje diante de ti: 29 Que estejam teus olhos abertos de noite e de dia sobre esta casa, sobre este lugar do qual disseste: Meu nome estará ali; e que ouças a oração que teu servo fará neste lugar. 30 Ouve, pois a oração de teu servo, e de teu povo Israel; quando orarem em este lugar, também tu o ouvirás no lugar de tua habitação, desde os céus: que ouças e perdoes."],
+"2Cr 7.14-16":["2 Crônicas 7.14-16","14 Se se humilhar meu povo, sobre os quais nem nome é invocado, e orarem, e buscarem meu rosto, e se converterem de seus maus caminhos; então eu ouvirei desde os céus, e perdoarei seus pecados, e sararei sua terra. 15 Agora estarão abertos meus olhos, e atentos meus ouvidos, à oração em este lugar: 16 Pois que agora escolhi e santifiquei esta casa, para que esteja nela meu nome para sempre; e meus olhos e meu coração estarão aí para sempre."],
+"Sl 122.1":["Salmos 122.1","Cântico dos degraus, de Davi: Alegro-me com os que me dizem: Vamos à casa do SENHOR."],
+"2Co 9.7":["2 Coríntios 9.7","Cada qual faça como propõe em seu coração, não com tristeza, ou por obrigação; porque Deus ama ao que dá com alegria."],
+"Jr 33.3":["Jeremias 33.3","Clama a mim, e eu te responderei; e te direi coisas grandes e difíceis que tu não conheces."],
+"Mt 18.19-20":["Mateus 18.19-20","19 E digo-vos também que, se dois de vós concordarem na terra acerca de qualquer coisa que pedirem, isso lhes será feito por meu Pai, que está nos céus. 20 Pois onde dois ou três estiverem reunidos em meu nome, ali eu estou no meio deles."],
+"1Tm 2.1-2":["1 Timóteo 2.1-2","1 Por isso eu te exorto, antes de tudo, que se façam pedidos, orações, intercessões e atos de gratidão por todas as pessoas; 2 pelos reis, e por todos os que estão em posição superior, para que tenhamos uma vida quieta e sossegada, em toda devoção divina e honestidade."],
+"Ne 8.8":["Neemias 8.8","E leram no livro da lei de Deus o declarando, e explicando o sentido, para que pudessem entender o que era lido."],
+"Mt 26.41":["Mateus 26.41","Vigiai e orai, para que não entreis em tentação. De fato, o espírito está pronto, mas a carne é fraca."],
+"At 16.25":["Atos 16.25","E perto da meia-noite, Paulo e Silas estavam orando, e cantando hinos a Deus; e os outros presos os escutavam."],
+"Mc 16.15":["Marcos 16.15","E disse-lhes: Ide por todo o mundo, pregai o Evangelho a toda criatura."],
+"Rm 10.14-15":["Romanos 10.14-15","14 Mas como invocarão em quem não creram? E como crerão naquele de quem não ouviram? E como ouvirão sem haver quem pregue? 15 E como pregarão se não forem enviados? Como está escrito: “Como são agradáveis os pés dos que anunciam o evangelho da paz, dos que anunciam as boas novas!”"],
+"Sl 103.1-2":["Salmos 103.1-2","1 Salmo de Davi: Louva ao SENHOR, ó minha alma; e que todo o meu interior louve ao seu santo nome. 2 Louva ao SENHOR, ó minha alma; e não te esqueças de nenhum dos benefícios dele;"],
+"Lm 3.22-23":["Lamentações 3.22-23","22 É pelas bondades do SENHOR que não somos consumidos, porque suas misericórdias não têm fim. 23 Elas são novas a cada manhã; grande é a tua fidelidade."],
+"Fp 3.13-14":["Filipenses 3.13-14","13 Irmãos, não considero como se já tivesse a obtido; mas uma coisa faço: esqueço as coisas que ficam para trás, e avanço para as que estão adiante, 14 e assim persigo o alvo, rumo ao prêmio do chamado de cima, de Deus em Cristo Jesus."],
+"Mt 28.5-6":["Mateus 28.5-6","5 Mas o anjo disse às mulheres: Não vos atemorizeis, pois eu sei que buscais Jesus, o que foi crucificado. 6 Ele não está aqui, pois já ressuscitou, como ele disse. Vinde ver o lugar onde o Senhor jazia."],
+"1Co 15.20":["1 Coríntios 15.20","Mas de fato Cristo ressuscitou dos mortos, e foi feito as primícias dos que dormiram."],
+"Is 9.6":["Isaías 9.6","Porque um menino nos nasceu, um filho nos foi dado; e o governo está sobre seus ombros; e seu nome se chama Maravilhoso, Conselheiro, Deus Forte, Pai da Eternidade, Príncipe da Paz."],
+"Lc 2.10-11":["Lucas 2.10-11","10 E o anjo lhes disse: Não temais; pois eis que vos dou notícias de grande alegria, que será para todo o povo: 11 que hoje na cidade de Davi vos nasceu o Salvador, que é Cristo, o Senhor."],
+"Pv 3.5-6":["Provérbios 3.5-6","5 Confia no SENHOR com todo o teu coração; e não te apoies em teu próprio entendimento. 6 Dá reconhecimento a ele em todas os teus caminhos; e ele endireitará tuas veredas."],
+"Am 3.3":["Amós 3.3","Por acaso irão dois juntos, se não estiverem de acordo?"],
+"Dt 6.6-7":["Deuteronômio 6.6-7","6 E estas palavras que eu te mando hoje, estarão sobre teu coração: 7 E as repetirás a teus filhos, e falarás delas estando em tua casa, e andando pelo caminho, e ao deitar-te, e quando te levantes:"],
+"Sl 128.1-4":["Salmos 128.1-4","1 Cântico dos degraus: Bem-aventurado todo aquele que teme ao SENHOR, e anda em seus caminhos. 2 Porque comerás do trabalho de tuas mãos; tu serás bem-aventurado, e bem lhe sucederá. 3 Tua mulher será como a videira frutífera, ao lado de tua casa; e teus filhos como plantas de oliveira ao redor de tua mesa. 4 Eis que assim é bendito o homem que teme ao SENHOR."],
+"Sl 139.13-16":["Salmos 139.13-16","13 Porque tu és dono do meu ser, e me cobriste no ventre da minha mãe. 14 Eu te louvarei porque de um jeito assombroso e maravilhoso eu fui feito; maravilhosas são tuas obras; e minha alma sabe muito bem. 15 Meus ossos não estavam escondidos de ti quando eu fui feito em oculto, e formado como tramas de tecido nas profundezas da terra. 16 Teus olhos viram meu corpo ainda sem forma, e tudo estava escrito em teu livro; até os dias estavam determinados quando nenhum deles ainda havia."],
+"Ef 1.5":["Efésios 1.5","E nos predestinou como filhos adotados por meio de Jesus Cristo para si mesmo, conforme o bom prazer de sua vontade;"],
+"Sl 68.5-6":["Salmos 68.5-6","5 Ele é o pai dos órfãos, e juiz que defende as viúvas; Deus na habitação de sua santidade. 6 Deus que faz os solitários viverem em uma família, e liberta os prisioneiros; mas os rebeldes habitam em terra seca."],
+"Pv 2.6":["Provérbios 2.6","Porque o SENHOR dá sabedoria; de sua boca vem o conhecimento e o entendimento."],
+"Cl 3.23-24":["Colossenses 3.23-24","23 E tudo quanto fizerdes, fazei de coração, como que para o Senhor, e não para as pessoas. 24 Pois sabeis que recebereis do Senhor a recompensa da herança, porque servis ao Senhor Cristo."],
+"Pv 16.3":["Provérbios 16.3","Confia tuas obras ao SENHOR, e teus pensamentos serão firmados."],
+"Dt 8.18":["Deuteronômio 8.18","Antes lembra-te do SENHOR teu Deus: porque ele te dá o poder para fazer as riquezas, a fim de confirmar seu pacto que jurou a teus pais, como neste dia."],
+"Pv 11.1":["Provérbios 11.1","A balança enganosa é abominação ao SENHOR; mas o peso justo é seu prazer."],
+"Sl 121.8":["Salmos 121.8","O SENHOR guardará tua saída e tua entrada, desde agora e para sempre."],
+"Is 46.4":["Isaías 46.4","E até vossa velhice eu serei o mesmo, e ainda até à idade dos cabelos grisalhos eu vos carregarei; eu vos fiz, e eu vos levarei; eu vos carregarei e vos livrarei."],
+"Sl 92.12-15":["Salmos 92.12-15","12 O justo florescerá como a palma; crescerá como o cedro do Líbano. 13 Os justos estão plantados na casa do SENHOR, crescerão nos pátios do nosso Deus. 14 Até na velhice ainda darão fruto; serão fortes e verdes; 15 Para anunciarem que o SENHOR é correto; ele é minha rocha, e não há perversidade nele."],
+"Mc 10.14-16":["Marcos 10.14-16","14 Porém Jesus, vendo, indignou-se, e lhe disse: Deixai vir as crianças a mim, e não as impeçais; porque delas é o Reino de Deus. 15 Em verdade vos digo, que qualquer um que não receber o Reino de Deus como criança, em maneira nenhuma nele entrará. 16 Então, tomando-as entre seus braços, e pondo as mãos sobre elas, ele as abençoou."],
+"2Sm 12.23":["2 Samuel 12.23","Mas agora que já é morto, para que tenho de jejuar? Poderei eu fazer-lhe voltar? Eu vou a ele, mas ele não voltará a mim."],
+"Is 40.11":["Isaías 40.11","Como pastor ele apascentará seu rebanho; em seus braços recolherá aos cordeirinhos, e os levará em seu colo; ele guiará mansamente as que tiveram filhotes."],
+"Mt 11.28":["Mateus 11.28","Vinde a mim todos vós que estais cansados e sobrecarregados, e eu vos farei descansar."],
+"Sl 34.18":["Salmos 34.18","O SENHOR está perto daqueles que estão com o coração partido, e sava os aflitos de espírito."],
+"Sl 90.1-2":["Salmos 90.1-2","1 Oração de Moisés, homem de Deus: Senhor, tu tens sido nossa habitação, de geração em geração. 2 Antes que os montes surgissem, e tu produzisses a terra e o mundo, desde à eternidade até a eternidade tu és Deus."],
+"Ap 14.13":["Apocalipse 14.13","E eu ouvi uma voz do céu, que me dizia: Escreve: Bem-aventurados os mortos que morrem no Senhor a partir de agora; sim, diz o Espírito, para que se descansem de seus trabalhos; e suas obras os seguem."],
+"Rm 12.15":["Romanos 12.15","Alegrai-vos com os que se alegram, e chorai com os que choram."],
+"2Co 1.3-4":["2 Coríntios 1.3-4","3 Bendito seja o Deus e Pai de nosso Senhor Jesus Cristo, o Pai das misericórdias, e o Deus de toda consolação, 4 Que nos consola em toda aflição nossa, para que também possamos consolar aos que estiverem em alguma aflição, com a consolação com que nós mesmos por Deus somos consolados."],
+"Mt 25.36":["Mateus 25.36","estive nu, e me vestistes; estive doente, e cuidastes de mim; estive na prisão, e me visitastes”."],
+"Lc 4.18":["Lucas 4.18","O Espírito do Senhor está sobre mim, porque ele me ungiu para evangelizar os pobres, me enviou para curar os contritos de coração;"],
+"2Co 5.17":["2 Coríntios 5.17","Portanto, se alguém está em Cristo, uma nova criatura é; as coisas velhas já passaram, eis que tudo se fez novo."],
+"Sl 71.17-18":["Salmos 71.17-18","17 Deus, tu tens me ensinado desde minha juventude; e até agora conto tuas maravilhas. 18 E agora, que estou velho e de cabelos grisalhos, não me desampares, Deus; enquanto eu não tiver anunciado a força de teu braço a esta geração, e teu poder a todos que vierem."],
+"Lc 10.19-20":["Lucas 10.19-20","19 Eis que vos dou poder para pisar sobre serpentes e escorpiões, e sobre toda a força do inimigo, e nada vos fará dano nenhum. 20 Mas não vos alegreis de que os espíritos se sujeitem a vós; em vez disso, alegrai-vos por vossos nomes estarem escritos nos céus."],
+"Tg 4.7":["Tiago 4.7","Sujeitai-vos, pois, a Deus; resisti ao diabo, e ele fugirá de vós."],
+"Jo 8.36":["João 8.36","Portanto, se o Filho vos libertar, verdadeiramente sereis livres."],
+"Sl 107.1":["Salmos 107.1","Agradecei ao SENHOR, porque ele é bom; porque sua bondade dura para sempre."],
+"Lc 17.15-18":["Lucas 17.15-18","15 E vendo um deles que estava são, voltou, glorificando a Deus a alta voz. 16 E caiu com o rosto a seus pés, agradecendo-lhe; e este era samaritano. 17 E respondendo Jesus, disse: Não foram os dez limpos? E onde estão os nove? 18 Não houve quem voltasse para dar glória a Deus, a não ser este estrangeiro?"],
+"Jo 13.12-15":["João 13.12-15","12 Quando então, tendo eles lavado os pés, e tomado suas roupas, voltou a se sentar à mesa,e disse-lhes: Entendeis o que vos tenho feito? 13 Vós me chamais Mestre, e Senhor, e bem dizeis; que eu o sou; 14 Pois se eu, o Senhor, e o Mestre, tenho lavado vossos pés, também vós deveis lavar vossos pés uns aos outros. 15 Porque vos tenho dado exemplo, para que como eu vos tenho feito, façais vós também."],
+"Lc 11.13":["Lucas 11.13","Pois se vós, sendo maus, sabeis dar bons presentes para vossos filhos, quanto mais dará vosso Pai celestial, o Espírito Santo, a aqueles que lhe pedirem?"],
+"At 1.8":["Atos 1.8","Mas vós recebereis poder do Espírito Santo, que virá sobre vós; e vós sereis minhas testemunhas, tanto em Jerusalém como em toda a Judeia, e Samaria, e até ao último lugar da terra."],
+"At 2.4":["Atos 2.4","E eles foram todos cheios do Espírito Santo, e começaram a falar em outras línguas, conforme o Espírito lhes dava a discursarem."],
+"At 19.6":["Atos 19.6","E Paulo, impondo-lhes as mãos, veio sobre eles o Espírito Santo; e falavam em línguas, e profetizavam."],
+"Rm 10.9":["Romanos 10.9","Pois, se com a tua boca declarares que Jesus é Senhor, e em teu coração creres que Deus o ressuscitou dos mortos, serás salvo."],
+"Lc 15.10":["Lucas 15.10","Assim vos digo, que há alegria diante dos anjos de Deus por um pecador que se arrepende."],
+"1Co 14.40":["1 Coríntios 14.40","Fazei tudo decentemente e com ordem."],
+"Mt 18.15-17":["Mateus 18.15-17","15 Porém, se teu irmão pecar contra ti, vai repreendê-lo entre ti e ele só; se te ouvir, ganhaste o teu irmão. 16 Mas se não ouvir, toma ainda contigo um ou dois, para que toda palavra se confirme pela boca de duas ou três testemunhas. 17 E se não lhes der ouvidos, comunica à igreja; e se também não der ouvidos à igreja, considera-o como gentio e cobrador de impostos."],
+"2Co 2.7-8":["2 Coríntios 2.7-8","7 De maneira que, ao invés disso, deveis lhe perdoar e consolar, para que ele não seja consumido pela excessiva tristeza. 8 Por isso vos peço que confirmeis o amor para com ele."],
+"At 20.32":["Atos 20.32","E agora, irmãos, eu vos entrego a Deus, e à palavra de sua graça; ele que é poderoso para vos edificar e vos dar herança entre todos os santificados."],
+"2Tm 4.5":["2 Timóteo 4.5","Tu, porém, vigia-te em todas as coisas; suporta as aflições, faz a obra de evangelista, cumpre o teu serviço."],
+"Rm 12.6-8":["Romanos 12.6-8","6 Temos, contudo, diferentes dons, segundo a graça que nos foi dada: se é o de profecia, seja segundo a medida da fé; 7 se é o de serviço, seja em servir; se é o de ensino, seja em ensinar; 8 se é o de exortação, seja em exortar; o que reparte, reparta com generosidade; o que lidera, lidere com empenho, o que usa de misericórdia, faça-o com alegria."],
+"1Pe 4.10-11":["1 Pedro 4.10-11","10 Cada um sirva aos outros segundo o dom que recebeu, como bons administradores da variada graça de Deus. 11 Se alguém fala, que seja como as palavras de Deus; se alguém serve, que sirva segundo a força que Deus dá; a fim de que em tudo Deus seja glorificado por meio de Jesus Cristo. E a ele pertencem a glória e o poder para todo o sempre, Amém!"],
+"2Tm 4.7-8":["2 Timóteo 4.7-8","7 Lutei a boa luta, terminei a carreira, guardei a fé. 8 Desde agora a coroa da justiça me está reservada, a qual o Senhor, o justo Juiz, me dará naquele dia; e não somente a mim, mas também a todos os que amarem a sua vinda."],
+"Hb 6.10":["Hebreus 6.10","Pois Deus não é injusto para se esquecer da vossa obra, e do trabalho do amor que mostrastes para com o nome dele, quando servistes aos santos, e continuais a servir."],
+"Sl 126.3":["Salmos 126.3","Grandes coisas o SENHOR fez para nós; por isso estamos alegres."],
+"Mt 16.18":["Mateus 16.18","E eu também te digo que tu és Pedro, e sobre esta pedra edificarei a minha igreja; e as portas do mundo dos mortos não prevalecerão contra ela."],
+"Is 54.2":["Isaías 54.2","Aumenta o espaço de tua tenda, e as cortinas de tuas habitações sejam estendidas; não o impeças; alonga tuas cordas, e fixa bem tuas estacas;"],
+"At 16.13-15":["Atos 16.13-15","13 E no dia de sábado saímos para fora da cidade, onde costumava ser feita oração; e tendo nos sentado, falamos às mulheres que tinham se ajuntado ali. 14 E uma certa mulher, por nome Lídia, vendedora de púrpura, da cidade de Tiatira, que servia a Deus; ela nos ouviu; o coração da qual o Senhor abriu, para que prestasse atenção ao que Paulo dizia. 15 E quando ela foi batizada, e também sua casa, ela nos rogou, dizendo: Se vós tendes julgado que eu seja fiel ao Senhor, entrai em minha casa e ficai ali.E ela insistiu para conosco."],
+"Sl 150.1-6":["Salmos 150.1-6","1 Aleluia! Louvai a Deus em seu santuário; louvai-o no firmamento de seu poder. 2 Louvai-o por suas proezas; louvai-o conforme a imensidão de sua grandeza. 3 Louvai-o com com de trombeta; louvai-o com lira e harpa. 4 Louvai-o com tamborim e flauta; louvai-o com instrumentos de cordas e de sopro. 5 Louvai-o com címbalos bem sonoros; louvai-o com címbalos de sons de alegria. 6 Tudo quanto tem fôlego, louve ao SENHOR! Aleluia!"],
+"1Cr 25.1":["1 Crônicas 25.1","Assim Davi e os príncipes do exército apartaram para o ministério a os filhos de Asafe, e de Hemã, e de Jedutum, os quais profetizassem com harpas, saltérios, e címbalos: e o número deles foi, de homens idôneos para a obra de seu ministério"],
+"Pv 31.30":["Provérbios 31.30","A beleza é enganosa, e a formosura é passageira; mas a mulher que teme ao SENHOR, essa será louvada."],
+"Lc 1.45":["Lucas 1.45","E bendita a que creu, pois se cumprirão as coisas que do Senhor lhe foram ditas."],
+"1Co 16.13-14":["1 Coríntios 16.13-14","13 Vigiai, ficai firmes na fé, sede corajosos, e vos esforçai. 14 Todas as vossas coisas sejam feitas em amor."],
+"Mc 10.14":["Marcos 10.14","Porém Jesus, vendo, indignou-se, e lhe disse: Deixai vir as crianças a mim, e não as impeçais; porque delas é o Reino de Deus."],
+"Jo 3.16":["João 3.16","Porque Deus amou ao mundo de tal maneira, que deu o seu Filho unigênito; para que todo aquele que nele crê não pereça, mas tenha a vida eterna."],
+"Cl 3.13":["Colossenses 3.13","Suportai-vos uns aos outros, e perdoai-vos uns aos outros, se alguém tiver queixa contra outro. Como Cristo vos perdoou, assim também fazei."],
+"Sl 119.105":["Salmos 119.105","Nun:Tua palavra é lâmpada para meus pés e luz para meu caminho."],
+"2Tm 3.16-17":["2 Timóteo 3.16-17","16 Toda a Escritura é divinamente inspirada e proveitosa para ensinar, para mostrar o erro, para corrigir, e para instruir na justiça; 17 para que o homem de Deus seja completo, plenamente instruído para toda boa obra."],
+"Pv 31.28-30":["Provérbios 31.28-30","28 Seus filhos se levantam e a chamam de bem-aventurada; seu marido também a elogia, dizendo: 29 Muitas mulheres agem com virtude, mas tu és melhor que todas elas. 30 A beleza é enganosa, e a formosura é passageira; mas a mulher que teme ao SENHOR, essa será louvada."],
+"2Tm 1.5":["2 Timóteo 1.5","Trago à memória a fé não fingida que há em ti, fé que habitou primeiro na tua avó Loide, e na tua mãe Eunice; e tenho certeza que também em ti."],
+"Sl 103.13":["Salmos 103.13","Assim como um pai se compadece dos filhos, assim também o SENHOR se compadece daqueles que o temem."],
+"Ef 6.4":["Efésios 6.4","Pais, não provoqueis à ira os vossos filhos, mas criai-os na disciplina e correção do Senhor."],
+"Is 53.3-6":["Isaías 53.3-6","3 Ele era desprezado e rejeitado entre os homens, era homem de dores, e experiente em enfermidade; ele era como alguém de quem os outros escondiam o rosto; era desprezado, e não lhe estimávamos. 4 Verdadeiramente ele tomou sobre si nossas enfermidades, e nossas dores levou sobre si; e nós o considerávamos como afligido, ferido por Deus, e oprimido. 5 Porém ele foi ferido por nossas transgressões, e esmagado por nossas perversidades; o castigo que nos traz a paz estava sobre ele, e por suas feridas fomos curados. 6 Todos nós andávamos sem rumo como ovelhas; cada um se desviava por seu caminho; porém o SENHOR fez vir sobre ele a perversidade de todos nós."],
+"Lc 23.33-34":["Lucas 23.33-34","33 E quando chegaram ao lugar, chamado a Caveira, o crucificaram ali, e aos malfeitores, um à direita, e outro à esquerda. 34 E Jesus dizia: Pai, perdoa-lhes, porque não sabem o que fazem. E, repartindo suas roupas, lançaram sortes."],
+"Jo 19.30":["João 19.30","Quando pois Jesus tomou o vinagre, disse: Está consumado; e abaixando a cabeça, deu o Espírito."],
+"Jl 2.28":["Joel 2.28","E será depois que derramarei meu Espírito sobre toda carne; e vossos filhos e vossas filhas profetizarão; vossos velhos terão sonhos, e vossos jovens terão visões."],
+"At 2.1-4":["Atos 2.1-4","1 E ao se cumprir o dia de Pentecostes, estavam todos concordando no mesmo lugar. 2 E de repente houve um ruído do céu, como de um vento forte e violento, e encheu toda a casa onde eles estavam sentados. 3 E foram vistas por eles línguas repartidas como que de fogo, e se pôs sobre cada um deles. 4 E eles foram todos cheios do Espírito Santo, e começaram a falar em outras línguas, conforme o Espírito lhes dava a discursarem."],
+"Rm 1.16-17":["Romanos 1.16-17","16 Porque não me envergonho do Evangelho de Cristo, pois é o poder de Deus para a salvação de todo aquele que crê, primeiramente do judeu, e também do grego. 17 Pois no Evangelho se revela a justiça de Deus de fé em fé; como está escrito: O justo viverá pela fé."],
+"Ef 2.8-9":["Efésios 2.8-9","8 Porque pela graça sois salvos, por meio da fé; e isto não vem de vós; é dom de Deus; 9 não por obras, para que ninguém tenha orgulho de si mesmo."],
+"Rm 16.1-2":["Romanos 16.1-2","1 Eu vos recomendo a nossa irmã Febe, que é servidora da Igreja que está em Cencreia, 2 para que a recebais no Senhor, como convém aos santos; e para que a ajudeis em qualquer coisa que necessitar de vós; pois ela tem ajudado a muitos, inclusive a mim mesmo."],
+"Mc 16.16":["Marcos 16.16","Quem crer e for batizado será salvo; mas quem não crer será condenado."],
+"1Sm 1.27-28":["1 Samuel 1.27-28","27 Por este menino orava, e o SENHOR me deu o que lhe pedi. 28 Eu, pois, o devolvo também ao SENHOR: todos os dias que viver, será do SENHOR. E adorou ali ao SENHOR."]};
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const mem={get(k){try{return localStorage.getItem('mm-'+k)}catch{return null}},set(k,v){try{localStorage.setItem('mm-'+k,v)}catch{}}};
+const RV=/\[\[(.+?)\]\]/g;
+// [[ref]] mostra o versículo, FALA: marca as palavras do ministro
+const rico=s=>s.split('\n').map(l=>{const f=l.startsWith('FALA: ');let bloco='';
+ const t=l.replace(RV,(m,r)=>{const v=VERSOS[r];if(!v)return r;const solto=l.trim()!==m;bloco+='<blockquote class="b">'+esc(v[1])+'<br><b>'+esc(v[0])+'</b></blockquote>';return solto&&!/:\s*\[\[/.test(l)?v[0]+',':''}).trim();
+ return(t?'<p'+(f?' class="fala"><b>Ministro:</b> '+esc(t.slice(6)):'>'+esc(t))+'</p>':'')+bloco}).join('');
+const plano=s=>s.replace(/FALA: /g,'Ministro: ').replace(RV,(m,r)=>VERSOS[r]?VERSOS[r][1]+' ('+VERSOS[r][0]+')':r);
+async function copiar(t,bt){const o=bt.textContent;let ok=true;try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try{ok=document.execCommand('copy')}catch{ok=false}a.remove()}bt.textContent=ok?'Copiado':'Não foi possível copiar';setTimeout(()=>bt.textContent=o,1800)}
+let fs=+mem.get('fs')||18;const letra=d=>{fs=Math.min(30,Math.max(15,fs+d));document.documentElement.style.setProperty('--fs',fs+'px');mem.set('fs',fs)};letra(0);
+$('mais').onclick=()=>letra(2);$('menos').onclick=()=>letra(-2);
+const lista=()=>{const q=norm($('qm').value);$('lman').innerHTML=[...new Set(CERIMONIAS.map(c=>c[1]))].map(x=>{const l=CERIMONIAS.map((c,i)=>c[1]===x&&norm(c[0]+' '+x).includes(q)?'<a href="#'+(i+1)+'"><b>'+esc(c[0])+'</b></a>':'').join('');return l&&'<h3 class="letra">'+x+'</h3><div class="menu">'+l+'</div>'}).join('')||'<p>Nada encontrado.</p>'};
+function abrir(){const c=CERIMONIAS[location.hash.slice(1)-1];
+ if(!c){$('man').innerHTML='<h1>Manual do Ministro</h1><p>Escolha a cerimônia. Siga também o estatuto e o costume da sua igreja.</p><div class="row"><label class="big">Procurar cerimônia<input type="search" id="qm" placeholder="Ex.: casamento, funeral, carta"></label></div><div id="lman"></div>';$('qm').oninput=lista;lista()}
+ else{$('man').innerHTML='<p class="volta"><a href="#">← Todas as cerimônias</a></p><h2>'+esc(c[0])+'</h2><div class="acoes"><button class="alt" id="cc">Copiar tudo</button><button class="alt" id="im">Imprimir</button></div><h3>'+(c[1]==='Documentos'?'Antes de usar':'Antes da cerimônia')+'</h3><ul class="lst">'+c[2].map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul>'+c[3].map(p=>'<div class="passo"><h3>'+esc(p[0])+'</h3>'+rico(p[1])+'</div>').join('');
+  $('cc').onclick=e=>copiar(c[0]+'\n\n'+c[3].map(p=>p[0]+'\n'+plano(p[1])).join('\n\n'),e.target);$('im').onclick=()=>print()}
+ scrollTo(0,0)}
+addEventListener('hashchange',abrir);abrir();
+}
+</script></body></html>
