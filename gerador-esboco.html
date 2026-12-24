@@ -10,7 +10,7 @@
 <title>Gerador de Esboço de Sermão</title>
 <link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-  @page { size: 140mm 220mm; margin: 5mm; }
+  @page { size: A4; margin: 10mm; }
   * { box-sizing: border-box; }
   body { background:#fff; color:#111; font-family: Arial, Helvetica, sans-serif; margin:0; padding:16px; line-height:1.3; }
   .folha { max-width: 780px; margin: 0 auto; }
@@ -147,6 +147,18 @@
     #saida.ed .ed-vazio { display:none; }
   }
   @media print { .form, .rodape { display:none !important; } body { padding:0; } .folha { max-width:none; margin:0; } #saida { break-inside:avoid; page-break-inside:avoid; } }
+  .bl-item { margin-bottom:14px; break-inside:avoid; }
+  .bl-cab { display:flex; gap:8px; align-items:baseline; border-bottom:1px solid #000; margin-bottom:4px; }
+  .bl-cab .bl-tit { flex:1; font-weight:bold; }
+  .bl-campo { margin:3px 0; font-size:.9em; }
+  .ed-folha.mentais .bl-campo { font-size:1.25em; font-weight:bold; line-height:1.6; }
+  .ed-folha.tp .bl-campo::before { content:'• '; }
+  .ed-folha.tp .bl-campo i { color:#555; font-size:.85em; }
+  .bl-campo > b { margin-right:5px; }
+  .ed-folha .bl-x { margin:0; padding:0 7px; font-size:13px; background:#fff; color:#111; border:1.5px solid #111; border-radius:6px; }
+  #saida.ed.imp .bl-item { margin-bottom:6pt; }
+  #saida.ed.imp .bl-x { display:none; }
+  @media print { #saida.ed .bl-x { display:none; } }
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Figtree:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="ferramentas.css?v=3">
@@ -161,6 +173,7 @@ button.sec{border:2px solid var(--line);border-radius:12px;color:#0f4fc4;font-we
 #saida{font-family:Arial,Helvetica,sans-serif;line-height:1.3;color:#111}
 .folha{max-width:none}
 @media print{.mm-corpo .folha{max-width:none}}
+@media print{.mm-topo{display:none!important}.mm-corpo{margin:0!important;padding:0!important;max-width:none!important}}
 </style>
 
 </head>
@@ -175,13 +188,18 @@ button.sec{border:2px solid var(--line);border-radius:12px;color:#0f4fc4;font-we
     <input id="tema" type="text" placeholder="Ex.: A dor do outro chegou na minha casa">
     <label for="tipo">Tipo de esboço</label>
     <select id="tipo">
+      <option value="blocos">Em blocos — gancho, processo (foco, ilustração, aplicação) e fechamento</option>
+      <option value="mentais">Palavras mentais — só as palavras para lembrar na hora de pregar</option>
+      <option value="talking">Talking Points — fichas para bater o olho no púlpito</option>
       <option value="expositivo">Expositivo — segue o texto versículo por versículo</option>
       <option value="tematico">Temático — parte do tema, com versículos de apoio</option>
       <option value="textual">Textual — só as ideias principais do texto</option>
       <option value="limpo">Limpo e objetivo — 2 subtópicos por ponto</option>
       <option value="tonicas">Palavras tônicas — uma palavra por versículo</option>
-      <option value="folha">Palavras tônicas em 1 folha — verbo + palavra forte (14 x 22 cm)</option>
+      <option value="folha">Palavras tônicas em 1 folha — verbo + palavra forte (A4)</option>
     </select>
+    <label for="tempo">Tempo de pregação (usado no Talking Points)</label>
+    <input id="tempo" type="text" value="30 minutos">
     <label for="traducao">Tradução bíblica (o texto dos versículos é buscado nela)</label>
     <select id="traducao"></select>
     <label for="passagem">Texto dos versículos (opcional: se ficar vazio, busco sozinho na tradução escolhida)</label>
@@ -198,11 +216,12 @@ button.sec{border:2px solid var(--line);border-radius:12px;color:#0f4fc4;font-we
     </div>
     <div class="botoes">
       <button id="gerar">Gerar esboço</button>
+      <button id="abrirblocos" type="button" class="sec">Editor em blocos</button>
     </div>
     <label style="font-weight:normal"><input id="vers" type="checkbox" style="width:auto"> Mostrar o versículo (na tradução escolhida) com a palavra tônica destacada</label>
     <label style="font-weight:normal"><input id="detalhes" type="checkbox" style="width:auto"> Mostrar detalhes (ilustração, passos práticos, ligações, oração)</label>
     <div id="msg" class="msg" role="status"></div>
-    <div class="peq">Sem tema, a IA cria um. Sempre confira os versículos de apoio na sua Bíblia antes de pregar. Ao imprimir, o esboço sai em uma folha de 14 x 22 cm (escolha tamanho real, sem ajustar à página). Chave grátis em <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>.</div>
+    <div class="peq">Sem tema, a IA cria um. Sempre confira os versículos de apoio na sua Bíblia antes de pregar. Ao imprimir, o esboço sai em uma folha de A4 (escolha tamanho real, sem ajustar à página). Chave grátis em <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>.</div>
   </div>
 
   <div id="saida"></div>
@@ -343,7 +362,11 @@ if (!guardado || guardado === 'gemini-2.5-flash') guardado = MODELOS[0];
 $('chave').value = MMChave.ler();
 $('modelo').value = guardado;
 
+const CURTO = 'FRASES RESUMIDAS (obrigatório): cada frase com no máximo 12 palavras, um campo = uma frase, sem repetir ideias. O esboço inteiro precisa caber em UMA folha A4; em passagens longas, resuma ainda mais.';
 const TIPOS = {
+  talking: { nome: 'Talking Points' },
+  mentais: { nome: 'Palavras mentais' },
+  blocos: { nome: 'Em blocos' },
   expositivo: { nome: 'Expositivo', regra: 'EXPOSITIVO: cubra a passagem do começo ao fim, na ordem, juntando versículos vizinhos. 5 a 8 tópicos (máximo 9), cada um tirado de um trecho do texto.' },
   tematico:   { nome: 'Temático',   regra: 'TEMÁTICO: parta do tema e use o texto principal como base, com versículos de outros lugares da Bíblia como apoio. 3 a 5 tópicos; o ref de cada tópico pode ser de outro livro. Não precisa cobrir a passagem toda. 1 ou 2 partes bastam.' },
   textual:    { nome: 'Textual',    regra: 'TEXTUAL: tire do próprio texto as ideias principais, sem cobrir tudo. 3 a 4 tópicos, cada um com uma ideia central do texto, na ordem em que aparecem. 1 ou 2 partes bastam.' },
@@ -383,9 +406,9 @@ function caberNaFolha() {
   document.body.appendChild(ref);
   const pxmm = ref.getBoundingClientRect().width / 100;
   ref.remove();
-  const L = 130, A = 210;
+  const L = 190, A = 260;
   let z = 1.4;
-  for (; z >= 0.35; z -= 0.02) {
+  for (; z >= 0.15; z -= 0.02) {
     sd.style.zoom = z;
     sd.style.width = (L / z) + 'mm';
     if (sd.getBoundingClientRect().height <= A * pxmm) break;
@@ -587,7 +610,7 @@ function render(d, rotulo, modo) {
   $('rodape').style.display = 'block';
 }
 
-/* ---------- Editor manual: escrever e editar à mão (1 folha, 14 x 22 cm) ---------- */
+/* ---------- Editor manual: escrever e editar à mão (1 folha, A4) ---------- */
 let modoEditor = false, ED = null, edVerMostrar = false;
 const ED_CHAVE = 'esboco_editor_v1';
 const ED_EXEMPLO = {
@@ -625,7 +648,7 @@ function edCarregar() {
 function paginaAjustar(on) {
   let st = $('pgstyle');
   if (!st) { st = document.createElement('style'); st.id = 'pgstyle'; document.head.appendChild(st); }
-  st.textContent = on ? '@page { size: 14cm 22cm; margin: 5mm; }' : '';
+  st.textContent = on ? '@page { size: A4; margin: 10mm; }' : '';
 }
 function sairEditor() {
   modoEditor = false;
@@ -710,7 +733,7 @@ function abrirEditor(estado) {
   add(tr, 'div', 'ed-status').id = 'edstatus';
   const inp = add(s, 'input'); inp.type = 'file'; inp.id = 'edabrir'; inp.accept = '.json,application/json'; inp.style.display = 'none';
   inp.addEventListener('change', edAbrirArquivo);
-  add(s, 'div', 'ed-dica', 'Toque em qualquer texto da folha para escrever. Tudo é salvo sozinho neste aparelho. Ao imprimir, o papel é 14 x 22 cm: escolha tamanho real (100%), sem ajustar à página.');
+  add(s, 'div', 'ed-dica', 'Toque em qualquer texto da folha para escrever. Tudo é salvo sozinho neste aparelho. Ao imprimir, o papel é A4: escolha tamanho real (100%), sem ajustar à página.');
 
   const f = add(s, 'div', 'ed-folha'); f.id = 'edfolha';
   [['ed-titulo', 'Título do sermão', 'titulo', 'div'], ['ed-ref', 'Texto bíblico', 'ref', 'div'], ['ed-tema', 'Tema / ideia central', 'tema', 'div']].forEach(c => {
@@ -875,7 +898,7 @@ function edAbrirArquivo(e) {
   };
   r.readAsText(f); e.target.value = '';
 }
-/* Impressão: reduz a letra, se precisar, para caber em UMA folha de 14 x 22 cm */
+/* Impressão: reduz a letra, se precisar, para caber em UMA folha de A4 */
 function caberEditor() {
   const f = $('edfolha'), s = $('saida'); if (!f) return;
   s.classList.add('imp');
@@ -883,16 +906,18 @@ function caberEditor() {
   ref.style.cssText = 'position:absolute;visibility:hidden;height:0;width:100mm';
   document.body.appendChild(ref);
   const pxmm = ref.getBoundingClientRect().width / 100; ref.remove();
-  f.style.width = '130mm';
-  let fs = ED.fs || 10;
+  f.style.width = '190mm';
+  let fs = Number(f.dataset.fs) || ED.fs || 10;
   for (; fs >= 6; fs -= 0.25) {
     f.style.fontSize = fs + 'pt';
-    if (f.getBoundingClientRect().height <= 208 * pxmm) break;
+    if (f.getBoundingClientRect().height <= 270 * pxmm) break;
   }
+  const alt = f.getBoundingClientRect().height;
+  if (alt > 270 * pxmm) s.style.zoom = 255 * pxmm / alt;
 }
 function soltarEditor() {
   const f = $('edfolha'), s = $('saida');
-  s.classList.remove('imp');
+  s.classList.remove('imp'); s.style.zoom = '';
   if (f) { f.style.width = ''; f.style.fontSize = ''; }
 }
 
@@ -1307,6 +1332,7 @@ $('gerar').addEventListener('click', async () => {
   const modelo = $('modelo').value.trim() || MODELOS[0];
   const msg = $('msg');
   msg.className = 'msg'; msg.textContent = '';
+  if (['blocos', 'mentais', 'talking'].includes($('tipo').value)) { gerarBlocos(tema, texto, passagem, chave, modelo); return; }
   if (!texto) { msg.className = 'msg erro'; msg.textContent = 'Informe o texto bíblico.'; return; }
   if (!chave) { msg.className = 'msg erro'; msg.textContent = 'Cole a chave da API do Google AI Studio.'; return; }
   MMChave.guardar(chave);
@@ -1338,7 +1364,7 @@ $('gerar').addEventListener('click', async () => {
       (picks ? '\nPALAVRAS TÔNICAS JÁ ESCOLHIDAS NO TEXTO DA ' + sigla + ' (obrigatório: use exatamente estas como chave de cada versículo, na ordem, um tópico por versículo; a ligacao de cada tópico termina apontando para a chave do próximo tópico):\n' + vs.map((v, i) => v.ref + ' → ' + picks[i]).join('\n') : '') +
       '\nTema: ' + (tema || '(crie um tema curto e forte)') +
       '\nTradução bíblica: ' + nomeTrad(sigla) + '. As palavras tônicas (chave) e os trechos de versículos devem ser exatamente desta tradução; se o texto dos versículos veio acima, ele manda. O exemplo do sistema serve só de formato (foi escrito em Neemias e em outra tradução): não reaproveite palavras dele.' +
-      '\nTipo de esboço: ' + TIPOS[tipoSel].regra;
+      '\nTipo de esboço: ' + TIPOS[tipoSel].regra + '\n' + CURTO;
     const corpo = {
       systemInstruction: { parts: [{ text: INSTRUCAO }] },
       contents: [{ role: 'user', parts: [{ text: pedido }] }],
@@ -1386,6 +1412,142 @@ $('gerar').addEventListener('click', async () => {
 
 /* texto que vem da Bíblia explicada (?ref=João 3:16) */
 { const ref = new URLSearchParams(location.search).get('ref'); if (ref) $('texto').value = ref; }
+</script>
+<script>
+/* ---------- Editor em blocos (Gancho, Processo, Fechamento) ---------- */
+const BL_CHAVE = 'esboco_blocos_v2';
+let BL = null;
+const blVazio = () => ({ fs: 10, titulo: '', sub: '', ref: '', blocos: [blNovoBloco()] });
+const blValido = o => !!o && Array.isArray(o.blocos) && o.blocos.every(b => Array.isArray(b) && Array.isArray(b[1]) && b[1].every(Array.isArray));
+function blSalvar() { try { localStorage.setItem(BL_CHAVE, JSON.stringify(BL)); } catch (e) {} }
+function blLer(n) { return [...n.childNodes].map(c => c.nodeType === 3 ? c.textContent : /^(B|STRONG)$/.test(c.tagName) ? '**' + blLer(c) + '**' : blLer(c)).join(''); }
+function blCopiar() {
+  const c = $('edfolha').cloneNode(true); c.removeAttribute('id'); c.querySelectorAll('button').forEach(b => b.remove());
+  c.style.cssText = 'position:fixed;left:-9999px;top:0;font-size:16pt'; document.body.appendChild(c);
+  const sel = getSelection(), r = document.createRange(); r.selectNodeContents(c); sel.removeAllRanges(); sel.addRange(r);
+  const ok = document.execCommand('copy'); sel.removeAllRanges(); c.remove();
+  $('msg').className = ok ? 'msg' : 'msg erro'; $('msg').textContent = ok ? 'Copiado. Cole no Word ou no Docs.' : 'Não consegui copiar. Selecione o texto e copie.';
+  alert($('msg').textContent);
+}
+function blCampo(obj, k, ph, cls, tag) {
+  const e = el(tag || 'span', cls || '', obj[k] || '');
+  const rico = BL.tp && obj !== BL;
+  if (rico) e.innerHTML = e.innerHTML.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[[^\]]*\]/g, '<i>$&</i>');
+  e.setAttribute('contenteditable', 'true'); e.setAttribute('data-ph', ph);
+  e.addEventListener('input', () => { obj[k] = rico ? blLer(e) : e.textContent; blSalvar(); });
+  e.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); e.blur(); } });
+  e.addEventListener('paste', ev => { ev.preventDefault(); document.execCommand('insertText', false, ev.clipboardData.getData('text').replace(/\s+/g, ' ')); });
+  return e;
+}
+function blTrocar(novo, pergunta) {
+  if (pergunta && !confirm(pergunta)) return;
+  BL = novo; blSalvar(); blAbrir();
+}
+function blNovoBloco() { if (BL && BL.tp) return ['FICHA', [['', '']]]; if (BL && BL.mentais) return ['', [['', '']]]; return ['', [['Foco', ''], ['Ilustração', ''], ['Aplicação', '']]]; }
+function blBaixar() {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(BL, null, 1)], { type: 'application/json' }));
+  a.download = 'esboco_em_blocos.json'; document.body.appendChild(a); a.click(); a.remove();
+}
+function blAbrir() {
+  if (!BL) { try { const o = JSON.parse(localStorage.getItem(BL_CHAVE)); if (blValido(o)) BL = o; } catch (e) {} }
+  if (!BL) BL = blVazio();
+  modoEditor = true; paginaAjustar(true);
+  const s = $('saida'); s.innerHTML = ''; s.classList.add('ed');
+  const tam = d => { BL.fs = Math.max(6, Math.min(16, BL.fs + d)); blSalvar(); blAbrir(); };
+  const barra = add(s, 'div', 'ed-barra');
+  edBtn(barra, '🖨 Imprimir', 'Imprimir ou salvar em PDF', () => window.print(), 'ed-prin');
+  edBtn(barra, '📋 Copiar', 'Copiar para Word ou Docs', blCopiar);
+  edBtn(barra, '＋ Bloco', 'Acrescentar bloco', () => { BL.blocos.push(blNovoBloco()); blSalvar(); blAbrir(); });
+  edBtn(barra, 'A −', 'Letra menor', () => tam(-0.5));
+  edBtn(barra, 'A ＋', 'Letra maior', () => tam(0.5));
+  edBtn(barra, '💾 Salvar arquivo', 'Baixar o esboço', blBaixar);
+  edBtn(barra, '📂 Abrir arquivo', 'Abrir um esboço salvo', () => inp.click());
+  edBtn(barra, '📄 Novo em branco', 'Começar outro tema', () => blTrocar({ tp: BL.tp, mentais: BL.mentais, fs: BL.fs, titulo: '', sub: '', ref: '', blocos: [blNovoBloco()] }, 'Começar em branco? Salve o arquivo antes, se quiser guardar o atual.'));
+  const inp = add(s, 'input'); inp.type = 'file'; inp.accept = '.json,application/json'; inp.style.display = 'none';
+  inp.onchange = () => {
+    const arq = inp.files[0]; if (!arq) return;
+    arq.text().then(t => { const o = JSON.parse(t); if (!blValido(o)) throw 0; o.fs = Number(o.fs) || 10; blTrocar(o); })
+      .catch(() => alert('Este arquivo não é um esboço em blocos.'));
+  };
+  add(s, 'div', 'ed-dica', 'Toque em qualquer texto para editar. Tudo é salvo sozinho neste aparelho. Imprima em tamanho real (A4).');
+  const f = add(s, 'div', 'ed-folha'); f.id = 'edfolha'; f.dataset.fs = BL.fs; if (BL.mentais) f.classList.add('mentais'); if (BL.tp) f.classList.add('tp');
+  f.style.setProperty('font-size', (BL.fs * 1.6) + 'px');
+  f.appendChild(blCampo(BL, 'titulo', 'Tema', 'ed-titulo', 'div'));
+  f.appendChild(blCampo(BL, 'sub', 'Subtítulo', 'ed-tema', 'div'));
+  f.appendChild(blCampo(BL, 'ref', 'Texto bíblico', 'ed-ref', 'div'));
+  add(f, 'div', 'ed-hr');
+  BL.blocos.forEach((b, i) => {
+    const d = add(f, 'div', 'bl-item'), cab = add(d, 'div', 'bl-cab');
+    cab.appendChild(blCampo(b, 0, 'Título do bloco', 'bl-tit'));
+    edBtn(cab, '✕', 'Apagar bloco', () => { if (confirm('Apagar este bloco?')) { BL.blocos.splice(i, 1); blSalvar(); blAbrir(); } }, 'bl-x');
+    b[1].forEach(c => {
+      const l = add(d, 'div', 'bl-campo');
+      if (c[0]) add(l, 'b', '', c[0] + ':');
+      l.appendChild(blCampo(c, 1, 'escreva aqui'));
+    });
+  });
+  $('msg').textContent = ''; s.style.display = 'block'; $('rodape').style.display = 'block';
+}
+async function gerarBlocos(tema, texto, passagem, chave, modelo) {
+  const msg = $('msg'), btn = $('gerar');
+  const falhar = m => { msg.className = 'msg erro'; msg.textContent = m; };
+  if (!tema && !texto) return falhar('Escreva o tema (ou o texto bíblico).');
+  if (!chave) return falhar('Cole a chave da API do Google AI Studio.');
+  MMChave.guardar(chave); localStorage.setItem('esboco_modelo', modelo);
+  btn.disabled = true;
+  const sigla = tradValida($('traducao').value);
+  try {
+    let fonte = passagem;
+    if (!fonte && texto) {
+      msg.textContent = 'Buscando o texto na ' + sigla + '...';
+      try { const vs = await bibVersos(sigla, texto); if (vs) fonte = vs.slice(0, 200).map(v => '[' + v.ref + '] ' + v.texto).join('\n'); } catch (e) {}
+    }
+    msg.textContent = 'Gerando o esboço... (pode levar até 1 minuto)';
+    const instrucao = 'Você prepara esboços de sermão em português do Brasil, fiéis ao texto bíblico, com frases curtas e simples. Responda só com JSON neste formato: ' +
+      '{"titulo":"","subtitulo":"","referencia":"","gancho":{"ideia":"","texto":""},"processo":[{"titulo":"O Processo ...","versiculos":"v. 1–4","foco":"","ilustracao":"","aplicacao":""}],"fechamento":{"resumo":"","oracao":""}}. ' +
+      'gancho.ideia mostra uma tensão da vida real; gancho.texto apresenta a passagem. processo tem 3 itens (ou quantos a passagem pedir, até 5), em ordem, cada um com seus versículos. ' +
+      'ilustracao é uma imagem do cotidiano em uma frase; aplicacao é uma ação concreta para a semana. resumo retoma cada bloco com seus versículos e diz o resultado, sem prometer o que o texto não promete. oracao é o convite da oração final.';
+    const pedido = 'Tema escolhido pelo pastor: ' + (tema || '(crie a partir do texto)') +
+      '\nTexto bíblico: ' + (texto || '(escolha a passagem mais adequada ao tema)') +
+      '\nTradução: ' + nomeTrad(sigla) + (fonte ? '\nVersículos (use como única fonte do texto principal):\n' + fonte : '');
+    const mentais = $('tipo').value === 'mentais';
+    const instrMentais = 'Você prepara um mapa de memória para o pastor lembrar o sermão enquanto prega, fiel ao texto bíblico, em português do Brasil. Responda só com JSON: {"titulo":"","referencia":"","blocos":[{"titulo":"Gancho","versiculos":"","palavras":["",""]}]}. ' +
+      'Blocos em ordem: Gancho, 3 a 5 pontos do texto, Fechamento. Em cada bloco, 3 a 6 palavras concretas e fáceis de visualizar (uma palavra cada, no máximo duas), na ordem em que serão faladas: ideia, ilustração, aplicação. Sem frases. Tudo cabe em uma folha A4.';
+    const talking = $('tipo').value === 'talking';
+    const instrTalking = 'Atue como um especialista em homilética e oratória de púlpito. Crie um esboço bíblico em fichas de discurso (laudas executivas), para ler rápido sem perder o contato visual. Português do Brasil, fiel ao texto. ' +
+      'Responda só com JSON: {"titulo":"","referencia":"","fichas":[{"titulo":"","linhas":[""]}]}. Exatamente 6 fichas: Introdução/Gancho, Contexto Bíblico, Ponto 1, Ponto 2, Ponto 3, Apelo/Conclusão. ' +
+      'Cada ficha: 3 a 4 tópicos curtos (ou 1 parágrafo de impacto), no máximo 45 palavras. Cada ponto inclui uma aplicação prática. Frases curtas, diretas, na ordem direta. Só deixas, nunca o texto da pregação por extenso. ' +
+      'Palavras-chave em CAIXA ALTA entre ** **. Marcações de oratória entre colchetes, como [PAUSA], [OLHAR PARA A IGREJA], [LER O VERSÍCULO], [ÊNFASE]. Ajuste o ritmo ao tempo de ' + ($('tempo').value.trim() || '30 minutos') + '. O conjunto precisa caber em uma folha A4.';
+    const j = await chamar(chave, { systemInstruction: { parts: [{ text: talking ? instrTalking : mentais ? instrMentais : instrucao + ' ' + CURTO }] }, contents: [{ role: 'user', parts: [{ text: pedido }] }],
+      generationConfig: { temperature: 0.7, responseMimeType: 'application/json', maxOutputTokens: 16384 } }, modelo);
+    const d = lerJSON(textoDaResposta(j));
+    const t = v => String(v || '').replace(/\*\*/g, '');
+    if (talking) {
+      if (!Array.isArray(d.fichas) || !d.fichas.length) throw new SyntaxError('formato');
+      BL = { tp: true, fs: 12, titulo: 'Talking Points', sub: tema || t(d.titulo), ref: (texto || t(d.referencia)) + ' · ' + ($('tempo').value.trim() || '30 minutos'),
+        blocos: d.fichas.map((f, i) => ['FICHA ' + String(i + 1).padStart(2, '0') + ' — ' + t(f.titulo), [].concat(f.linhas || []).map(l => ['', String(l)])]) };
+    } else if (mentais) {
+      if (!Array.isArray(d.blocos) || !d.blocos.length) throw new SyntaxError('formato');
+      BL = { mentais: true, fs: (BL && BL.fs) || 10, titulo: tema || t(d.titulo), sub: 'Palavras mentais', ref: texto || t(d.referencia),
+        blocos: d.blocos.map((b, i) => [(i + 1) + '. ' + t(b.titulo) + (b.versiculos ? ' (' + t(b.versiculos) + ')' : ''), [['', [].concat(b.palavras || []).map(t).join('  →  ').toUpperCase()]]]) };
+    } else {
+    if (!d.gancho || !Array.isArray(d.processo) || !d.processo.length || !d.fechamento) throw new SyntaxError('formato');
+    BL = { fs: (BL && BL.fs) || 10, titulo: tema || t(d.titulo), sub: t(d.subtitulo), ref: texto || t(d.referencia), blocos: [
+      ['Bloco 1 — O Gancho (Abertura)', [['Ideia', t(d.gancho.ideia)], ['Texto', t(d.gancho.texto)]]],
+      ...d.processo.map((p, i) => ['Bloco ' + (i + 2) + ' — ' + t(p.titulo) + (p.versiculos ? ' (' + t(p.versiculos) + ')' : ''),
+        [['Foco', t(p.foco)], ['Ilustração', t(p.ilustracao)], ['Aplicação', t(p.aplicacao)]]]),
+      ['Bloco ' + (d.processo.length + 2) + ' — Fechamento (O Resultado)', [['Resumo', t(d.fechamento.resumo)], ['Oração final', t(d.fechamento.oracao)]]]
+    ] };
+    }
+    blSalvar(); ULTIMO = null; blAbrir();
+    msg.textContent = 'Esboço pronto. Confira os versículos na sua Bíblia.' + (fonte ? '' : ' A IA escreveu o texto bíblico de memória.');
+    $('saida').scrollIntoView({ behavior: 'smooth' });
+  } catch (e) {
+    falhar(e instanceof SyntaxError || e instanceof FormatoErro ? 'A IA não devolveu o esboço no formato certo. Clique em Gerar de novo.' : 'Não consegui gerar: ' + (e.message === 'REDE' ? 'sem conexão com a internet.' : e.message));
+  } finally { btn.disabled = false; }
+}
+$('abrirblocos').addEventListener('click', () => { blAbrir(); $('saida').scrollIntoView({ behavior: 'smooth' }); });
 </script>
 </div></body>
 </html>
