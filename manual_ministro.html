@@ -97,8 +97,8 @@ sup{font-size:.7em;font-weight:700;color:var(--azul);margin-right:3px;line-heigh
 .assina label{font-weight:600}.assina .bt{margin-top:12px}
 .bt{display:inline-block;min-height:50px;padding:11px 20px;border:2px solid var(--azul);border-radius:12px;background:#fff;color:var(--azul);font-weight:700;cursor:pointer;margin:0 6px 8px 0}
 .bt:hover{background:var(--ceu)}
-.bt.sim{background:var(--azul);color:#fff;width:100%;min-height:60px;font-size:1.15rem;margin:22px 0 10px}.bt.sim:hover{background:var(--noite)}
-.aviso{min-height:1.6em;font-weight:600}
+.bt.sim{background:var(--azul);color:#fff;width:100%;min-height:60px;font-size:1.15rem;margin:8px 0 10px}.bt.sim:hover{background:var(--noite)}
+.aviso{margin-top:12px;min-height:1.6em;font-weight:600}
 .vai{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--linha);padding-top:24px}
 .vai a{padding:12px 0;font-weight:700;text-decoration:none;line-height:1.3}
 .vai a small{display:block;color:var(--mut);font-weight:500;font-size:.88rem}
@@ -670,7 +670,7 @@ function inicio(){
  $('q').value=termo;$('q').oninput=e=>{termo=e.target.value;grupo='';listar()};
  $('filtro').onclick=e=>{const b=e.target.closest('button');if(b){grupo=b.dataset.g;termo=$('q').value='';listar()}};listar()}
 // cartas: {Nome do campo|tipo=valor}, ? some se ficar vazio, @DATA, @ASSINA, @LINHA
-const ENDER='Rua Senador José Ermírio de Moraes, 199, Jardim São Fernando, Ferraz de Vasconcelos, SP';
+const ENDER='Rua Senador José Ermírio de Moraes, 199, Jardim São Fernando, Ferraz de Vasconcelos, SP',EMAIL='obpcsaofernando199@gmail.com';
 const CAMPO=/\{([^}|=]+)(?:\|(\w+))?(?:=([^}]*))?\}/g;
 const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 const dia=v=>{const [a,m,d]=v.split('-');return+d+(+d===1?'º':'')+' de '+MES[m-1]+' de '+a};
@@ -707,7 +707,7 @@ function fazPDF(J,titulo,bl){const d=new J({unit:'mm',format:'a4',compress:true}
    y+=h?8:b.k==='dt'?6:3.6}
   return pg};
  let fs=13.5;while(fs>10.5&&passa(fs)>1)fs-=.5;passa(fs,true);
- for(let i=1,n=d.getNumberOfPages();i<=n;i++){d.setPage(i);d.setFont('times','normal');d.setFontSize(9.5);d.setTextColor(70);d.text(ENDER,105,286,{align:'center'});d.setTextColor(0)}
+ for(let i=1,n=d.getNumberOfPages();i<=n;i++){d.setPage(i);d.setFont('times','normal');d.setFontSize(9.5);d.setTextColor(70);d.text(ENDER,105,282,{align:'center'});d.text('E-mail: '+EMAIL,105,287,{align:'center'});d.setTextColor(0)}
  return d.output('blob')}
 function carta(n){const c=CERIMONIAS[n],txt=c[3][0][1],v={},cps=[];
  for(const m of txt.matchAll(CAMPO)){if(cps.some(x=>x[0]===m[1]))continue;cps.push([m[1],m[2]]);v[m[1]]=m[3]==='END'?ENDER:m[3]||''}
@@ -715,16 +715,15 @@ function carta(n){const c=CERIMONIAS[n],txt=c[3][0][1],v={},cps=[];
  cps.push(['Data da carta','data']);v['Data da carta']=hoje();
  $('tela').innerHTML='<div class="topo so-tela"><div class="w"><a href="#">Voltar para a lista</a><h1>'+esc(c[0])+'</h1></div></div><div class="w carta"><form class="form" id="form"><h2>Preencha a carta</h2><p>'+esc(c[2].join(' '))+' O que ficar vazio sai com uma linha para escrever à mão.</p>'
   +cps.map(([k,t],i)=>'<label>'+esc(k)+(t==='longo'?'<textarea rows="3" data-c="'+i+'"></textarea>':'<input data-c="'+i+'" type="'+(t==='data'?'date':t==='hora'?'time':k.startsWith('Telefone')?'tel':'text')+'"'+(t==='num'?' inputmode="numeric"':'')+' autocomplete="off">')+'</label>').join('')
-  +'<section class="assina" id="assina"></section><button class="bt sim" id="cp" type="button">Compartilhar em PDF</button><button class="bt" id="bx" type="button">Baixar PDF</button><button class="bt" id="im" type="button">Imprimir</button><button class="bt" id="cc" type="button">Copiar texto</button><p class="aviso" id="av" role="status"></p></form><article class="folha" id="folha" aria-label="Como a carta vai ficar"></article></div>';
+  +'<section class="assina" id="assina"></section><p class="aviso" id="av" role="status"></p><button class="bt sim" id="cp" type="button">Compartilhar em PDF</button><button class="bt" id="bx" type="button">Baixar PDF</button><button class="bt" id="im" type="button">Imprimir</button><button class="bt" id="cc" type="button">Copiar texto</button></form><article class="folha" id="folha" aria-label="Como a carta vai ficar"></article></div>';
  const bl=()=>blocos(txt,v),av=t=>{if($('av'))$('av').textContent=t};
- const ver=()=>{if(!$('folha'))return;$('folha').innerHTML='<img class="logo" src="'+LOGO+'" alt="Igreja O Brasil para Cristo, Jardim São Fernando">'+bl().map(b=>b.k==='h'?'<h2>'+esc(b.t)+'</h2>':b.k==='ass'?'<div class="ass">'+(assina&&!b.vazia?'<img src="'+assina.src+'" alt="Assinatura">':'')+'<span>'+(b.c?'<b>'+esc(b.t)+'</b>'+b.c:esc(b.t))+'</span></div>':'<p'+(b.k==='p'?'':' class="'+b.k+'"')+'>'+esc(b.t)+'</p>').join('')+'<p class="end">'+ENDER+'</p>'};
+ const ver=()=>{if(!$('folha'))return;$('folha').innerHTML='<img class="logo" src="'+LOGO+'" alt="Igreja O Brasil para Cristo, Jardim São Fernando">'+bl().map(b=>b.k==='h'?'<h2>'+esc(b.t)+'</h2>':b.k==='ass'?'<div class="ass">'+(assina&&!b.vazia?'<img src="'+assina.src+'" alt="Assinatura">':'')+'<span>'+(b.c?'<b>'+esc(b.t)+'</b>'+b.c:esc(b.t))+'</span></div>':'<p'+(b.k==='p'?'':' class="'+b.k+'"')+'>'+esc(b.t)+'</p>').join('')+'<p class="end">'+ENDER+'<br>E-mail: '+EMAIL+'</p>'};
  const caixa=()=>{const s=$('assina');if(!s)return;s.classList.remove('falta');
-  s.innerHTML='<h2>Assinatura</h2>'+(assina?'<p>Liberada neste aparelho. Sai em todas as cartas.</p><button class="bt" type="button" id="xa">Trancar de novo</button>':'<p>Digite a senha uma vez neste aparelho. Depois a assinatura sai sozinha em todas as cartas.</p><label for="sa">Senha</label><input id="sa" type="password" inputmode="numeric" autocomplete="off"><button class="bt" type="button" id="la">Liberar a assinatura</button>');
+  s.innerHTML='<h2>Assinatura</h2>'+(assina?'<p>Liberada neste aparelho. Sai em todas as cartas.</p><button class="bt" type="button" id="xa">Trancar de novo</button>':'<p>Digite os 4 números da senha. É só uma vez neste aparelho.</p><label for="sa">Senha</label><input id="sa" type="password" inputmode="numeric" maxlength="4" autocomplete="off">');
   if(assina){$('xa').onclick=async()=>{assina=null;try{await cofre(a=>a.delete('img'))}catch{}av('Assinatura trancada neste aparelho.');caixa();ver()};return}
-  const abre=async()=>{const e=$('la'),q=$('sa').value.trim();if(!q){av('Digite a senha da assinatura.');$('sa').focus();return}if(e.disabled)return;e.disabled=true;e.textContent='Conferindo...';
-   try{if(!globalThis.crypto?.subtle)throw Error('sem');assina=await destranca(q)}catch(x){av(x.message==='sem'?'Abra o manual pelo site para usar a assinatura.':'Senha errada. Tente de novo.');e.disabled=false;e.textContent='Liberar a assinatura';$('sa')?.select();return}
-   try{await cofre(a=>a.put(assina,'img'));av('Assinatura liberada.')}catch{av('Assinatura liberada, mas este aparelho não deixou guardar.')}caixa();ver()};
-  $('la').onclick=abre;$('sa').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();abre()}}};
+  const e=$('sa');e.oninput=async()=>{if(e.value.length<4)return;const q=e.value;e.disabled=true;av('Conferindo a senha...');
+   try{if(!globalThis.crypto?.subtle)throw Error('sem');assina=await destranca(q)}catch(x){av(x.message==='sem'?'Abra o manual pelo site para usar a assinatura.':'Senha errada. Tente de novo.');e.disabled=false;e.value='';e.focus();return}
+   try{await cofre(a=>a.put(assina,'img'));av('Assinatura liberada.')}catch{av('Assinatura liberada, mas este aparelho não deixou guardar.')}caixa();ver()}};
  $('form').onsubmit=e=>e.preventDefault();
  for(const e of document.querySelectorAll('[data-c]')){const k=cps[e.dataset.c][0];e.value=v[k];e.oninput=()=>{v[k]=e.value;if(k.startsWith('Telefone'))mem.set('tel',e.value);ver()}}
  // sem assinatura: avisa uma vez; no segundo toque manda sem ela
