@@ -1,14 +1,13 @@
-/* FCOSTA — NUVEM: guarda os dados das páginas (localStorage) no Firebase do Sérgio
-   e traz de volta em qualquer aparelho (PC e celular).
-   Uso: <script src="nuvem-sync.js"></script> logo no começo do <head> (sem defer, para pegar todas as gravações)
-   - Precisa entrar UMA vez por aparelho (e-mail e senha do Firebase fcosta2026).
-   - Nada é apagado na primeira vez: o que já está no aparelho sobe para a nuvem.
-   - Cada dado tem um "horário"; vale sempre o mais novo.
-   - Local na nuvem: central_sync/<uid>/k/<chave> = {v: valor (texto) ou null se apagado, t: horário} */
+/* NUVEM DO MANUAL: guarda na conta do Sérgio só o que é do manual (pedidos de oração, visitas,
+   esboços e ajustes da Bíblia) e traz de volta no PC e no celular.
+   Uso: <script src="manual-nuvem.js"></script> no começo do <head>, sem defer.
+   - Entra uma vez por aparelho. Os dados vão trancados com a senha dele.
+   - Cada dado tem um horário; vale o mais novo. A chave do Google não sobe.
+   - Os outros dados deste navegador não são lidos nem mudados. */
 (function () {
   'use strict';
-  if (window.__fcNuvem) return;
-  window.__fcNuvem = true;
+  if (window.__mmNuvem) return;
+  window.__mmNuvem = true;
 
   var CFG = {
     apiKey: 'AIzaSyBo3zQ-yUNJ2Zk9d6jkEpslF-bsrFcRu8I',
@@ -20,9 +19,8 @@
     appId: '1:131225040087:web:d468aad3d80bd26aaa2c92'
   };
   var SDK = 'https://www.gstatic.com/firebasejs/9.23.0/';
-  var META = '_fc_nuvem_t';            // horários de cada chave neste aparelho
-  // chaves que são só deste aparelho (não sobem)
-  var SO_AQUI = /^(_fc_nuvem|_fc_onde|_fc_nuvem_chave|firebase:|painel_versao_arquivo|painel_faixa_init|controle-v)/;
+  var META = '_mm_nuvem_t';            // horários de cada chave neste aparelho
+  var DO_MANUAL = /^(fc_oracao|fc_visitas|esboco_(?!api_key)|bib_v)/;
 
   var LS = window.localStorage;
   if (!LS) return;
@@ -32,35 +30,17 @@
   var getOrig = Storage.prototype.getItem;
   function lerLS(k) { return getOrig.call(LS, k); }
 
-  /* (10/12/2026, v73) ONDE ESTÁ CADA DADO: anota qual página usa cada chave (_fc_onde, só deste aparelho).
-     A busca da Central usa isso para dizer "está em Recibos" e abrir lá. Só anota, não muda nada. */
-  var PAG = (function () {
-    var p = location.pathname.replace(/^.*?\/(?:central_fcosta|manual_ministro)\//i, '').replace(/^\/+/, '');
-    if (!p || /\/$/.test(p)) p += 'index.html';
-    return decodeURIComponent(p);
-  })();
-  var ondeMem = null, ondeTimer = null;
-  function anotar(k, escrita) {
-    if (!k || /^(_fc_|firebase:)/.test(k) || /(^|\/)(index|copias)\.html$/.test(PAG)) return;
+  // primeira vez com a nuvem própria: aproveita a entrada e os horários que este aparelho já tinha
+  (function () {
+    if (lerLS(META) !== null) return;
+    var velho = {}, novo = {};
+    try { velho = JSON.parse(lerLS('_fc_nuvem_t')) || {}; } catch (e) {}
+    Object.keys(velho).forEach(function (k) { if (DO_MANUAL.test(k)) novo[k] = velho[k]; });
     try {
-      if (!ondeMem) { ondeMem = JSON.parse(lerLS('_fc_onde') || '{}'); if (!ondeMem || typeof ondeMem !== 'object') ondeMem = {}; }
-      if (ondeMem[k] === PAG || (ondeMem[k] && !escrita)) return; // quem grava manda; quem só lê não troca
-      ondeMem[k] = PAG;
-      clearTimeout(ondeTimer);
-      ondeTimer = setTimeout(function () { try { setOrig.call(LS, '_fc_onde', JSON.stringify(ondeMem)); } catch (e) {} }, 800);
+      [['_fc_nuvem_chave', '_mm_nuvem_chave'], ['_fc_nuvem_ja', '_mm_nuvem_ja']].forEach(function (x) { var v = lerLS(x[0]); if (v) setOrig.call(LS, x[1], v); });
+      setOrig.call(LS, META, JSON.stringify(novo));
     } catch (e) {}
-  }
-  /* (v74) também anota qual página abre cada banco IndexedDB ("idb:nome") */
-  try {
-    if (window.indexedDB && !/(^|\/)(index|copias)\.html$/.test(PAG)) {
-      var idbOpen = indexedDB.open.bind(indexedDB);
-      indexedDB.open = function (n) { anotar('idb:' + String(n), true); return idbOpen.apply(null, arguments); };
-    }
-  } catch (e) {}
-  Storage.prototype.getItem = function (k) {
-    if (this === LS) anotar(String(k), false);
-    return getOrig.call(this, k);
-  };
+  })();
 
   function lerMeta() { try { return JSON.parse(lerLS(META)) || {}; } catch (e) { return {}; } }
   function gravarMeta(m) { try { setOrig.call(LS, META, JSON.stringify(m)); } catch (e) {} }
@@ -72,38 +52,38 @@
 
   // marca toda mudança feita pelas páginas
   function marcar(k, v) {
-    if (aplicando || !k || SO_AQUI.test(k)) return;
+    if (aplicando || !k || !DO_MANUAL.test(k)) return;
     var m = lerMeta(); m[k] = agora(); gravarMeta(m);
     fila[k] = { v: v, t: m[k] };
     agendar();
   }
-  /* (15/12/2026, v140) AVISO QUANDO NÃO SALVA: se o navegador recusar a gravação
+  /* AVISO QUANDO NÃO SALVA: se o navegador recusar a gravação
      (memória cheia), mostra uma faixa vermelha. Antes o erro sumia calado. */
   var avisoT = 0;
   function avisoNaoSalvou(k) {
     try {
       if (Date.now() - avisoT < 15000) return; avisoT = Date.now();
       var mostrar = function () {
-        var d = document.getElementById('fc-nao-salvou');
+        var d = document.getElementById('mm-nao-salvou');
         if (!d) {
-          d = document.createElement('div'); d.id = 'fc-nao-salvou'; d.setAttribute('role', 'alert');
+          d = document.createElement('div'); d.id = 'mm-nao-salvou'; d.setAttribute('role', 'alert');
           d.style.cssText = 'position:fixed;left:8px;right:8px;top:8px;z-index:2147483647;background:#b00020;color:#fff;font:600 18px/1.4 system-ui,Arial,sans-serif;padding:14px 16px;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.35)';
           document.body.appendChild(d);
         }
         d.innerHTML = '⚠️ <b>Não consegui salvar!</b> A memória deste navegador está cheia. O que você digitou agora pode se perder. ' +
-          'Abra a Central › Início › 🛟 Desfazer e cópias e baixe uma cópia, ou chame o Claude. ' +
+          'Copie o que você escreveu para outro lugar antes de fechar. ' +
           '<button type="button" style="margin-left:8px;font:inherit;padding:4px 12px;border-radius:8px;border:0;cursor:pointer">Entendi</button>';
         d.querySelector('button').onclick = function () { d.remove(); };
       };
       if (document.body) mostrar(); else document.addEventListener('DOMContentLoaded', mostrar);
-      if (window.console) console.warn('[FCosta] não salvou a chave', k);
+      if (window.console) console.warn('[manual] não salvou a chave', k);
     } catch (e) {}
   }
-  window.__fcAvisoNaoSalvou = avisoNaoSalvou;
+  window.__mmAvisoNaoSalvou = avisoNaoSalvou;
   Storage.prototype.setItem = function (k, v) {
     try { setOrig.call(this, k, v); }
     catch (e) { if (this === LS) avisoNaoSalvou(String(k)); throw e; }
-    if (this === LS) { marcar(String(k), String(v)); anotar(String(k), true); }
+    if (this === LS) { marcar(String(k), String(v)); }
   };
   Storage.prototype.removeItem = function (k) {
     var tinha = getOrig.call(this, k) !== null;
@@ -112,10 +92,10 @@
   };
   Storage.prototype.clear = function () {
     if (this === LS) { // nunca limpar a nuvem por causa de um clear(): só limpa o aparelho
-      var meta = lerLS(META), ch = lerLS('_fc_nuvem_chave');
+      var meta = lerLS(META), ch = lerLS('_mm_nuvem_chave');
       clrOrig.call(this);
       if (meta) setOrig.call(LS, META, meta);
-      if (ch) setOrig.call(LS, '_fc_nuvem_chave', ch);
+      if (ch) setOrig.call(LS, '_mm_nuvem_chave', ch);
       return;
     }
     clrOrig.call(this);
@@ -123,7 +103,7 @@
 
   // ---- cadeado: os dados vão TRANCADOS (AES-GCM) com chave feita da sua senha.
   // Mesmo que alguém leia o banco, só vê letras embaralhadas.
-  var CHAVE = '_fc_nuvem_chave', chave = null;
+  var CHAVE = '_mm_nuvem_chave', chave = null;
   var TE = new TextEncoder(), TD = new TextDecoder();
   function b64(u8) { var s = ''; for (var i = 0; i < u8.length; i++) s += String.fromCharCode(u8[i]); return btoa(s); }
   function ub64(s) { var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
@@ -138,7 +118,7 @@
     });
   }
   // aparelho que JÁ estava ligado na nuvem antes da v102: não é "primeira vez"
-  try { if (lerLS(CHAVE) && !lerLS('_fc_nuvem_ja')) setOrig.call(LS, '_fc_nuvem_ja', 'antes'); } catch (e) {}
+  try { if (lerLS(CHAVE) && !lerLS('_mm_nuvem_ja')) setOrig.call(LS, '_mm_nuvem_ja', 'antes'); } catch (e) {}
   function carregarChave() { var s = lerLS(CHAVE); return s ? importar(ub64(s)) : Promise.resolve(null); }
   function cifrar(txt) {
     var iv = crypto.getRandomValues(new Uint8Array(12));
@@ -153,7 +133,7 @@
     if (v === null || v === undefined) return Promise.resolve({ t: t });
     return cifrar(v).then(function (e) { return { e: e, t: t }; });
   }
-  // (v103) se a senha não abre os dados da nuvem, NÃO sobe nada (não tranca por cima com outra senha)
+  // se a senha não abre os dados da nuvem, NÃO sobe nada (não tranca por cima com outra senha)
   function pronto() { return !!(db && uid && chave && !precisaSenha); }
 
   function agendar() {
@@ -190,15 +170,12 @@
     return corrente;
   }
   function juntarAgora(nuvem) {
-    /* (11/12/2026, v102) PRIMEIRA VEZ neste navegador: a NUVEM manda. Antes, um navegador novo
-       (quase vazio) podia ter um dado "mais novo" e escrever por cima do que estava guardado na nuvem.
-       Agora: tira uma foto do que tem aqui (Desfazer e cópias) e traz tudo da nuvem por cima. */
-    // (v104) vale por CONTA: trocou de e-mail na nuvem = primeira vez de novo (a nuvem dessa conta manda)
-    var ja = lerLS('_fc_nuvem_ja'), primeiraVez = !(ja === 'antes' || ja === uid);
-    if (primeiraVez) { try { window.__fcCopias && window.__fcCopias.foto('antes de entrar na nuvem'); } catch (e) {} }
+    // primeira vez desta conta neste aparelho: a nuvem manda, e o que estava aqui fica em cópia
+    var ja = lerLS('_mm_nuvem_ja'), primeiraVez = !(ja === 'antes' || ja === uid);
+    if (primeiraVez && window.MMCopias) window.MMCopias.guardar();
     var m = lerMeta(), cks = Object.keys(nuvem).filter(function (ck) {
       var k = dec(ck), r = nuvem[ck] || {};
-      if (SO_AQUI.test(k)) return false;
+      if (!DO_MANUAL.test(k)) return false;
       if (primeiraVez && r.e) return true;
       return (r.t || 0) > (m[k] || 0);
     });
@@ -224,14 +201,14 @@
       var sobe = {};
       for (var i = 0; i < LS.length; i++) {
         var kk = LS.key(i);
-        if (!kk || SO_AQUI.test(kk)) continue;
+        if (!kk || !DO_MANUAL.test(kk)) continue;
         var rn = nuvem[cod(kk)];
         if (rn && rn.e && cks.indexOf(cod(kk)) >= 0) continue; // acabou de vir da nuvem (ou não abriu)
         var tAqui = m[kk] || 1; // dado antigo sem horário: sobe, mas perde para qualquer edição datada
         if (!rn || tAqui > (rn.t || 0)) { m[kk] = tAqui; sobe[kk] = { v: lerLS(kk), t: tAqui }; }
       }
       gravarMeta(m);
-      if (!erros && uid && ja !== uid) { try { setOrig.call(LS, '_fc_nuvem_ja', uid); } catch (e) {} }
+      if (!erros && uid && ja !== uid) { try { setOrig.call(LS, '_mm_nuvem_ja', uid); } catch (e) {} }
       if (erros && !avisouSenha) { avisouSenha = true; status('⚠️ Senha mudou? Toque para entrar de novo'); precisaSenha = true; }
       subir(sobe).then(function (ok) { if (!ok && !erros) status('☁️ Tudo em dia'); })
         .catch(function (e) { status('⚠️ Sem nuvem agora'); console.warn('[nuvem]', e && e.message); });
@@ -261,18 +238,18 @@
     if (window.self !== window.top) return; // dentro de iframe não mostra
     var st = document.createElement('style');
     st.textContent =
-      '#fc-nuvem{position:fixed;right:10px;bottom:10px;z-index:2147483000;background:#047857;color:#fff;border:0;border-radius:999px;' +
+      '#mm-nuvem{position:fixed;right:10px;bottom:10px;z-index:2147483000;background:#047857;color:#fff;border:0;border-radius:999px;' +
       'padding:8px 14px;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer;opacity:.92}' +
-      '#fc-nuvem-box{position:fixed;inset:0;z-index:2147483001;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px}' +
-      '#fc-nuvem-box form{background:#fff;color:#17332b;border-radius:16px;padding:20px;width:100%;max-width:380px;font:17px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}' +
-      '#fc-nuvem-box h3{margin:0 0 6px;font-size:21px}#fc-nuvem-box p{margin:0 0 12px;font-size:15px}' +
-      '#fc-nuvem-box input{display:block;width:100%;box-sizing:border-box;font-size:18px;padding:12px;margin:0 0 10px;border:1px solid #9ca3af;border-radius:10px}' +
-      '#fc-nuvem-box button{display:block!important;position:static!important;float:none!important;inset:auto!important;transform:none!important;box-sizing:border-box!important;width:100%!important;font-size:18px!important;font-weight:700!important;padding:12px 16px!important;border-radius:10px!important;border:0!important;cursor:pointer;margin:8px 0 0!important}' +
-      '#fc-nuvem-box .fcn-ok{background:#047857!important;color:#fff!important}#fc-nuvem-box .fcn-b{background:#e5e7eb!important;color:#111!important}' +
-      '#fc-nuvem-box .fcn-erro{color:#b91c1c;font-weight:700;min-height:1.2em}@media print{#fc-nuvem{display:none!important}}';
+      '#mm-nuvem-box{position:fixed;inset:0;z-index:2147483001;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px}' +
+      '#mm-nuvem-box form{background:#fff;color:#17332b;border-radius:16px;padding:20px;width:100%;max-width:380px;font:17px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}' +
+      '#mm-nuvem-box h3{margin:0 0 6px;font-size:21px}#mm-nuvem-box p{margin:0 0 12px;font-size:15px}' +
+      '#mm-nuvem-box input{display:block;width:100%;box-sizing:border-box;font-size:18px;padding:12px;margin:0 0 10px;border:1px solid #9ca3af;border-radius:10px}' +
+      '#mm-nuvem-box button{display:block!important;position:static!important;float:none!important;inset:auto!important;transform:none!important;box-sizing:border-box!important;width:100%!important;font-size:18px!important;font-weight:700!important;padding:12px 16px!important;border-radius:10px!important;border:0!important;cursor:pointer;margin:8px 0 0!important}' +
+      '#mm-nuvem-box .mmn-ok{background:#047857!important;color:#fff!important}#mm-nuvem-box .mmn-b{background:#e5e7eb!important;color:#111!important}' +
+      '#mm-nuvem-box .mmn-erro{color:#b91c1c;font-weight:700;min-height:1.2em}@media print{#mm-nuvem{display:none!important}}';
     document.head.appendChild(st);
     bolha = document.createElement('button');
-    bolha.type = 'button'; bolha.id = 'fc-nuvem';
+    bolha.type = 'button'; bolha.id = 'mm-nuvem';
     bolha.textContent = '☁️ …';
     bolha.onclick = function () {
       if (recarregarAoTocar) { location.reload(); return; }
@@ -282,25 +259,24 @@
   }
   function menuSair() {
     if (confirm('Seus dados estão salvos na nuvem e aparecem no PC e no celular.\n\nQuer SAIR da nuvem neste aparelho?\n(Os dados continuam aqui e na nuvem.)')) {
-      try { remOrig.call(LS, '_fc_nuvem_chave'); } catch (e) {}
-      chave = null;
-      firebase.auth().signOut();
+      try { remOrig.call(LS, '_mm_nuvem_chave'); } catch (e) {}
+      chave = null; desligar(); status('☁️ Entrar na nuvem');
     }
   }
   function abrirLogin() {
-    if (document.getElementById('fc-nuvem-box')) return;
+    if (document.getElementById('mm-nuvem-box')) return;
     var box = document.createElement('div');
-    box.id = 'fc-nuvem-box';
+    box.id = 'mm-nuvem-box';
     box.innerHTML = '<form><h3>☁️ Guardar na nuvem</h3>' +
       '<p>Digite seu e-mail e senha. Só precisa fazer isso uma vez em cada aparelho.</p>' +
       '<input type="email" name="e" placeholder="E-mail" autocomplete="username" required>' +
       '<input type="password" name="s" placeholder="Senha (mínimo 6 letras ou números)" autocomplete="current-password" required>' +
-      '<div class="fcn-erro"></div><button class="fcn-ok" type="submit">Entrar</button>' +
-      '<button class="fcn-b fcn-novo" type="button">Criar acesso novo</button>' +
-      '<button class="fcn-b fcn-esq" type="button">Esqueci a senha</button>' +
-      '<button class="fcn-b fcn-sair" type="button">Agora não</button></form>';
+      '<div class="mmn-erro"></div><button class="mmn-ok" type="submit">Entrar</button>' +
+      '<button class="mmn-b mmn-novo" type="button">Criar acesso novo</button>' +
+      '<button class="mmn-b mmn-esq" type="button">Esqueci a senha</button>' +
+      '<button class="mmn-b mmn-sair" type="button">Agora não</button></form>';
     document.body.appendChild(box);
-    var f = box.querySelector('form'), er = box.querySelector('.fcn-erro');
+    var f = box.querySelector('form'), er = box.querySelector('.mmn-erro');
     function msg(t, ok) { er.style.color = ok ? '#047857' : ''; er.textContent = t; }
     function entrou(cred, senha) {
       msg('Preparando o cadeado…', true);
@@ -309,8 +285,8 @@
         ligar(cred.user.uid);
       });
     }
-    box.querySelector('.fcn-sair').onclick = function () { box.remove(); };
-    box.querySelector('.fcn-esq').onclick = function () {
+    box.querySelector('.mmn-sair').onclick = function () { box.remove(); };
+    box.querySelector('.mmn-esq').onclick = function () {
       var em = f.e.value.trim();
       if (!em) { msg('Digite o seu e-mail primeiro.'); f.e.focus(); return; }
       msg('Enviando…', true);
@@ -320,7 +296,7 @@
         msg((e && /user-not-found/.test(e.code)) ? 'Este e-mail não tem acesso. Toque em "Criar acesso novo".' : 'Não consegui enviar agora. Confira o e-mail e tente de novo.');
       });
     };
-    box.querySelector('.fcn-novo').onclick = function () {
+    box.querySelector('.mmn-novo').onclick = function () {
       var em = f.e.value.trim(), senha = f.s.value;
       if (!em || senha.length < 6) { msg('Digite o e-mail e uma senha com pelo menos 6 letras ou números.'); return; }
       msg('Criando…', true);
@@ -365,8 +341,8 @@
     var r0 = ref;
     ref.once('value').then(function (snap) { return juntar(snap.val()); }).then(function (mudou) {
       if (r0 !== ref) return;
-      if (mudou && primeira && !sessionStorage.getItem('_fc_nuvem_rl')) {
-        try { sessionStorage.setItem('_fc_nuvem_rl', '1'); } catch (e) {}
+      if (mudou && primeira && !sessionStorage.getItem('_mm_nuvem_rl')) {
+        try { sessionStorage.setItem('_mm_nuvem_rl', '1'); } catch (e) {}
         primeira = false;
         recarregarSePuder();
       }
@@ -413,70 +389,5 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar);
   else iniciar();
   // depois de 10 s a página pode recarregar de novo numa próxima mudança
-  setTimeout(function () { try { sessionStorage.removeItem('_fc_nuvem_rl'); } catch (e) {} }, 10000);
-  /* (10/12/2026, v73) ABRIR JÁ NO ACHADO: a busca da Central abre a página com ?achar=palavra.
-     Aqui a página procura a palavra (sem ligar para acento/maiúscula), marca e rola até ela.
-     Uma barrinha embaixo deixa ir para o próximo ▶ / anterior ◀. Não muda nenhum dado. */
-  (function () {
-    var m = location.search.match(/[?&]achar=([^&#]*)/); if (!m) return;
-    function dc(x) { try { return decodeURIComponent(String(x || '').replace(/\+/g, ' ')); } catch (e) { return x; } }
-    var q = dc(m[1]).trim(), onde = dc((location.search.match(/[?&]onde=([^&#]*)/) || [])[1] || '');
-    if (!q) return;
-    function nz(t) { return String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
-    var palavras = nz(q).split(/[^a-z0-9]+/).filter(Boolean).sort(function (a, b) { return b.length - a.length; });
-    var alvo = palavras[0]; if (!alvo) return;
-    var bar, info, achados = [], pos = -1;
-    function montar() {
-      bar = document.createElement('div');
-      bar.id = 'fc-achar';
-      bar.setAttribute('role', 'status');
-      bar.style.cssText = 'position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:2147483646;background:#1d3a6e;color:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 6px 24px rgba(0,0,0,.35);font:600 16px system-ui,sans-serif;max-width:94vw;display:flex;flex-wrap:wrap;align-items:center;gap:8px';
-      function b(t, l, f) { var x = document.createElement('button'); x.type = 'button'; x.textContent = t; x.setAttribute('aria-label', l); x.title = l; x.style.cssText = 'border:0;border-radius:10px;background:#fff;color:#1d3a6e;font:800 18px system-ui;min-width:44px;min-height:40px;cursor:pointer'; x.onclick = f; return x; }
-      var t = document.createElement('span'); t.textContent = '🔎 “' + q + '”'; bar.appendChild(t);
-      info = document.createElement('span'); info.style.cssText = 'font-weight:400;font-size:14px;opacity:.9'; bar.appendChild(info);
-      bar.appendChild(b('◀', 'Achado anterior', function () { ir(-1); }));
-      bar.appendChild(b('▶', 'Próximo achado', function () { ir(1); }));
-      bar.appendChild(b('✕', 'Fechar a procura', function () { limpar(); bar.remove(); }));
-      if (onde) { var o = document.createElement('div'); o.style.cssText = 'flex-basis:100%;font-weight:400;font-size:14px;opacity:.9'; o.textContent = 'O que achei: ' + onde; bar.appendChild(o); }
-      document.body.appendChild(bar);
-    }
-    function limpar() { [].forEach.call(document.querySelectorAll('mark.fc-achar'), function (mk) { var p = mk.parentNode; p.replaceChild(document.createTextNode(mk.textContent), mk); p.normalize(); }); }
-    function varrer() {
-      limpar(); achados = []; pos = -1;
-      var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: function (n) {
-        var p = n.parentNode; if (!p || /^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA|OPTION)$/.test(p.nodeName) || p.closest('#fc-achar') || p.isContentEditable) return NodeFilter.FILTER_REJECT;
-        return nz(n.nodeValue).indexOf(alvo) > -1 ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT; } });
-      var nos = [], n; while ((n = w.nextNode())) nos.push(n);
-      nos.forEach(function (no) {
-        var txt = no.nodeValue, mapa = [], norm = '';
-        for (var i = 0; i < txt.length; i++) { var c = nz(txt[i]); for (var j = 0; j < c.length; j++) { norm += c[j]; mapa.push(i); } }
-        var i0 = norm.indexOf(alvo); if (i0 < 0) return;
-        var ini = mapa[i0], fim = mapa[i0 + alvo.length - 1] + 1;
-        var r = document.createRange(); r.setStart(no, ini); r.setEnd(no, fim);
-        var mk = document.createElement('mark'); mk.className = 'fc-achar'; mk.style.cssText = 'background:#ffe14d;color:#000;border-radius:3px;outline:2px solid #ffb300';
-        try { r.surroundContents(mk); achados.push(mk); } catch (e) {}
-      });
-      [].forEach.call(document.querySelectorAll('input,textarea'), function (el) {
-        if (el.type === 'password' || el.type === 'hidden' || el.closest('#fc-achar')) return;
-        if (nz(el.value).indexOf(alvo) > -1) achados.push(el);
-      });
-      achados.sort(function (a, b) { return a.compareDocumentPosition(b) & 2 ? 1 : -1; });
-    }
-    function visivel(el) { return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length); }
-    function ir(d) {
-      varrer();
-      var vis = achados.filter(visivel);
-      if (!vis.length) { info.textContent = 'Não aparece na tela agora. Abra a lista ou a aba certa e toque ▶.'; return; }
-      pos = window.__fcAcharPos;
-      pos = pos == null ? (d > 0 ? 0 : vis.length - 1) : (pos + d + vis.length) % vis.length;
-      window.__fcAcharPos = pos;
-      var el = vis[pos];
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') { try { el.focus({ preventScroll: true }); el.select(); } catch (e) {} }
-      else el.style.outline = '3px solid #ff6d00';
-      info.textContent = (pos + 1) + ' de ' + vis.length;
-    }
-    function comecar() { montar(); setTimeout(function () { window.__fcAcharPos = null; ir(1); }, 1200); }
-    if (document.readyState === 'complete') comecar(); else window.addEventListener('load', comecar);
-  })();
+  setTimeout(function () { try { sessionStorage.removeItem('_mm_nuvem_rl'); } catch (e) {} }, 10000);
 })();

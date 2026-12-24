@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-<script src="copias-seguranca.js"></script>
-<script src="nuvem-sync.js"></script>
-<script src="fcosta-chaves.js"></script>
+<script src="manual-copias.js"></script>
+<script src="manual-nuvem.js"></script>
+<script src="manual-chave.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bíblia explicada</title>
-<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Manual">
+<link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 :root{--bg:#faf7f2;--fg:#2b2118;--mu:#7a6a5a;--ca:#fff;--ac:#8b4513;--ln:#e4d9ca;--n1:#f3e2c7;--n2:#dbe8d6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1812;--fg:#efe6d8;--mu:#a89884;--ca:#2a231b;--ac:#e0a561;--ln:#41372a;--n1:#4a3a22;--n2:#2f4129}}
@@ -24,7 +24,7 @@ details{margin:8px 0;font-size:14px}details input{margin:6px 0}h2{font-size:15px
 .tb{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.tb select{flex:1;min-width:150px;max-width:100%;padding:9px;border:1px solid var(--ln);border-radius:10px;background:var(--ca);color:var(--fg);font:14px Georgia,serif}.tv{padding:6px 4px;border-bottom:1px solid var(--ln);cursor:pointer}.tv.sel{background:var(--n1)}.tv>b{color:var(--ac);margin-right:5px;font-size:12px;vertical-align:super}.tv .t2{color:var(--mu);margin-top:3px;font-size:15px}.tl{font-size:11px;color:var(--ac);border:1px solid var(--ln);border-radius:8px;padding:0 5px;margin-right:5px;white-space:nowrap}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Figtree:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="ferramentas.css?v=2">
+<link rel="stylesheet" href="ferramentas.css?v=3">
 <style>
 .mm-corpo h2{font-size:22px;text-transform:none;letter-spacing:0;color:var(--tx);margin:26px 0 10px}
 p.s{font-size:16px}.g{gap:8px}
@@ -157,7 +157,7 @@ function esb(b,n,v,res){const ref=b.n+" "+n+(v?":"+v:"");const p=new URLSearchPa
 try{localStorage.setItem("esboco_pre",JSON.stringify({ref:ref,livro:b.n,cap:n,ver:v||"",resumo:res||"",t:Date.now()}))}catch(e){}
 location.href=encodeURI(GEN)+"?"+p.toString()}
 let SMP=null;const ACS={};
-function KEY(){try{return localStorage.getItem("ak")||localStorage.getItem("esb_chave")||""}catch(e){return""}}
+function KEY(){return MMChave.ler()}
 async function getS(){if(SMP)return SMP;
 if(KEY())SMP=async(p,o={})=>{const k=KEY();try{let r,j={};
 for(const m of ["gemini-3.6-flash","gemini-2.5-flash","gemini-flash-latest"]){r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+m+":streamGenerateContent?alt=sse",{method:"POST",signal:o.signal,headers:{"content-type":"application/json","x-goog-api-key":k},body:JSON.stringify({contents:[{parts:[{text:p}]}],generationConfig:{maxOutputTokens:4000}})});
@@ -245,6 +245,6 @@ document.querySelectorAll(".b").forEach(e=>e.classList.toggle("on",e.textContent
 function draw(){const f=Q.value.toLowerCase().trim();L.innerHTML="";T.forEach(([t,bs])=>{const x=bs.filter(b=>b.n.toLowerCase().includes(f));if(!x.length)return;
 L.insertAdjacentHTML("beforeend",`<h2>${t} (${x.length})</h2>`);const g=document.createElement("div");g.className="g";
 x.forEach(b=>{const e=document.createElement("button");e.className="b"+(SER[b.n]?" sr":DET[b.n]?" dt":"");e.textContent=b.n;e.onclick=()=>show(b);g.appendChild(e)});L.appendChild(g)})}
-document.getElementById("ak").value=KEY();document.getElementById("sk").onclick=()=>{try{localStorage.setItem("ak",document.getElementById("ak").value.trim())}catch(e){}SMP=null;document.getElementById("cfg").open=false;alert("Chave salva neste navegador.")};Q.oninput=draw;draw();show(T[0][1][0]);
+document.getElementById("ak").value=KEY();document.getElementById("sk").onclick=()=>{MMChave.guardar(document.getElementById("ak").value);SMP=null;document.getElementById("cfg").open=false;alert("Chave salva neste navegador.")};Q.oninput=draw;draw();show(T[0][1][0]);
 </script></div>
 </body></html>
