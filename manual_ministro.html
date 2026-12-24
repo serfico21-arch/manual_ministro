@@ -249,7 +249,7 @@ html body>.mm-nova{--c:#ffb32e;display:block;margin:14px auto;min-height:54px;pa
 <header><div class="w"><a href="#">Manual do ministro</a><button id="menos" aria-label="Diminuir a letra">A−</button><button id="mais" aria-label="Aumentar a letra">A+</button></div><nav id="abas" aria-label="Ferramentas do pastor"></nav></header>
 <main id="tela"></main>
 <footer><div class="w"><p>Textos bíblicos: Bíblia Livre, <a href="https://creativecommons.org/licenses/by/3.0/br/">CC BY 3.0 BR</a>, com pequenas correções de digitação e sem os títulos dos salmos. Siga também o estatuto da sua igreja e o regimento da sua convenção.</p><p data-versao></p></div></footer>
-<script src="manual-dentro.js?v=19" data-v="19" data-d="24/12/2026"></script>
+<script src="manual-dentro.js?v=20" data-v="20" data-d="24/12/2026"></script>
 <script>
 // [nome, grupo, preparo[], passos[[título, texto]]]   "FALA:" = palavras do ministro
 const CERIMONIAS = [
@@ -1077,9 +1077,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const mem={get(k){try{return localStorage.getItem('mm-'+k)}catch{return null}},set(k,v){try{localStorage.setItem('mm-'+k,v)}catch{}}};
 const GRUPOS=[['Ordenanças','O que Jesus mandou fazer.'],['Família','Do noivado às bodas.'],['Consolo','Doença, luto e visitas.'],['Igreja','Vida dos membros.'],['Ministério','Obreiros e líderes.'],['Templo','Obra e casa de oração.'],['Cultos','Roteiros para cada reunião.'],['Datas especiais','O calendário da igreja.'],['Documentos','Cartas com a logo e a assinatura, em PDF.'],['Textos bíblicos','Versículos já separados.'],['Doutrina','A base da nossa fé.']];
-const FERR=[['pedidos-oracao.html','Pedidos de oração','Anote, ore e registre as respostas.'],['visitas-pastorais.html','Visitas e aconselhamento','Quem visitar e quando.'],['gerador-esboco.html','Gerador de esboço','Do texto bíblico ao esboço.'],['biblia-explicada.html','Bíblia explicada','Livros, capítulos e versículos.'],['curiosidades.html','Curiosidades da Bíblia','Pergunte o que quiser e conheça os 66 livros.'],['conselhos.html','Ajuda e conselhos para o pregador','Memória, oratória, postura e calma no púlpito.']];
+const FERR=[['pedidos-oracao.html','Pedidos de oração','Anote, ore e registre as respostas.'],['visitas-pastorais.html','Visitas e aconselhamento','Quem visitar e quando.'],['gerador-esboco.html','Gerador de esboço','Do texto bíblico ao esboço.'],['biblia-explicada.html','Bíblia explicada','Livros, capítulos e versículos.'],['curiosidades.html','Perguntas e curiosidades','Converse sobre a Bíblia e conheça os 66 livros.'],['conselhos.html','Ajuda e conselhos para o pregador','Memória, oratória, postura e calma no púlpito.']];
 // cada ferramenta abre como aba, dentro desta página
-const ABAS=[['gerador','gerador-esboco.html','Esboço'],['conselhos','conselhos.html','Conselhos'],['biblia','biblia-explicada.html','Bíblia explicada'],['curiosidades','curiosidades.html','Curiosidades'],['oracao','pedidos-oracao.html','Oração'],['visitas','visitas-pastorais.html','Visitas']];
+const ABAS=[['gerador','gerador-esboco.html','Esboço'],['conselhos','conselhos.html','Conselhos'],['biblia','biblia-explicada.html','Bíblia explicada'],['curiosidades','curiosidades.html','Perguntas'],['oracao','pedidos-oracao.html','Oração'],['visitas','visitas-pastorais.html','Visitas']];
 // arquivo baixado e aberto sozinho: as ferramentas abrem no site
 const BASE=location.protocol==='file:'?'https://serfico21-arch.github.io/manual_ministro/':'';
 if(BASE)for(const [k,f] of [['--mesa','mesa.webp'],['--foto','capa.webp']])document.documentElement.style.setProperty(k,'url('+BASE+f+')');
