@@ -1,0 +1,38 @@
+{
+ "id": "/manual_ministro/",
+ "name": "Manual do Ministro",
+ "short_name": "Manual do Ministro",
+ "description": "Cerimônias, cultos, esboços, cartas e ajuda para o ministro evangélico.",
+ "lang": "pt-BR",
+ "start_url": "/manual_ministro/manual_ministro.html",
+ "scope": "/manual_ministro/",
+ "display": "standalone",
+ "background_color": "#dcb98a",
+ "theme_color": "#c9ced2",
+ "icons": [
+  {
+   "src": "icone-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icone-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icone-cheio-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icone-cheio-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

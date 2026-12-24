@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Manual do ministro</title>
+<link rel="manifest" href="manual.webmanifest"><meta name="apple-mobile-web-app-title" content="Manual do Ministro">
 <link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Cerimônias, cultos, versículos e modelos de documentos para o ministro evangélico pentecostal.">
 <meta name="theme-color" content="#c9ced2">
@@ -246,7 +247,7 @@ html body>footer{background:var(--esc),var(--grafite);box-shadow:var(--chapa)}
 <header><div class="w"><a href="#">Manual do ministro</a><button id="menos" aria-label="Diminuir a letra">A−</button><button id="mais" aria-label="Aumentar a letra">A+</button></div><nav id="abas" aria-label="Ferramentas do pastor"></nav></header>
 <main id="tela"></main>
 <footer><div class="w"><p>Textos bíblicos: Bíblia Livre, <a href="https://creativecommons.org/licenses/by/3.0/br/">CC BY 3.0 BR</a>, com pequenas correções de digitação e sem os títulos dos salmos. Siga também o estatuto da sua igreja e o regimento da sua convenção.</p><p data-versao></p></div></footer>
-<script src="manual-dentro.js?v=17" data-v="17" data-d="24/12/2026"></script>
+<script src="manual-dentro.js?v=18" data-v="18" data-d="24/12/2026"></script>
 <script>
 // [nome, grupo, preparo[], passos[[título, texto]]]   "FALA:" = palavras do ministro
 const CERIMONIAS = [
@@ -1105,8 +1106,18 @@ function listar(){const q=norm(termo.trim());
   const l=CERIMONIAS.map((c,i)=>c[1]===g&&norm(c[0]+' '+g).includes(q)?'<a href="#'+(i+1)+'">'+esc(c[0])+'</a>':'').join('');
   return l&&'<section class="grupo"><div><h2>'+g+'</h2><p>'+d+'</p></div><div class="lista">'+l+'</div></section>'}).join('')||'<p class="vazio">Nada encontrado. Tente outra palavra, como casamento ou carta.</p>';
  for(const b of $('filtro').children)b.setAttribute('aria-pressed',b.dataset.g===grupo)}
+// instalar no celular: aplicativo só do manual (manual.webmanifest), que também abre sem internet (manual-sw.js)
+let pedido=null;
+const podeInst=()=>!BASE&&self===top&&!matchMedia('(display-mode:standalone)').matches&&!navigator.standalone;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();pedido=e});
+addEventListener('appinstalled',()=>{pedido=null;const c=$('como');if(c)c.innerHTML='<p><b>Pronto.</b> Procure o ícone da Bíblia na tela do celular.</p>'});
+if(!BASE&&self===top&&'serviceWorker'in navigator)navigator.serviceWorker.register('manual-sw.js').catch(()=>{});
+async function instalar(){if(pedido){const p=pedido;pedido=null;p.prompt();await p.userChoice;return}
+ const dentroDeApp=/; wv\)|FBAN|FBAV|Instagram|WhatsApp/.test(navigator.userAgent);
+ $('como').innerHTML=IOS?'<ol><li>Abra esta página no Safari.</li><li>Toque no botão Compartilhar.</li><li>Toque em "Adicionar à Tela de Início".</li></ol>':'<ol>'+(dentroDeApp?'<li>Abra esta página no Chrome.</li>':'')+'<li>Toque nos três pontinhos, no alto do Chrome.</li><li>Toque em "Instalar app" ou "Adicionar à tela inicial".</li><li>Confirme em "Instalar".</li></ol>'}
 function inicio(){
- $('tela').innerHTML='<section class="capa"><div class="w"><div class="texto"><h1>Manual do ministro</h1><p>'+CERIMONIAS.length+' roteiros de cerimônias, cultos, versículos e documentos.</p><p class="versao">'+versao+'</p><label class="busca">O que você vai celebrar?<input type="search" id="q" placeholder="Casamento, ceia, funeral..." autocomplete="off"></label></div></div></section><section class="solas" aria-label="Os cinco solas da Reforma Protestante"><ul class="w">'+SOLAS.map(x=>'<li><b lang="la">'+x[0]+'</b><span>'+x[1]+'</span></li>').join('')+'</ul></section><div class="w"><section class="ferr"><h2>Ferramentas do pastor</h2><div>'+FERR.map(f=>'<a href="'+link(f[0])+'"><b>'+f[1]+'</b>'+f[2]+'</a>').join('')+'</div></section><div class="filtro" id="filtro" role="group" aria-label="Escolher o assunto"><button data-g="">Tudo</button>'+GRUPOS.map(g=>'<button data-g="'+g[0]+'">'+g[0]+'</button>').join('')+'</div><div id="lista"></div></div>';
+ $('tela').innerHTML='<section class="capa"><div class="w"><div class="texto"><h1>Manual do ministro</h1><p>'+CERIMONIAS.length+' roteiros de cerimônias, cultos, versículos e documentos.</p><p class="versao">'+versao+'</p>'+(podeInst()?'<p><button class="bt" id="inst">Instalar no celular</button></p><div id="como" role="status"></div>':'')+'<label class="busca">O que você vai celebrar?<input type="search" id="q" placeholder="Casamento, ceia, funeral..." autocomplete="off"></label></div></div></section><section class="solas" aria-label="Os cinco solas da Reforma Protestante"><ul class="w">'+SOLAS.map(x=>'<li><b lang="la">'+x[0]+'</b><span>'+x[1]+'</span></li>').join('')+'</ul></section><div class="w"><section class="ferr"><h2>Ferramentas do pastor</h2><div>'+FERR.map(f=>'<a href="'+link(f[0])+'"><b>'+f[1]+'</b>'+f[2]+'</a>').join('')+'</div></section><div class="filtro" id="filtro" role="group" aria-label="Escolher o assunto"><button data-g="">Tudo</button>'+GRUPOS.map(g=>'<button data-g="'+g[0]+'">'+g[0]+'</button>').join('')+'</div><div id="lista"></div></div>';
+ if($('inst'))$('inst').onclick=instalar;
  $('q').value=termo;$('q').oninput=e=>{termo=e.target.value;grupo='';listar()};
  $('filtro').onclick=e=>{const b=e.target.closest('button');if(b){grupo=b.dataset.g;termo=$('q').value='';listar()}};listar()}
 // cartas: {Nome do campo|tipo=valor}, ? some se ficar vazio, @DATA, @ASSINA, @LINHA
