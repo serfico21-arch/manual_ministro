@@ -81,9 +81,15 @@ header button:hover{background:#ffffff40}
 blockquote{background:var(--ceu);border-radius:14px;padding:16px 20px;font-size:1.08rem}
 blockquote cite{display:block;margin-top:8px;font-style:normal;font-weight:700;color:var(--azul)}
 sup{font-size:.7em;font-weight:700;color:var(--azul);margin-right:3px;line-height:0}
-.folha{border:1px solid var(--linha);border-radius:4px;box-shadow:0 10px 30px #0a2f7a1f;overflow:hidden;overflow-wrap:anywhere;font:400 1rem/1.5 Carta,Georgia,serif;color:#191c23;background:#fff}
+.folha{container-type:inline-size;border:1px solid var(--linha);border-radius:4px;box-shadow:0 10px 30px #0a2f7a1f;overflow:hidden;overflow-wrap:anywhere;font:400 1rem/1.5 Carta,Georgia,serif;color:#191c23;background:#fff}
 .folha .cab{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:26px clamp(20px,6%,56px) 16px}
-.folha .cab img{width:min(46%,240px)}.folha .cab p{margin:0;text-align:right;font-size:.8rem;line-height:1.45;color:#4a5265}
+.folha .cab img{width:min(46%,240px)}.em{white-space:nowrap}.folha .rod{text-align:center;font-size:.8rem;color:#4a5265;margin:18px 6% 0;white-space:pre-line}.folha [data-i]{cursor:pointer}.folha [data-i]:hover{outline:2px dashed #8b9bb8;outline-offset:4px;border-radius:2px}
+.bl{border:1px solid var(--linha);border-radius:14px;padding:14px 16px 16px;margin-top:14px;scroll-margin-top:90px}.bl>header{all:unset;display:flex;align-items:center;justify-content:space-between;gap:12px}.form .bl h3{margin:0;font-size:1.05rem}.form .bl label{font-weight:500;margin-top:10px}.form .bl textarea{resize:vertical;field-sizing:content}
+.mini{flex:none;min-height:44px;padding:6px 14px;border:0;border-radius:99px;background:#e6eefb;color:var(--azul);font:600 1rem/1.2 Figtree,Arial,sans-serif;cursor:pointer}.mini.tira{background:#fdeceb;color:#9c1c13}.bl .mini:hover{background:#d3e0f8}.bl .mini.tira:hover{background:#f9d5d2}.mini.mais{margin-top:10px}
+.fora{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px dashed #8b9bb8;border-radius:14px;padding:8px 12px 8px 16px;margin-top:14px;color:#4a5265}.fora span{text-decoration:line-through}
+.li{border-top:1px solid var(--linha);margin-top:14px;padding-top:12px}.li>div:first-child{display:flex;gap:10px;align-items:center}.form .li .nm{flex:1;min-width:0;min-height:44px;margin:0;padding:4px 12px;font-weight:700;border:1px dashed #8b9bb8;color:var(--noite)}.form .certo{display:flex!important;gap:12px;align-items:center}.form .certo input[type=checkbox]{width:24px;min-height:24px;margin:0;flex:none}
+.bl summary{cursor:pointer;font-weight:700;font-size:1.05rem;min-height:32px}
+.folha .cab p{margin:0;text-align:right;font-size:.8rem;line-height:1.45;color:#4a5265}
 .faixa{height:5px;margin-inline:clamp(20px,6%,56px);background:linear-gradient(90deg,#1f6b3a 66%,#f0cf12 66% 83%,#1c4fa8 83%)}.faixa.pe{margin:36px 0 0;height:12px}
 .folha .cor{padding:26px clamp(20px,6%,56px) 0}
 .folha h2{font:700 1.45rem/1.2 Carta,Georgia,serif;letter-spacing:0;text-align:center;margin-bottom:1em;color:var(--noite)}
@@ -94,7 +100,8 @@ sup{font-size:.7em;font-weight:700;color:var(--azul);margin-right:3px;line-heigh
 .pn dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 14px}.pn dt{font-weight:700;color:var(--noite)}.pn dd{margin:0;overflow-wrap:anywhere}
 .folha .vs{text-align:center;font-style:italic;color:var(--noite);padding-inline:6%;margin-block:1.2em}.vs b{display:block;font-style:normal;font-size:.88rem;margin-top:3px}
 .ass{text-align:center;margin:30px auto 0;max-width:300px;line-height:1.35;break-inside:avoid}.ass img{display:block;width:180px;margin:auto auto -3px}.ass span{display:block;border-top:1px solid #191c23;padding-top:6px}.ass b{display:block}
-@media(max-width:480px){.pn{grid-template-columns:1fr}.folha .cab{padding-top:18px;gap:12px}.folha .cab p{font-size:.68rem}}
+@container(max-width:640px){.pn{grid-template-columns:1fr}}
+
 .form h3{font-size:1.1rem;margin-top:30px;color:var(--noite)}
 .form select{display:block;width:100%;min-height:56px;margin-top:6px;padding:10px 14px;border:2px solid var(--azul);border-radius:12px;background:var(--ceu);color:var(--ink);font:700 max(1.05rem,16px)/1.3 Figtree,Arial,sans-serif}
 .dois{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.dois label{margin-top:14px;font-weight:600;line-height:1.35}
@@ -120,7 +127,10 @@ footer{background:var(--noite);color:#fff;font-size:.92rem}footer .w{padding-blo
 @media(max-width:900px){.solas ul{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.ferr div{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.capa .w{grid-template-columns:minmax(0,1fr)}.capa svg{max-width:440px;margin:auto}}
 @media(max-width:500px){.solas ul{grid-template-columns:1fr;gap:8px}.solas li{display:flex;justify-content:space-between;align-items:baseline;gap:12px}.solas span{text-align:right}.ferr div{grid-template-columns:minmax(0,1fr)}.ferr a{padding:16px 20px}}
-@page{margin:12mm}@media print{.form,header,footer,.acoes,.topo a,.ordem,.vai{display:none}.topo{background:none;color:#000}.topo .w,.corpo,.carta{padding:0;display:block}.carta~*,.topo.so-tela{display:none}.fala,.antes,blockquote{background:none;padding-inline:0}.folha{border:0;box-shadow:none;border-radius:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}.passo{break-inside:avoid;margin-bottom:20px}:root{font-size:14px}}
+@container(max-width:460px){.pn dl{grid-template-columns:1fr;gap:0}.pn dd{margin-bottom:8px}.pn{padding:16px 14px}.folha .cab{padding-top:18px;gap:12px}.folha .cab img{width:40%}.folha .cab p{font-size:.68rem}}
+@media screen and (min-width:821px){.folha{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto}}
+.olha{display:none}@media screen and (max-width:820px){.olha:not([hidden]){display:block;position:fixed;right:16px;bottom:16px;z-index:5;min-height:52px;padding:10px 22px;border:0;border-radius:99px;background:var(--azul);color:#fff;font:700 1rem/1.2 Figtree,Arial,sans-serif;box-shadow:0 4px 14px #0a2f7a55;cursor:pointer}.folha{scroll-margin-top:70px}}
+@page{margin:12mm}@media print{.olha,.form,header,footer,.acoes,.topo a,.ordem,.vai{display:none}.topo{background:none;color:#000}.topo .w,.corpo,.carta{padding:0;display:block}.carta~*,.topo.so-tela{display:none}.fala,.antes,blockquote{background:none;padding-inline:0}.folha{border:0;box-shadow:none;border-radius:0;print-color-adjust:exact;-webkit-print-color-adjust:exact}.passo{break-inside:avoid;margin-bottom:20px}:root{font-size:14px}}
 </style></head><body>
 <header><div class="w"><a href="#">Manual do ministro</a><button id="menos" aria-label="Diminuir a letra">A−</button><button id="mais" aria-label="Aumentar a letra">A+</button></div></header>
 <main id="tela"></main>
@@ -385,7 +395,7 @@ CERIMONIAS.push(
 ['Convite para pregador','Documentos',['Confirmar o tema, o horário e o tempo da mensagem.'],[
 ['Modelo','Convite para pregador\nAo irmão(ã) {Nome do pregador},\nPaz do Senhor.\nCom alegria, convidamos o(a) irmão(ã) para trazer a Palavra em nosso culto no dia {Data do culto|data}, às {Horário|hora}.\nEndereço: {Endereço do culto=END}\n?Tema: {Tema (se tiver)}\nPor favor, confirme a sua presença. Deus abençoe.\n@DATA\n@ASSINA']]],
 ['Convite para outras igrejas','Documentos',['Mandar com duas ou três semanas de antecedência.','Se a igreja vai cantar ou pregar, combinar antes.'],[
-['Modelo','Convite\nAo pastor {Nome do pastor convidado} e à {Igreja convidada}\nPaz do Senhor.\nCom alegria, convidamos o pastor e toda a sua igreja para estarem conosco em nosso {Nome do culto=culto de celebração}.\nData: {Data do culto|data}\nHorário: {Horário|hora}\nEndereço: {Endereço do culto=END}\n?Tema: {Tema (se tiver)}\n?Pregador: {Pregador (se tiver)}\n?Participação da sua igreja: {Participação: louvor, coral (se tiver)}\nSerá uma bênção adorar a Deus junto com vocês.\n[[Sl 133.1]]\n?Para confirmar a presença, fale conosco: {Telefone para confirmar (se quiser)}\nEm Cristo,\n@DATA\n@ASSINA']]],
+['Modelo','Convite\nAo pastor {Nome do pastor convidado} e à {Igreja convidada}\nPaz do Senhor.\nCom alegria, convidamos o pastor e toda a sua igreja para estarem conosco em nosso {Nome do culto=culto de celebração}.\nData: {Data do culto|data}\nHorário: {Horário|hora}\nEndereço: {Endereço do culto=END}\n?Tema: {Tema (se tiver)}\n?Pregador: {Pregador (se tiver)}\n?Participação da sua igreja: {Participação (se tiver)}\nSerá uma bênção adorar a Deus junto com vocês.\n[[Sl 133.1]]\n?Para confirmar a presença, fale conosco: {Telefone para confirmar (se quiser)}\nEm Cristo,\n@DATA\n@ASSINA']]],
 ['Carta para qualquer atividade','Documentos',['Escolha a atividade. A carta já vem escrita, e você pode mudar tudo.'],[
 ['Modelo','@LIVRE']]],
 ['Culto de 15 anos','Família',['Combinar a entrada, as músicas e quem vai ler os textos.','Separar uma Bíblia de presente, com os versículos marcados.','Pode ser simples. O cortejo é opcional.'],[
@@ -450,101 +460,85 @@ const ATIVIDADES = [
 
 A Bíblia mostra o valor da mulher que teme ao Senhor: Débora julgou com sabedoria, Ana venceu pela oração, Ester se levantou pelo seu povo, e as mulheres foram as primeiras a anunciar que Jesus ressuscitou. Cremos que Deus continua a levantar mulheres de fé no lar, na igreja e na sociedade.
 
-Serão momentos de louvor, ensino da Palavra, intercessão pelas famílias e busca do Espírito Santo. As caravanas, os conjuntos e os círculos de oração serão recebidos com muito carinho.
+Serão momentos de louvor, ensino da Palavra, intercessão pelas famílias e busca do Espírito Santo. Todas as irmãs serão recebidas com muito carinho.
 
-Pedimos, por gentileza, que confirme a presença, o número de irmãs e, se houver, a participação do conjunto da sua igreja.
+Pedimos, por gentileza, que confirme a presença, o número aproximado de irmãs e, se desejarem, a participação da sua igreja no louvor.
 
-Que o Senhor fortaleça cada irmã, guarde os lares e abençoe o seu ministério.`,'[[Pv 14.1]]',`Primeiro dia:
-Recepção das caravanas
-Oração, louvor e conjuntos
+Que o Senhor fortaleça cada irmã, guarde os lares e abençoe o seu ministério.`,'[[Pv 14.1]]',`Oração de abertura
+Louvor e adoração
+Participação das igrejas convidadas
 Pregação da Palavra
-Segundo dia:
-Estudo bíblico para mulheres
-Clamor pelas famílias
-Pregação e encerramento`],
+Oração final e bênção`],
 ['Congresso UMASBRAC (homens)','Convite para o Congresso UMASBRAC','Amado pastor, líderes e irmãos em Cristo, a Paz do Senhor!',`A Igreja O Brasil para Cristo, no Jardim São Fernando, tem a honra de convidar o amado pastor, o líder dos homens e todos os irmãos da sua igreja para o nosso Congresso UMASBRAC, preparado pelo departamento de homens.
 
 Vivemos um tempo que precisa de homens de oração, de palavra e de caráter: maridos fiéis, pais presentes, trabalhadores honestos e servos prontos para a obra. Como Josué, queremos dizer com firmeza que nós e a nossa casa serviremos ao Senhor.
 
 Teremos louvor, ensino da Palavra, oração pelas famílias e busca do poder do Espírito Santo. Convidamos também os homens que estão afastados ou que ainda não conhecem Jesus, pois Deus tem um recomeço para cada um.
 
-Pedimos, por gentileza, que confirme a presença, o número de irmãos e, se houver, a participação do conjunto da sua igreja.
+Pedimos, por gentileza, que confirme a presença, o número aproximado de irmãos e, se desejarem, a participação da sua igreja no louvor.
 
-Que o Senhor levante homens valorosos em sua igreja e faça prosperar o seu ministério.`,'[[1Co 16.13]]',`Primeiro dia:
-Recepção das caravanas
-Oração, louvor e conjuntos
+Que o Senhor levante homens valorosos em sua igreja e faça prosperar o seu ministério.`,'[[1Co 16.13]]',`Oração de abertura
+Louvor e adoração
+Participação das igrejas convidadas
 Pregação da Palavra
-Segundo dia:
-Estudo bíblico para homens
-Oração pelas famílias
-Pregação e encerramento`],
+Oração final e bênção`],
 ['Congresso JUBRAC (jovens)','Convite para o Congresso JUBRAC','Amado pastor, líderes e jovens, a Paz do Senhor!',`A Igreja O Brasil para Cristo, no Jardim São Fernando, convida com grande alegria o amado pastor, a liderança e toda a mocidade da sua igreja para o nosso Congresso JUBRAC, preparado pelo departamento de jovens.
 
 Deus sempre chamou jovens para grandes obras: José foi fiel no Egito, Davi venceu o gigante, Daniel não se contaminou, e Timóteo serviu com dedicação. Cremos que esta geração também pode viver com santidade, coragem e paixão por Jesus.
 
 Serão momentos de adoração, Palavra, comunhão e busca do batismo no Espírito Santo. Queremos falar com clareza sobre fé, escolhas, namoro, estudo, trabalho e chamada para a obra de Deus.
 
-Se o grupo da sua igreja tiver louvor, coreografia, teatro ou testemunho, pedimos que avise com antecedência. Confirme também o número de jovens da caravana.
+Se os jovens da sua igreja desejarem participar com um louvor ou um testemunho, pedimos que nos avise com antecedência. Pedimos também que confirme a presença e o número aproximado de jovens.
 
-Que o Senhor guarde a mocidade da sua igreja e levante uma geração cheia do seu Espírito.`,'[[1Jo 2.14]]',`Primeiro dia:
-Recepção das caravanas
-Louvor da mocidade
-Pregação e busca do Espírito
-Segundo dia:
-Palavra e perguntas dos jovens
-Participação dos grupos
-Pregação, apelo e consagração`],
+Que o Senhor guarde a mocidade da sua igreja e levante uma geração cheia do seu Espírito.`,'[[1Jo 2.14]]',`Oração de abertura
+Louvor e adoração
+Participação das igrejas convidadas
+Pregação da Palavra
+Oração final e bênção`],
 ['Congresso ADOBRAC (adolescentes)','Convite para o Congresso ADOBRAC','Amado pastor, líderes, pais e adolescentes, a Paz do Senhor!',`A Igreja O Brasil para Cristo, no Jardim São Fernando, convida com carinho o amado pastor, os líderes, os pais e todos os adolescentes da sua igreja para o nosso Congresso ADOBRAC, preparado pelo departamento de adolescentes.
 
 A adolescência é tempo de perguntas, mudanças e decisões. Queremos ajudar cada um a descobrir que tem valor para Deus, que a Bíblia tem resposta para a vida e que é possível ser amigo de Jesus na escola, em casa e na internet.
 
-Preparamos uma programação alegre e segura, com louvor, Palavra em linguagem simples, dinâmicas e oração. Os adolescentes devem vir acompanhados dos pais ou de um líder responsável da sua igreja.
+Será um tempo de louvor, de Palavra em linguagem simples e de oração. Pedimos que os adolescentes venham acompanhados dos pais ou de um responsável da sua igreja.
 
-Pedimos que confirme o número de adolescentes e o nome do líder responsável pela caravana. Se o grupo quiser participar com louvor ou teatro, avise com antecedência.
+Pedimos, por gentileza, que confirme a presença e o número aproximado de adolescentes. Se desejarem participar com um louvor, avise-nos com antecedência.
 
-Que Deus guarde os nossos adolescentes e firme os seus passos no caminho do Senhor.`,'[[Ec 12.1]]',`Primeiro dia:
-Recepção e boas-vindas
-Louvor e dinâmica
-Palavra para adolescentes
-Segundo dia:
-Conversa sobre fé e escola
-Participação dos grupos
-Palavra, oração e encerramento`],
+Que Deus guarde os nossos adolescentes e firme os seus passos no caminho do Senhor.`,'[[Ec 12.1]]',`Oração de abertura
+Louvor e adoração
+Participação das igrejas convidadas
+Pregação da Palavra
+Oração final e bênção`],
 ['Congresso MENIBRAC (crianças)','Convite para o Congresso MENIBRAC','Amado pastor, professores, pais e crianças, a Paz do Senhor!',`A Igreja O Brasil para Cristo, no Jardim São Fernando, convida com muito amor o amado pastor, os professores, os pais e todas as crianças da sua igreja para o nosso Congresso MENIBRAC, preparado pelo departamento infantil.
 
 Jesus recebeu as crianças, colocou as mãos sobre elas e as abençoou. Seguindo o exemplo do Mestre, queremos ensinar a Palavra desde cedo, para que cada criança conheça o amor de Deus e cresça firme no caminho do Senhor.
 
-Teremos louvor, história bíblica, brincadeiras, apresentações e oração pelas crianças e pelas famílias. Tudo será preparado com cuidado, respeito e segurança.
+Será um tempo de louvor, de história bíblica e de oração pelas crianças e pelas famílias, preparado com amor e com cuidado.
 
-Cada criança deve vir com os pais ou com um adulto responsável. Pedimos que confirme o número de crianças, as idades e se alguma precisa de cuidado especial ou tem alergia a algum alimento.
+Pedimos que cada criança venha com os pais ou com um adulto responsável, e que confirme a presença e o número aproximado de crianças.
 
-Que o Senhor abençoe cada criança, dê sabedoria aos pais e fortaleça quem ensina os pequeninos.`,'[[Mc 10.14]]',`Primeiro dia:
-Recepção das crianças
-Louvor infantil
+Que o Senhor abençoe cada criança, dê sabedoria aos pais e fortaleça quem ensina os pequeninos.`,'[[Mc 10.14]]',`Oração de abertura
+Louvor das crianças
 História bíblica
-Segundo dia:
-Brincadeiras e lanche
-Apresentação das crianças
-Palavra, oração e encerramento`],
+Palavra para as famílias
+Oração pelas crianças e bênção`],
 ['Congresso geral ou conferência','Convite para o nosso congresso','Amado pastor e irmãos em Cristo, a Paz do Senhor!',`A Igreja O Brasil para Cristo, no Jardim São Fernando, tem a honra de convidar o amado pastor, os obreiros e toda a sua igreja para o nosso congresso.
 
 Serão momentos separados para ensino da Palavra, oração, louvor e busca do poder do Espírito Santo. Nosso desejo é que cada irmão volte para casa mais firme na fé, mais unido ao povo de Deus e mais disposto a servir.
 
-Contamos com a presença da sua liderança e dos jovens, homens e mulheres da sua igreja. As caravanas serão bem recebidas. Pedimos apenas que nos informe o número de pessoas, para organizarmos os lugares.
+Contamos com a presença da sua liderança e dos jovens, homens e mulheres da sua igreja. Todos serão bem recebidos. Pedimos apenas que confirme a presença e o número aproximado de irmãos.
 
 Ore conosco por este congresso, para que haja salvação, renovo, cura e chamada para a obra.
 
-Que Deus fortaleça o seu ministério e faça prosperar tudo o que as suas mãos fizerem para o Reino.`,'[[At 1.8]]',`Recepção das caravanas
-Oração e louvor
-Ensino da Palavra
-Busca do Espírito Santo
-Pregação e apelo
+Que Deus fortaleça o seu ministério e faça prosperar tudo o que as suas mãos fizerem para o Reino.`,'[[At 1.8]]',`Oração de abertura
+Louvor e adoração
+Participação das igrejas convidadas
+Pregação da Palavra
 Oração final e bênção`],
 ['Culto especial','Convite para culto especial','Amado pastor e irmãos em Cristo, a Paz do Senhor!',`É com grande alegria que a Igreja O Brasil para Cristo, no Jardim São Fernando, convida o amado pastor, a sua família e toda a sua igreja para um culto especial de louvor e adoração ao nosso Deus.
 
 Cremos que a comunhão entre as igrejas fortalece a fé, renova o ânimo e dá bom testemunho na cidade. Por isso, preparamos este encontro em oração, para juntos ouvirmos a Palavra e buscarmos a presença do Espírito Santo.
 
-Se a sua igreja desejar participar com louvor, coral ou testemunho, pedimos que nos avise com antecedência, para reservarmos o tempo certo na programação.
+Se a sua igreja desejar participar com um louvor ou um testemunho, pedimos que nos avise com antecedência.
 
 Pedimos, por gentileza, que confirme a presença e o número aproximado de irmãos, para recebermos todos com carinho.
 
@@ -559,15 +553,14 @@ Olhamos para trás e vemos a mão de Deus em cada passo: vidas salvas, famílias
 
 A sua presença tornará esta festa ainda mais especial, porque também faz parte desta história quem ora, apoia e caminha conosco. Se a sua igreja desejar trazer um louvor ou uma palavra de saudação, será uma honra recebê-la.
 
-Pedimos, por gentileza, que confirme a presença e o número aproximado de irmãos, para prepararmos os lugares e a recepção.
+Pedimos, por gentileza, que confirme a presença e o número aproximado de irmãos, para recebermos todos com carinho.
 
 Que o Senhor multiplique as bênçãos sobre a sua vida, a sua casa e o seu ministério.`,'[[Sl 126.3]]',`Oração de abertura
 Louvor e adoração
 Um pouco da nossa história
 Saudação das igrejas
 Pregação da Palavra
-Oração de gratidão
-Confraternização`],
+Oração de gratidão e bênção`],
 ['Vigília de oração','Convite para vigília de oração','Amado pastor e irmãos em Cristo, a Paz do Senhor!',`A Igreja O Brasil para Cristo, no Jardim São Fernando, convida o amado pastor e toda a sua igreja para uma vigília de oração e clamor ao Senhor.
 
 Vivemos dias em que as famílias, os enfermos, os jovens e a nossa cidade precisam de intercessão. Cremos que Deus ouve o seu povo quando ele se humilha, ora e busca a sua face. Por isso, queremos unir as igrejas em uma só voz diante do trono da graça.
@@ -627,46 +620,43 @@ Batismo nas águas
 Oração e bênção`],
 ['Culto de missões','Convite para o culto de missões','Amado pastor e irmãos em Cristo, a Paz do Senhor!',`A Igreja O Brasil para Cristo, no Jardim São Fernando, convida o amado pastor e toda a sua igreja para o nosso culto de missões.
 
-Jesus mandou levar o Evangelho a toda criatura. Essa ordem é para a igreja inteira: uns vão, outros sustentam e todos oram. Neste culto vamos ouvir a Palavra, conhecer as necessidades do campo e interceder por quem está na linha de frente.
+Jesus mandou levar o Evangelho a toda criatura. Essa ordem é para a igreja inteira: uns vão, outros sustentam e todos oram. Neste culto vamos ouvir a Palavra, lembrar as necessidades do campo e interceder por quem está na linha de frente.
 
 Será também um tempo de despertar novas vocações e de assumir, com alegria, o compromisso de orar e contribuir, cada um conforme Deus puser no coração.
 
-Se a sua igreja sustenta algum missionário ou tem um testemunho do campo, será uma bênção ouvi-lo.
+Se a sua igreja tiver um testemunho sobre missões, será uma bênção ouvi-lo.
 
 Que o Senhor da seara abençoe a sua igreja e a use para alcançar muitas vidas.`,'[[Mt 28.19-20]]',`Oração de abertura
-Louvor missionário
-Notícias do campo
+Louvor
 Pregação da Palavra
-Oferta para missões
-Oração pelos missionários`],
+Oração pelos missionários
+Bênção final`],
 ['Encontro de casais e família','Convite para o encontro da família','Amados irmãos em Cristo, a Paz do Senhor!',`A Igreja O Brasil para Cristo, no Jardim São Fernando, convida você e a sua família para um encontro preparado com carinho para fortalecer o lar.
 
-A família foi criada por Deus. Em meio à correria, às contas e às preocupações, muitas casas precisam parar, conversar, perdoar e voltar a orar juntas. Neste encontro teremos uma palavra simples e prática para maridos, esposas, pais e filhos.
+A família foi criada por Deus. Em meio à correria, às contas e às preocupações, muitas casas precisam parar, conversar, perdoar e voltar a orar juntas. Neste encontro teremos uma palavra simples para maridos, esposas, pais e filhos.
 
 Venha como você está. Não importa se o seu casamento vai bem ou passa por luta, há lugar para a sua família aos pés de Jesus. Convide também outro casal ou alguém da vizinhança.
 
-Pedimos que confirme a presença, para prepararmos a recepção e os lugares.
+Pedimos, por gentileza, que confirme a presença.
 
-Que o Senhor guarde a sua casa e faça nela habitar o amor, o respeito e a paz.`,'[[Sl 128.1]]',`Recepção das famílias
+Que o Senhor guarde a sua casa e faça nela habitar o amor, o respeito e a paz.`,'[[Sl 128.1]]',`Oração de abertura
 Louvor
 Palavra para o lar
-Conversa e testemunhos
-Oração pelas famílias
-Confraternização`],
+Testemunhos
+Oração pelas famílias`],
 ['Culto de jovens','Convite para o culto de jovens','Amado pastor, líderes e jovens, a Paz do Senhor!',`A mocidade da Igreja O Brasil para Cristo, no Jardim São Fernando, convida os jovens e adolescentes da sua igreja para um culto cheio de louvor, Palavra e comunhão.
 
 Os jovens enfrentam muitas pressões na escola, no trabalho e na internet. Queremos lembrar a cada um que vale a pena servir a Jesus agora, com pureza, coragem e alegria. Vamos buscar juntos a direção de Deus e o poder do Espírito Santo.
 
-Se o grupo da sua igreja tiver louvor, teatro ou testemunho, avise a nossa liderança. Será uma alegria abrir espaço para vocês.
+Se os jovens da sua igreja desejarem participar com um louvor ou um testemunho, avise-nos com antecedência. Será uma alegria ouvi-los.
 
 Venham também os pais e os líderes. O apoio de vocês faz diferença na caminhada desta geração.
 
-Que Deus levante jovens firmes, cheios do Espírito e prontos para a sua obra.`,'[[1Tm 4.12]]',`Recepção
-Oração e louvor
-Participação dos grupos
+Que Deus levante jovens firmes, cheios do Espírito e prontos para a sua obra.`,'[[1Tm 4.12]]',`Oração de abertura
+Louvor e adoração
+Participação dos jovens
 Pregação da Palavra
-Oração pelos jovens
-Comunhão`],
+Oração pelos jovens`],
 ['Culto de mulheres','Convite para o culto de mulheres','Amadas irmãs em Cristo, a Paz do Senhor!',`As irmãs da Igreja O Brasil para Cristo, no Jardim São Fernando, convidam você e as mulheres da sua igreja para um culto especial de louvor, oração e Palavra.
 
 Deus sempre usou mulheres de fé: Ana orou e recebeu a resposta, Ester se levantou pelo seu povo, e Maria se colocou à disposição do Senhor. Neste culto vamos lembrar que Deus continua ouvindo, curando e fortalecendo as suas filhas.
@@ -685,50 +675,45 @@ Comunhão`],
 
 O amor de Deus se mostra em palavras e também em atitudes. Queremos acolher quem precisa, ouvir, orar e ajudar no que estiver ao nosso alcance. O atendimento é gratuito e aberto a todos, de qualquer religião.
 
-Quem desejar pode ajudar de várias formas: com doações, com serviço voluntário ou divulgando o evento na vizinhança. Toda ajuda, pequena ou grande, chega a uma família.
+Quem desejar também pode ajudar, cada um conforme Deus puser no coração. Toda ajuda, pequena ou grande, faz diferença na vida de uma família.
 
-Para participar como voluntário ou fazer uma doação, fale conosco pelo contato abaixo.
+Para participar ou saber mais, fale conosco pelo contato abaixo.
 
 Que Deus recompense a sua generosidade e nunca deixe faltar o pão em sua mesa.`,'[[Hb 13.16]]',`Recepção das famílias
-Atendimento e orientação
-Entrega das doações
-Atividade com as crianças
+Atendimento
 Palavra e oração`,'O que teremos'],
 ['Convite para pregador','Convite para ministrar a Palavra','Amado pastor, a Paz do Senhor!',`Depois de orar e conversar com a liderança, a Igreja O Brasil para Cristo, no Jardim São Fernando, tem a alegria de convidar o amado irmão para ministrar a Palavra de Deus em nossa igreja.
 
 Reconhecemos a graça do Senhor em sua vida e cremos que a sua mensagem será de grande edificação para o nosso povo. Nosso desejo é um culto com ensino fiel às Escrituras, apelo aos que ainda não conhecem Jesus e oração por renovo espiritual.
 
-Fique à vontade para trazer a sua família e os irmãos que desejarem acompanhá-lo. Será uma honra recebê-los.
+Fique à vontade para trazer a sua família. Será uma honra recebê-los.
 
-Pedimos que confirme se pode aceitar o convite e nos diga se precisa de transporte, hospedagem ou algum equipamento. Assim cuidaremos de tudo com antecedência.
+Pedimos, por gentileza, que confirme se pode aceitar o convite. Se precisar de alguma informação, estamos à disposição.
 
 Que o Senhor continue a usar o seu ministério com sabedoria, saúde e unção.`,'[[Rm 10.15]]',`Oração de abertura
 Louvor e adoração
-Ofertas e avisos
-Ministração da Palavra
-Apelo e oração
-Bênção final`],
+Pregação da Palavra
+Oração e bênção`],
 ['Convite para cantor ou louvor','Convite para participação no louvor','Amados irmãos em Cristo, a Paz do Senhor!',`A Igreja O Brasil para Cristo, no Jardim São Fernando, tem a alegria de convidar o seu ministério para louvar ao Senhor em nosso culto.
 
 O louvor prepara o coração, anuncia o Evangelho e traz consolo a quem chega cansado. Cremos que Deus tem abençoado vocês com esse dom, e será uma bênção adorar juntos.
 
-Pedimos hinos que exaltem a Jesus e que a igreja possa cantar. Diga-nos, por favor, quantos hinos pretendem apresentar, quantos irmãos virão e que instrumentos, microfones ou som vão usar.
+Pedimos hinos que exaltem a Jesus e que a igreja possa cantar. Diga-nos, por favor, quantos hinos pretendem apresentar e quantos irmãos virão.
 
-Se possível, cheguem com antecedência, para passarmos o som e orarmos juntos antes do culto.
+Se possível, cheguem um pouco antes, para orarmos juntos.
 
-Que o Senhor guarde o ministério de vocês em humildade, união e unção.`,'[[Sl 150.6]]',`Chegada e passagem de som
-Oração com a equipe
+Que o Senhor guarde o ministério de vocês em humildade, união e unção.`,'[[Sl 150.6]]',`Oração de abertura
 Louvor da igreja
-Participação do ministério convidado
+Participação dos convidados
 Pregação da Palavra
 Oração e bênção`],
-['Pedido de apoio','Pedido de apoio para a obra','Prezado amigo, a Paz do Senhor!',`A Igreja O Brasil para Cristo, no Jardim São Fernando, serve a comunidade com cultos, oração, visitas às famílias e ajuda a quem precisa. Escrevemos para apresentar uma necessidade da obra e pedir, com respeito, o seu apoio.
+['Pedido de apoio','Pedido de apoio para a obra','Prezado amigo, a Paz do Senhor!',`A Igreja O Brasil para Cristo, no Jardim São Fernando, anuncia o Evangelho e serve a Deus no bairro. Escrevemos para apresentar uma necessidade da obra e pedir, com respeito, o seu apoio.
 
-Estamos trabalhando com fé e com responsabilidade. Cada contribuição será usada somente para o fim informado nesta carta, e a igreja prestará contas a quem ajudar.
+Estamos trabalhando com fé e com responsabilidade. Cada contribuição será usada para o fim informado nesta carta.
 
-O apoio pode ser em dinheiro, em material, em serviço ou em divulgação. Não há valor mínimo, e a oferta deve ser sempre voluntária. Se não puder ajudar agora, pedimos que ore por nós.
+Não há valor mínimo, e toda ajuda é voluntária. Se não puder contribuir agora, pedimos que ore por nós.
 
-Ficamos à disposição para receber a sua visita, mostrar o trabalho e responder a qualquer pergunta.
+Ficamos à disposição para receber a sua visita e responder a qualquer pergunta.
 
 Desde já, agradecemos a sua atenção. Que Deus recompense a sua bondade e abençoe a sua casa e o seu trabalho.`,'[[2Co 9.7]]','','O que precisamos'],
 ['Agradecimento','Carta de agradecimento','Amado irmão em Cristo, a Paz do Senhor!',`Em nome da Igreja O Brasil para Cristo, no Jardim São Fernando, escrevemos para agradecer, de todo o coração, pela sua presença e pelo seu apoio.
@@ -1019,14 +1004,14 @@ const diaSem=v=>SEM[new Date(v+'T12:00').getDay()]+', '+dia(v);
 const VAZIO={data:'____/____/______',hora:'____ horas',num:'______'};
 const valor=(t,v)=>t==='data'?dia(v):t==='hora'?v.replace(/^0/,'').replace(':00',' horas').replace(':','h'):v;
 const hoje=()=>{const d=new Date;return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-function blocos(txt,v){return txt.split('\n').map((l,i)=>{const op=l[0]==='?';let falta=false;
- const t=l.slice(op?1:0).replace(CAMPO,(m,n,k)=>{const x=(v[n]||'').trim();if(!x){falta=true;return VAZIO[k]||'_'.repeat(28)}return valor(k,x)});
- if(op&&falta)return null;
- const r=l.match(/^\[\[(.+)\]\]$/);if(r){const x=VERSOS[r[1]];return{k:'vs',t:x[1].replace(/(^| )\d+ (?=\S)/g,'$1'),r:x[0]}}
- if(l==='@DATA')return{k:'dt',t:'Ferraz de Vasconcelos, '+(v['Data da carta']?dia(v['Data da carta']):'____ de ____________ de ______')+'.'};
- if(l==='@ASSINA')return{k:'ass',t:'Sérgio Costa',c:'Dirigente local'};
- if(l.startsWith('@LINHA '))return{k:'ass',t:l.slice(7),vazia:true};
- return{k:i?'p':'h',t}}).filter(Boolean)}
+// cabeçalho, nome de quem assina e rodapé valem para todas as cartas, neste aparelho
+const PADRAO={l1:'Rua Senador José Ermírio de Moraes, 199',l2:'Jardim São Fernando, Ferraz de Vasconcelos, SP',em:EMAIL,cid:'Ferraz de Vasconcelos',nome:'Sérgio Costa',cargo:'Dirigente local',pe:'',img:true};
+let CAB={...PADRAO};try{Object.assign(CAB,JSON.parse(mem.get('cab')||'{}'))}catch{}
+const guardaCab=()=>mem.set('cab',JSON.stringify(Object.fromEntries(Object.entries(CAB).filter(([k,x])=>x!==PADRAO[k]))));
+const cabeca=()=>[CAB.l1,CAB.l2,CAB.em].map(x=>x.trim()).filter(Boolean);
+const dataCarta=d=>(CAB.cid.trim()?CAB.cid.trim()+', ':'')+(d?dia(d):'____ de ____________ de ______')+'.';
+const quemAssina=i=>({k:'ass',i,dono:true,t:CAB.nome.trim(),c:CAB.cargo.trim(),img:CAB.img});
+const versiculo=x=>x[1].replace(/(^| )\d+ (?=\S)/g,'$1');
 // a assinatura está cifrada; depois da senha, a imagem aberta fica só neste aparelho
 const TRANCADA={"n":4000000,"s":"qZnULI43yIil5SmXOSUMIw==","iv":"WCVpzoTU9mP0hna0","w":700,"h":464,"d":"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"};
 const cofre=f=>new Promise((ok,no)=>{const q=indexedDB.open('mm-assinatura',1);q.onupgradeneeded=()=>q.result.createObjectStore('a');q.onerror=()=>no(q.error);
@@ -1040,9 +1025,8 @@ let fonte,lib;
 const carregaFonte=()=>fonte||(fonte=script('cartas-fonte.js').then(()=>Promise.all(Object.entries(FONTE_CARTA).map(([e,d])=>new FontFace('Carta','url(data:font/ttf;base64,'+d+')',e==='bold'?{weight:'700'}:{style:e}).load().then(f=>document.fonts.add(f))))).catch(e=>{fonte=null;throw e}));
 const carregaPDF=()=>lib||(lib=Promise.all([script('jspdf.umd.min.js'),carregaFonte()]).then(()=>window.jspdf.jsPDF).catch(e=>{lib=null;throw e}));
 const limpa=t=>t.normalize('NFC').replace(/[^\x20-\x7e\xa0-\xff\u2010-\u2015\u2018-\u201d\u2022\u2026]/g,'');
-const CABECA=['Rua Senador José Ermírio de Moraes, 199','Jardim São Fernando, Ferraz de Vasconcelos, SP',EMAIL];
 // papel timbrado: a letra diminui um pouco até a carta caber em uma folha
-function fazPDF(J,titulo,bl){const d=new J({unit:'mm',format:'a4',compress:true}),L=22,W=166,R=L+W,FIM=286;d.setProperties({title:titulo,author:'Igreja O Brasil para Cristo, Jardim São Fernando'});
+function fazPDF(J,titulo,bl){const d=new J({unit:'mm',format:'a4',compress:true}),L=22,W=166,R=L+W,pe=CAB.pe.trim(),FIM=pe?280:286;d.setProperties({title:titulo,author:'Igreja O Brasil para Cristo, Jardim São Fernando'});
  for(const [e,b] of Object.entries(FONTE_CARTA)){d.addFileToVFS(e+'.ttf',b);d.addFont(e+'.ttf','Carta',e)}
  const TX=[25,28,35],AZ=[10,47,122],f=(e,s,c=TX)=>{d.setFont('Carta',e);d.setFontSize(s);d.setTextColor(...c)};
  const quebra=(t,w)=>d.splitTextToSize(limpa(t),w);
@@ -1050,10 +1034,10 @@ function fazPDF(J,titulo,bl){const d=new J({unit:'mm',format:'a4',compress:true}
  const justo=(t,x,y,w)=>{const p=t.trim().split(/ +/);if(p.length<4){d.text(t,x,y);return}const g=(w-p.reduce((s,q)=>s+d.getTextWidth(q),0))/(p.length-1);if(g>3.2){d.text(t,x,y);return}for(const q of p){d.text(q,x,y);x+=d.getTextWidth(q)+g}};
  const passa=(s,pinta)=>{const lh=s*.3528*1.42,ar=s/11.5;let y=53.5,pg=1;
   const cabe=h=>{if(y+h>FIM){if(pinta)d.addPage();pg++;y=24}};
-  if(pinta){d.addImage(LOGO,'JPEG',L,13,62,62*155/394);f('normal',9,[74,82,101]);CABECA.forEach((t,i)=>d.text(t,R,21.5+i*4.6,{align:'right'}));faixa(L,42,W,1.1)}
+  if(pinta){d.addImage(LOGO,'JPEG',L,13,62,62*155/394);f('normal',9,[74,82,101]);cabeca().flatMap(t=>quebra(t,98)).slice(0,5).forEach((t,i)=>d.text(t,R,21.5+i*4.6,{align:'right'}));faixa(L,42,W,1.1)}
   for(const b of bl){
-   if(b.k==='ass'){const img=!b.vazia&&assina,iw=img?Math.min(48,30*Math.min(1,(s/11.4)**2.4)*img.w/img.h):0,ih=img?iw*img.h/img.w:13;y+=ar;cabe(ih+2*lh+1);
-    if(pinta){if(img)d.addImage(img.src,'PNG',105-iw/2,y,iw,ih);d.setDrawColor(...TX);d.setLineWidth(.25);d.line(68,y+ih,142,y+ih);f(b.c?'bold':'normal',s);d.text(limpa(b.t),105,y+ih+lh,{align:'center'});if(b.c){f('normal',s);d.text(b.c,105,y+ih+2*lh,{align:'center'})}}
+   if(b.k==='ass'){const img=b.dono&&b.img&&assina,iw=img?Math.min(48,30*Math.min(1,(s/11.4)**2.4)*img.w/img.h):0,ih=img?iw*img.h/img.w:13;y+=ar;cabe(ih+2*lh+1);
+    if(pinta){if(img)d.addImage(img.src,'PNG',105-iw/2,y,iw,ih);d.setDrawColor(...TX);d.setLineWidth(.25);d.line(68,y+ih,142,y+ih);f(b.dono?'bold':'normal',s);d.text(limpa(b.t),105,y+ih+lh,{align:'center'});if(b.c){f('normal',s);d.text(limpa(b.c),105,y+ih+2*lh,{align:'center'})}}
     y+=ih+2*lh+4;continue}
    if(b.k==='pn'){const q=s*.94,l=q*.3528*1.4,dois=b.linhas.length&&b.prog.length,wa=dois?86:W-12,xb=L+6+wa+6,wb=dois?W-12-wa-6:W-12;f('bold',q);
     const col=Math.max(0,...b.linhas.map(x=>d.getTextWidth(x[0])))+4;f('normal',q);
@@ -1073,58 +1057,115 @@ function fazPDF(J,titulo,bl){const d=new J({unit:'mm',format:'a4',compress:true}
    y+=(h?5:b.k==='dt'?3.6:b.k==='as'?2.6:vs?2.4:2)*ar}
   return pg};
  let s=12;while(s>9.2&&passa(s)>1)s-=.2;passa(s,true);
- for(let i=1,n=d.getNumberOfPages();i<=n;i++){d.setPage(i);faixa(0,293,210,4);if(n>1){f('normal',8.5,[74,82,101]);d.text('Página '+i+' de '+n,R,290,{align:'right'})}}
+ for(let i=1,n=d.getNumberOfPages();i<=n;i++){d.setPage(i);faixa(0,293,210,4);if(pe){f('normal',8.5,[74,82,101]);d.text(quebra(pe,n>1?120:W).slice(0,2),105,286.5,{align:'center'})}if(n>1){f('normal',8.5,[74,82,101]);d.text('Página '+i+' de '+n,R,290,{align:'right'})}}
  return d.output('blob')}
-const papel=bl=>'<div class="cab"><img src="'+LOGO+'" alt="Igreja O Brasil para Cristo, Jardim São Fernando"><p>'+CABECA.join('<br>')+'</p></div><div class="faixa"></div><div class="cor">'+bl.map(b=>{const t=esc(b.t||'');
- if(b.k==='h')return'<h2>'+t+'</h2>';
- if(b.k==='ass')return'<div class="ass">'+(assina&&!b.vazia?'<img src="'+assina.src+'" alt="Assinatura">':b.vazia?'<br>':'<br><br>')+'<span>'+(b.c?'<b>'+t+'</b>'+b.c:t)+'</span></div>';
- if(b.k==='vs')return'<p class="vs">'+t+'<b>'+esc(b.r)+'</b></p>';
- if(b.k==='de')return'<p class="de"><b>'+esc(b.a)+'</b>'+esc(b.b)+'</p>';
- if(b.k==='pn')return'<div class="pn">'+(b.linhas.length?'<dl>'+b.linhas.map(x=>'<dt>'+esc(x[0])+'</dt><dd>'+esc(x[1]).replace(/&#10;|\n/g,'<br>')+'</dd>').join('')+'</dl>':'')+(b.prog.length?'<div><h3>'+esc(b.tp)+'</h3>'+b.prog.map(x=>/:$/.test(x)?'<b>'+esc(x.slice(0,-1))+'</b>':esc(x)).join('<br>')+'</div>':'')+'</div>';
- return'<p class="'+b.k+'">'+t+'</p>'}).join('')+'</div><div class="faixa pe"></div>';
-const textoBloco=b=>b.k==='ass'?'\n'+(b.c?b.t+'\n'+b.c:'____________________\n'+b.t):b.k==='de'?b.a+(b.b?'\n'+b.b:''):b.k==='vs'?b.t+' ('+b.r+')':b.k==='pn'?b.linhas.map(x=>x[0]+': '+x[1].replace('\n',', ')).join('\n')+(b.prog.length?'\n\n'+b.tp+':\n'+b.prog.join('\n'):''):b.t;
-// carta para qualquer atividade: o texto muda com a atividade e tudo pode ser editado
-const LIVRE=[['para','Para quem é a carta','text'],['igreja','Igreja, empresa ou cidade (se tiver)','text'],
- ['d1','Data','date'],['d2','Até o dia (se tiver)','date'],['h1','Início','time'],['h2','Término (se tiver)','time'],['local','Local','text'],['tema','Tema (se tiver)','text'],['div','Divisa (se tiver)','text'],['preg','Quem vai pregar (se tiver)','text'],['louv','Cantores ou louvor (se tiver)','text'],['info','Avisos: roupa, lanche, alojamento (se tiver)','text'],['tel','Telefone para contato (se quiser)','tel'],
- ['ass','Assunto','text'],['sau','Saudação','text'],['txt','Texto da carta','area',16],['tp','Título da lista','text'],['prog','Lista (uma por linha, pode pôr o horário). Para separar os dias, termine a linha com dois pontos, como "Sábado:"','area',9],['ver','Versículo','area',4],['ref','Onde está na Bíblia','text'],['desp','Despedida','text'],['data','Data da carta','date']];
-const TEXTOS=['ass','sau','txt','tp','prog','ver','ref'];
-const modelo=i=>{const [,ass,sau,txt,v,prog,tp]=ATIVIDADES[i],x=VERSOS[v.slice(2,-2)]||['',''];return{ass,sau,txt,prog,tp:tp||'Programação',ver:x[1].replace(/(^| )\d+ (?=\S)/g,'$1').replace(/[“”]/g,'').replace(/^Pais, vos escrevi[^.]*\. /,'').replace(/;$/,'.'),ref:x[0]}};
+const papel=bl=>{const E=t=>esc(t).replace(/[^\s<>]+@[^\s<>]+/g,'<span class="em">$&</span>');
+ return'<div class="cab"><img src="'+LOGO+'" alt="Igreja O Brasil para Cristo, Jardim São Fernando"><p data-i="cab">'+cabeca().map(E).join('<br>')+'</p></div><div class="faixa"></div><div class="cor">'+bl.map(b=>{const t=E(b.t||''),i=' data-i="'+b.i+'"';
+ if(b.k==='h')return'<h2'+i+'>'+t+'</h2>';
+ if(b.k==='ass'){const g=b.dono&&b.img&&assina;return'<div class="ass"'+i+'>'+(g?'<img src="'+assina.src+'" alt="Assinatura">':b.dono?'<br><br>':'<br>')+'<span>'+(b.dono?'<b>'+t+'</b>'+E(b.c):t)+'</span></div>'}
+ if(b.k==='vs')return'<p class="vs"'+i+'>'+t+'<b>'+E(b.r)+'</b></p>';
+ if(b.k==='de')return'<p class="de"'+i+'><b>'+E(b.a)+'</b>'+E(b.b)+'</p>';
+ if(b.k==='pn')return'<div class="pn"'+i+'>'+(b.linhas.length?'<dl>'+b.linhas.map(x=>'<dt>'+E(x[0])+'</dt><dd>'+E(x[1]).replace(/&#10;|\n/g,'<br>')+'</dd>').join('')+'</dl>':'')+(b.prog.length?'<div><h3>'+E(b.tp)+'</h3>'+b.prog.map(x=>/:$/.test(x)?'<b>'+E(x.slice(0,-1))+'</b>':E(x)).join('<br>')+'</div>':'')+'</div>';
+ return'<p class="'+b.k+'"'+i+'>'+t+'</p>'}).join('')+'</div>'+(CAB.pe.trim()?'<p class="rod" data-i="fim">'+E(CAB.pe.trim())+'</p>':'')+'<div class="faixa pe"></div>'};
+const textoBloco=b=>b.k==='ass'?'\n'+(b.dono?b.t+(b.c?'\n'+b.c:''):'____________________\n'+b.t):b.k==='de'?b.a+(b.b?'\n'+b.b:''):b.k==='vs'?b.t+' ('+b.r+')':b.k==='pn'?b.linhas.map(x=>x[0]+': '+x[1].replace(/\n/g,', ')).join('\n')+(b.prog.length?'\n\n'+b.tp+':\n'+b.prog.join('\n'):''):b.t;
+// blocos ao lado da carta: cada parte tem os seus campos e o botão Apagar.
+// S reúne o que se edita: t.x guarda os blocos apagados, que podem voltar
+const pega=(o,p)=>p.split('.').reduce((a,k)=>a?.[k],o);
+const linhasDe=t=>Math.max(2,t.split('\n').reduce((n,l)=>n+Math.ceil((l.length||1)/34),0));
+function editor(S,monta,guarda,ver){const d=$('ed');
+ const cp=(p,nome,tipo,visivel=true)=>{const x=pega(S,p)??'',at=' data-p="'+p+'"'+(visivel?'':' aria-label="'+esc(nome)+'"'),c=tipo==='area'?'<textarea rows="'+linhasDe(x)+'"'+at+'>'+esc(x)+'</textarea>':'<input type="'+(tipo||'text')+'"'+at+' value="'+esc(x)+'" autocomplete="off">';return visivel?'<label>'+nome+c+'</label>':c};
+ const fora=(nome,i)=>'<div class="fora"><span>'+esc(nome)+'</span><button class="mini" type="button" data-volta="'+i+'" aria-label="Colocar de volta: '+esc(nome)+'">Colocar de volta</button></div>';
+ const tira=(nome,i)=>'<button class="mini tira" type="button" data-tira="'+i+'" aria-label="Apagar: '+esc(nome)+'">Apagar</button>';
+ const bloco=(nome,i,corpo)=>S.t.x[i]?fora(nome,i):'<section class="bl" id="b-'+i+'"><header><h3>'+nome+'</h3>'+tira(nome,i)+'</header>'+corpo+'</section>';
+ const linha=(i,corpo)=>{const nome=S.t.nm[i];return S.t.x[i]?fora(nome||'Linha',i):'<div class="li"><div><input class="nm" data-p="t.nm.'+i+'" value="'+esc(nome)+'" aria-label="Nome da linha" autocomplete="off">'+tira(nome||'linha',i)+'</div>'+corpo+'</div>'};
+ const topo=()=>'<details class="bl" id="b-cab"><summary>Endereço e e-mail do alto</summary><p>O que mudar aqui vale para todas as cartas neste aparelho.</p>'+cp('cab.l1','Endereço, primeira linha')+cp('cab.l2','Endereço, segunda linha')+cp('cab.em','E-mail da igreja')+'<button class="mini mais" type="button" data-orig="l1,l2,em">Voltar ao original</button></details>';
+ const nomeAss=i=>bloco('Quem assina',i,'<p>Vale para todas as cartas neste aparelho.</p>'+cp('cab.nome','Nome')+cp('cab.cargo','Função')+'<label class="certo"><input type="checkbox" data-p="cab.img"'+(CAB.img?' checked':'')+'>Pôr a assinatura</label><button class="mini mais" type="button" data-orig="nome,cargo,img">Voltar ao original</button>');
+ const rodape=()=>'<section class="bl" id="b-fim"><h3>Rodapé</h3>'+cp('cab.pe','Frase no pé da folha (se quiser)')+'</section>';
+ const desenha=()=>{d.innerHTML=monta({cp,bloco,linha,topo,nomeAss,rodape})};
+ const mudou=()=>{guardaCab();guarda();ver()};
+ d.oninput=e=>{const p=e.target.dataset.p;if(!p)return;const c=p.split('.'),k=c.pop();if(p==='cab.em'&&S.f?.em===CAB.em){S.f.em=e.target.value;d.querySelector('[data-p="f.em"]').value=e.target.value}(c.length?pega(S,c.join('.')):S)[k]=e.target.type==='checkbox'?e.target.checked:e.target.value;mudou()};
+ d.onclick=e=>{const b=e.target.closest('button');if(!b)return;const q=b.dataset;let foco;
+  if(q.tira){const n=S.t.ps?.findIndex(x=>x.i===q.tira&&x.novo&&!x.t.trim());if(n>=0)S.t.ps.splice(n,1);else S.t.x[q.tira]=1;foco='[data-volta="'+q.tira+'"]'}
+  else if(q.volta){delete S.t.x[q.volta];foco='[data-tira="'+q.volta+'"]'}
+  else if(q.novo){const i='n'+Date.now();S.t.ps.splice(S.t.ps.findIndex(x=>x.i===q.novo)+1,0,{i,k:'p',t:'',novo:1});foco='#b-'+i+' textarea'}
+  else if('linha'in q){const i='l'+Date.now();S.t.ex.push({i,t:''});S.t.nm[i]='Nova linha';foco='[data-p="t.nm.'+i+'"]'}
+  else if(q.orig)for(const k of q.orig.split(',')){if(k==='em'&&S.f?.em===CAB.em)S.f.em=PADRAO.em;CAB[k]=PADRAO[k]}
+  else return;
+  const y=scrollY,ab=$('b-cab')?.open;desenha();if(ab)$('b-cab').open=true;scrollTo(0,y);mudou();if(foco){const f=d.querySelector(foco);f?.focus();if('linha'in q)f?.select()}};
+ // tocar em uma parte da carta leva ao bloco dela
+ $('folha').onclick=e=>{const a=e.target.closest('[data-i]'),b=a&&$('b-'+a.dataset.i);if(!b)return;if(b.tagName==='DETAILS')b.open=true;b.scrollIntoView({block:'center'});b.querySelector('textarea,input')?.focus({preventScroll:true})};
+ desenha();return desenha}
+const paragrafo=(E,q,n,p,nome,extra='')=>E.bloco(nome,q.i,E.cp(p+'.'+n+'.t',nome,'area',false)+extra+'<button class="mini mais" type="button" data-novo="'+q.i+'">Acrescentar parágrafo abaixo</button>');
+const emP=q=>q.t.split(/\n+/).map(x=>x.trim()).filter(Boolean).map(t=>({k:'p',i:q.i,t}));
+const lembra=k=>{try{return JSON.parse(sessionStorage.getItem(k))}catch{return null}},anota=(k,x)=>{try{sessionStorage.setItem(k,JSON.stringify(x))}catch{}};
+// carta para qualquer atividade: o texto muda com a atividade
+const semDia=at=>/Pedido de apoio|Agradecimento|em branco/.test(ATIVIDADES[at][0]);
+const LINHAS={d:'Data',h:'Horário',local:'Local',tema:'Tema',div:'Divisa',preg:'Pregação',louv:'Louvor',info:'Avisos',ct:'Contato'};
+function modelo(at){const [a,ass,sau,txt,v,prog,tp]=ATIVIDADES[at],x=VERSOS[v.slice(2,-2)]||['',''],ps=txt.split(/\n+/),fim=ps.length>2?ps.pop():'';
+ return{ass:'Assunto: '+ass,sau,ps:ps.map((t,i)=>({i:'p'+i,k:'p',t})),fim,prog,tp:tp||'Programação',ver:versiculo(x).replace(/[“”]/g,'').replace(/^Pais, vos escrevi[^.]*\. /,'').replace(/;$/,'.'),ref:x[0],nm:{...LINHAS},ex:[],x:{...(semDia(at)&&{local:1}),...(/Agradecimento/.test(a)&&{ct:1})}}}
 const horas=h=>valor('hora',h).replace(' horas','h'),maiusc=s=>s[0].toUpperCase()+s.slice(1);
 const periodo=(a,b)=>{if(!b||b<=a)return maiusc(diaSem(a));const s=x=>diaSem(x).split(/-|,/)[0],m=a.slice(0,7)===b.slice(0,7),y=a.slice(0,4)===b.slice(0,4),A=dia(a);
  return'De '+(m?A.split(' ')[0]:y?A.replace(/ de \d{4}$/,''):A)+' a '+dia(b)+', de '+s(a)+' a '+s(b)};
-function blocosLivre(v){const L=[],semData=/Pedido de apoio|Agradecimento|em branco/.test(ATIVIDADES[v.at][0]),g=k=>(v[k]||'').trim();
- if(g('d1'))L.push(['Data',periodo(v.d1,g('d2'))]);else if(!semData)L.push(['Data','____/____/______']);
- if(g('h1'))L.push(['Horário',g('h2')?'das '+horas(v.h1)+' às '+horas(v.h2):horas(v.h1)]);else if(!semData)L.push(['Horário','________']);
- if(g('local')&&(!semData||g('d1')))L.push(['Local',g('local')]);
- for(const [k,n] of [['tema','Tema'],['div','Divisa'],['preg','Pregação'],['louv','Louvor'],['info','Avisos']])if(g(k))L.push([n,g(k)]);
- if(!/Agradecimento/.test(ATIVIDADES[v.at][0]))L.push(['Contato',(g('tel')?g('tel')+'\n':'')+EMAIL]);
- const prog=g('prog').split('\n').map(x=>x.trim()).filter(Boolean),ps=g('txt').split(/\n+/).map(x=>x.trim()).filter(Boolean),fim=ps.length>2?ps.pop():null;
- return[{k:'dt',t:'Ferraz de Vasconcelos, '+(v.data?dia(v.data):'____ de ____________ de ______')+'.'},{k:'de',a:g('para')||'_'.repeat(32),b:g('igreja')},g('ass')&&{k:'as',t:'Assunto: '+g('ass')},g('sau')&&{k:'p',t:g('sau')},...ps.map(t=>({k:'p',t})),(L.length||prog.length)&&{k:'pn',linhas:L,prog,tp:g('tp')},g('ver')&&{k:'vs',t:g('ver'),r:g('ref')},fim&&{k:'p',t:fim},g('desp')&&{k:'p',t:g('desp')},{k:'ass',t:'Sérgio Costa',c:'Dirigente local'}].filter(Boolean)}
+function blocosLivre(v,t){const f=v.f,L=[],g=k=>(f[k]||'').trim(),ha=i=>!t.x[i],sd=semDia(v.at),poe=(i,x)=>{if(ha(i)&&x)L.push([(t.nm[i]||'').trim(),x])};
+ poe('d',g('dl')||(f.d1?periodo(f.d1,f.d2):sd?'':'____/____/______'));
+ poe('h',g('hl')||(f.h1?(f.h2?'das '+horas(f.h1)+' às '+horas(f.h2):horas(f.h1)):sd?'':'________'));
+ for(const k of ['local','tema','div','preg','louv','info'])poe(k,g(k));
+ for(const e of t.ex)poe(e.i,e.t.trim());
+ poe('ct',[g('tel'),(f.em??CAB.em).trim()].filter(Boolean).join('\n'));
+ const prog=ha('prog')?t.prog.split('\n').map(x=>x.trim()).filter(Boolean):[],um=(i,k,x)=>ha(i)&&x.trim()&&{k,i,t:x.trim()};
+ return[ha('dt')&&{k:'dt',i:'dt',t:dataCarta(f.data)},ha('de')&&{k:'de',i:'de',a:g('para')||'_'.repeat(32),b:g('igreja')},!/^Assunto:\s*$/.test(t.ass)&&um('as','as',t.ass),um('sau','p',t.sau),...t.ps.filter(q=>ha(q.i)).flatMap(emP),ha('pn')&&(L.length||prog.length)&&{k:'pn',i:'pn',linhas:L,prog,tp:t.tp},um('vs','vs',t.ver)&&{k:'vs',i:'vs',t:t.ver.trim(),r:t.ref},um('fim2','p',t.fim),um('desp','p',f.desp),ha('ass')&&quemAssina('ass')].filter(Boolean)}
 const opcoes=()=>{let i=0;return GRUPOS_ATIV.map(([g,q])=>'<optgroup label="'+g+'">'+ATIVIDADES.slice(i,i+q).map(a=>'<option value="'+(i++)+'">'+a[0]+'</option>').join('')+'</optgroup>').join('')};
-function cartaLivre(n){const c=CERIMONIAS[n];let v={at:0,local:ENDER,desp:'Em Cristo Jesus,',data:hoje(),tel:mem.get('tel')||'',muda:{},...modelo(0)};
- try{const s=JSON.parse(sessionStorage.getItem('mm-carta'));if(s&&ATIVIDADES[s.at])v=s}catch{}
- const campo=([k,r,t,h])=>'<label>'+r+(t==='area'?'<textarea rows="'+h+'" data-k="'+k+'"></textarea>':'<input type="'+t+'" data-k="'+k+'" autocomplete="off">')+'</label>',cs=(...k)=>LIVRE.filter(x=>k.includes(x[0])).map(campo).join('');
- moldura(c,'<h2>Escolha a atividade</h2><p>'+esc(c[2].join(' '))+'</p><label>Atividade<select id="at">'+opcoes()+'</select></label><h3>Quem recebe</h3>'+cs('para','igreja')+'<h3>Dados</h3><div class="dois">'+cs('d1','d2','h1','h2')+'</div>'+cs('local','tema','div','preg','louv','info','tel')+'<h3>Texto</h3><p>Já vem pronto. Mude o que quiser.</p>'+cs('ass','sau','txt','tp','prog','ver','ref','desp','data')+'<button class="bt" id="vo" type="button" style="margin-top:14px">Voltar ao texto original</button>',()=>blocosLivre(v),()=>ATIVIDADES[v.at][0],ver=>{
-  const E=[...document.querySelectorAll('[data-k]')],guarda=()=>{try{sessionStorage.setItem('mm-carta',JSON.stringify(v))}catch{}},enche=()=>{$('at').value=v.at;for(const e of E)e.value=v[e.dataset.k]||''};
-  for(const e of E)e.oninput=()=>{const k=e.dataset.k;v[k]=e.value;if(k==='tel')mem.set('tel',e.value);if(TEXTOS.includes(k))(v.muda[v.at]??={})[k]=e.value;guarda();ver()};
-  $('at').onchange=e=>{v.at=+e.target.value;Object.assign(v,modelo(v.at),v.muda[v.at]);enche();guarda();ver()};
-  $('vo').onclick=()=>{delete v.muda[v.at];Object.assign(v,modelo(v.at));enche();guarda();ver()};
-  enche()})}
-function carta(n){if(CERIMONIAS[n][3][0][1]==='@LIVRE')return cartaLivre(n);const c=CERIMONIAS[n],txt=c[3][0][1],v={},cps=[];
- for(const m of txt.matchAll(CAMPO)){if(cps.some(x=>x[0]===m[1]))continue;cps.push([m[1],m[2]]);v[m[1]]=m[3]==='END'?ENDER:m[3]||''}
- const meuTel=k=>/^Telefone (para confirmar|da igreja)/.test(k);for(const [k] of cps)if(meuTel(k))v[k]=mem.get('tel')||'';
- cps.push(['Data da carta','data']);v['Data da carta']=hoje();
- const meio='<h2>Preencha a carta</h2><p>'+esc(c[2].join(' '))+' O que ficar vazio sai com uma linha para escrever à mão.</p>'
-  +cps.map(([k,t],i)=>'<label>'+esc(k)+(t==='longo'?'<textarea rows="7" data-c="'+i+'"></textarea>':'<input data-c="'+i+'" type="'+(t==='data'?'date':t==='hora'?'time':k.startsWith('Telefone')?'tel':'text')+'"'+(t==='num'?' inputmode="numeric"':'')+' autocomplete="off">')+'</label>').join('');
- moldura(c,meio,()=>blocos(txt,v),()=>c[0],ver=>{for(const e of document.querySelectorAll('[data-c]')){const k=cps[e.dataset.c][0];e.value=v[k];e.oninput=()=>{v[k]=e.value;if(meuTel(k))mem.set('tel',e.value);ver()}}})}
+function cartaLivre(n){const c=CERIMONIAS[n];let v={at:0,f:{local:ENDER,desp:'Em Cristo Jesus,',data:hoje(),tel:mem.get('tel')||''},m:{}};
+ const s=lembra('mm-carta2');if(s&&ATIVIDADES[s.at])v=s;
+ const S={f:v.f,cab:CAB,get t(){return v.m[v.at]??=modelo(v.at)}};S.f.em??=CAB.em;
+ moldura(c,'<h2>Escolha a atividade</h2><p>'+esc(c[2].join(' '))+'</p><label>Atividade<select id="at">'+opcoes()+'</select></label><h2 style="margin-top:28px">Partes da carta</h2><p>Mude ou apague qualquer parte. O que apagar pode voltar.</p><div id="ed"></div><button class="bt" id="vo" type="button" style="margin-top:14px">Voltar ao texto original</button>',()=>blocosLivre(v,S.t),()=>ATIVIDADES[v.at][0],ver=>{
+  const guarda=()=>{mem.set('tel',v.f.tel);anota('mm-carta2',v)};
+  const desenha=editor(S,E=>{const {cp,bloco,linha}=E,t=S.t,simples=(k,r)=>linha(k,cp('f.'+k,r,'text',false));
+   return E.topo()+bloco('Cidade e data da carta','dt',cp('cab.cid','Cidade')+cp('f.data','Data da carta','date'))
+   +bloco('Quem recebe','de',cp('f.para','Para quem é a carta')+cp('f.igreja','Igreja, empresa ou cidade (se tiver)'))
+   +bloco('Assunto','as',cp('t.ass','Assunto','area',false))+bloco('Saudação','sau',cp('t.sau','Saudação','area',false))
+   +t.ps.map((q,i)=>paragrafo(E,q,i,'t.ps','Parágrafo '+(i+1))).join('')
+   +bloco('Quadro azul','pn','<p>O nome de cada linha também pode mudar. Linha vazia não sai.</p>'
+    +linha('d','<div class="dois">'+cp('f.d1','Dia','date')+cp('f.d2','Até (se tiver)','date')+'</div>'+cp('f.dl','Ou escreva do seu jeito'))
+    +linha('h','<div class="dois">'+cp('f.h1','Início','time')+cp('f.h2','Término','time')+'</div>'+cp('f.hl','Ou escreva do seu jeito'))
+    +linha('local',cp('f.local','Local','area',false))+simples('tema','Tema')+simples('div','Divisa')+simples('preg','Pregação')+simples('louv','Louvor')+simples('info','Avisos')
+    +t.ex.map((e,i)=>linha(e.i,cp('t.ex.'+i+'.t','Texto da linha','area',false))).join('')
+    +linha('ct',cp('f.tel','Telefone (se quiser)','tel')+cp('f.em','E-mail'))
+    +'<button class="mini mais" type="button" data-linha>Acrescentar linha</button>'
+    +bloco('Lista','prog',cp('t.tp','Título da lista')+cp('t.prog','Uma linha para cada parte. Pode pôr o horário na frente, como 19h30.','area')))
+   +bloco('Versículo','vs',cp('t.ver','Versículo','area',false)+cp('t.ref','Onde está na Bíblia'))
+   +bloco('Bênção final','fim2',cp('t.fim','Bênção final','area',false))+bloco('Despedida','desp',cp('f.desp','Despedida','text',false))+E.nomeAss('ass')+E.rodape()},guarda,ver);
+  $('at').value=v.at;$('at').onchange=e=>{v.at=+e.target.value;desenha();guarda();ver()};
+  $('vo').onclick=()=>{delete v.m[v.at];desenha();guarda();ver()}})}
+// as outras cartas: os campos entram no texto onde está o nome deles entre colchetes
+function carta(n){const c=CERIMONIAS[n],txt=c[3][0][1];if(txt==='@LIVRE')return cartaLivre(n);const cps=[],v=[];
+ for(const m of txt.matchAll(CAMPO))if(!cps.some(x=>x[0]===m[1])){cps.push([m[1],m[2]]);v.push(m[3]==='END'?ENDER:m[3]||'')}
+ const meuTel=k=>/^Telefone (para confirmar|da igreja)/.test(k);cps.forEach(([k],i)=>{if(meuTel(k))v[i]=mem.get('tel')||''});
+ const novo=()=>({x:{},ps:txt.split('\n').map((l,j)=>{const i='p'+j,r=l.match(/^\[\[(.+)\]\]$/),op=l[0]==='?';
+  if(r)return{i,k:'vs',t:versiculo(VERSOS[r[1]]),r:VERSOS[r[1]][0]};
+  if(l==='@DATA')return{i,k:'dt'};if(l==='@ASSINA')return{i,k:'dono'};if(l.startsWith('@LINHA '))return{i,k:'ass',t:l.slice(7)};
+  return{i,k:j?'p':'h',op,t:l.slice(op?1:0).replace(CAMPO,'[$1]')}})});
+ const ch='mm-c'+(n+1),S=lembra(ch)||{v,data:hoje(),t:novo()};S.cab=CAB;
+ const troca=t=>{let falta=false;const x=t.replace(/\[([^\]]+)\]/g,(m,k)=>{const i=cps.findIndex(c=>c[0]===k);if(i<0)return m;const y=(S.v[i]||'').trim();if(!y)falta=true;return y?valor(cps[i][1],y):VAZIO[cps[i][1]]||'_'.repeat(28)});return[x,falta]};
+ const bl=()=>S.t.ps.filter(q=>!S.t.x[q.i]).flatMap(q=>{if(q.k==='dt')return{k:'dt',i:q.i,t:dataCarta(S.data)};if(q.k==='dono')return quemAssina(q.i);const [t,falta]=troca(q.t);
+  if(!t.trim()||(q.op&&falta))return[];return q.k==='p'?emP({i:q.i,t}):{k:q.k,i:q.i,t,r:q.r}});
+ const tipo=(k,t)=>t==='longo'?'area':t==='data'?'date':t==='hora'?'time':k.startsWith('Telefone')?'tel':'text';
+ moldura(c,'<h2>Preencha a carta</h2><p>'+esc(c[2].join(' '))+' O que ficar vazio sai com uma linha para escrever à mão.</p><div id="ed"></div><button class="bt" id="vo" type="button" style="margin-top:14px">Voltar ao texto original</button>',bl,()=>c[0],ver=>{
+  const guarda=()=>{cps.forEach(([k],i)=>{if(meuTel(k))mem.set('tel',S.v[i])});const {cab,...x}=S;anota(ch,x)};
+  const desenha=editor(S,E=>{let p=0;return cps.map(([k,t],i)=>E.cp('v.'+i,k,tipo(k,t))).join('')+E.cp('data','Data da carta','date')
+   +'<h2 style="margin-top:28px">Partes da carta</h2><p>Mude ou apague qualquer parte. O nome entre [ ] é trocado pelo que você preencheu acima.</p>'+E.topo()
+   +S.t.ps.map((q,i)=>q.k==='dt'?E.bloco('Cidade da data',q.i,E.cp('cab.cid','Cidade')):q.k==='dono'?E.nomeAss(q.i):q.k==='h'?E.bloco('Título',q.i,E.cp('t.ps.'+i+'.t','Título','area',false))
+    :q.k==='ass'?E.bloco('Outra linha de assinatura',q.i,E.cp('t.ps.'+i+'.t','Quem assina nesta linha','text',false)):q.k==='vs'?E.bloco('Versículo',q.i,E.cp('t.ps.'+i+'.t','Versículo','area',false)+E.cp('t.ps.'+i+'.r','Onde está na Bíblia'))
+    :paragrafo(E,q,i,'t.ps','Parágrafo '+(++p),q.op?'<p>Só sai se o campo estiver preenchido.</p>':'')).join('')+E.rodape()},guarda,ver);
+  $('vo').onclick=()=>{S.t=novo();desenha();guarda();ver()}})}
 // parte igual em todas as cartas: folha, assinatura, PDF, impressão e cópia
 function moldura(c,meio,bl,nome,liga){
  $('tela').innerHTML='<div class="topo so-tela"><div class="w"><a href="#">Voltar para a lista</a><h1>'+esc(c[0])+'</h1></div></div><div class="w carta"><form class="form" id="form">'+meio
-  +'<section class="assina" id="assina"></section><p class="aviso" id="av" role="status"></p><button class="bt sim" id="cp" type="button">Compartilhar em PDF</button><button class="bt" id="bx" type="button">Baixar PDF</button><button class="bt" id="im" type="button">Imprimir</button><button class="bt" id="cc" type="button">Copiar texto</button></form><article class="folha" id="folha" aria-label="Como a carta vai ficar"></article></div>';
+  +'<section class="assina" id="assina"></section><p class="aviso" id="av" role="status"></p><button class="bt sim" id="cp" type="button">Compartilhar em PDF</button><button class="bt" id="bx" type="button">Baixar PDF</button><button class="bt" id="im" type="button">Imprimir</button><button class="bt" id="cc" type="button">Copiar texto</button></form><button class="olha" id="olha" type="button">Ver a carta</button><article class="folha" id="folha" aria-label="Como a carta vai ficar"></article></div>';
  const av=t=>{if($('av'))$('av').textContent=t};
  const ver=()=>{if($('folha'))$('folha').innerHTML=papel(bl())};
  const caixa=()=>{const s=$('assina');if(!s)return;s.classList.remove('falta');
-  s.innerHTML='<h2>Assinatura</h2>'+(assina?'<p>Liberada neste aparelho. Sai em todas as cartas.</p><button class="bt" type="button" id="xa">Trancar de novo</button>':'<p>Digite os 4 números da senha. É só uma vez neste aparelho.</p><label for="sa">Senha</label><input id="sa" type="password" inputmode="numeric" maxlength="4" autocomplete="off">');
+  s.innerHTML='<h2>Assinatura</h2>'+(assina?'<p>Liberada neste aparelho.</p><button class="bt" type="button" id="xa">Trancar de novo</button>':'<p>Digite os 4 números da senha. É só uma vez neste aparelho.</p><label for="sa">Senha</label><input id="sa" type="password" inputmode="numeric" maxlength="4" autocomplete="off">');
   if(assina){$('xa').onclick=async()=>{assina=null;try{await cofre(a=>a.delete('img'))}catch{}av('Assinatura trancada neste aparelho.');caixa();ver()};return}
   const e=$('sa');e.oninput=async()=>{if(e.value.length<4)return;const q=e.value;e.disabled=true;av('Conferindo a senha...');
    try{if(!globalThis.crypto?.subtle)throw Error('sem');assina=await destranca(q)}catch(x){av(x.message==='sem'?'Abra o manual pelo site para usar a assinatura.':'Senha errada. Tente de novo.');e.disabled=false;e.value='';e.focus();return}
@@ -1137,6 +1178,7 @@ function moldura(c,meio,bl,nome,liga){
  $('bx').onclick=async()=>{const f=await gera();if(f){baixa(f);av('PDF baixado.')}};
  $('cp').onclick=async()=>{const f=await gera();if(!f)return;if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:nome()});av('Pronto.');return}catch(e){if(e.name==='AbortError'){av('');return}}}
   baixa(f);av('PDF baixado. Agora é só anexar no WhatsApp ou no e-mail.')};
+ const olha=$('olha');olha.onclick=()=>$('folha').scrollIntoView({behavior:'smooth'});new IntersectionObserver(x=>olha.hidden=x[0].isIntersecting).observe($('folha'));
  $('im').onclick=()=>print();
  $('cc').onclick=e=>copiar(bl().map(textoBloco).join('\n\n'),e.target);
  liga(ver);caixa();ver();lerAssina.then(()=>{if($('folha')){caixa();ver()}});carregaPDF().catch(()=>{})}
