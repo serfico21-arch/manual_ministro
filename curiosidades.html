@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="UTF-8"><script src="manual-dentro.js?v=20" data-v="20" data-d="24/12/2026" data-aba="curiosidades"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script src="manual-copias.js?v=20"></script><script src="manual-nuvem.js?v=20"></script><script src="manual-chave.js?v=20"></script>
+<html lang="pt-BR"><head><meta charset="UTF-8"><script src="manual-dentro.js?v=21" data-v="21" data-d="24/12/2026" data-aba="curiosidades"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script src="manual-copias.js?v=21"></script><script src="manual-nuvem.js?v=21"></script><script src="manual-chave.js?v=21"></script>
 <title>Perguntas e curiosidades da Bíblia</title>
 <meta name="theme-color" content="#c9ced2"><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Figtree:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="ferramentas.css?v=20">
+<link rel="stylesheet" href="ferramentas.css?v=21">
 <style>
 .b{border:0;border-radius:12px;min-height:48px;padding:10px 20px;font-size:17px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 input{width:100%;min-height:50px;padding:10px 14px;font-size:17px}
@@ -26,6 +26,7 @@ blockquote{margin:10px 0 2px;padding:12px 16px;border-radius:0 8px 8px 0;backgro
 @media print{#fp,.lq,#q,#l,.ac,.fim,label{display:none!important}#d{padding:0}#d li{break-inside:avoid}}
 #fp{margin-bottom:26px}#fp h2{margin:0 0 4px;font-size:26px;color:#0a2f7a}#fp label{display:block;font-weight:700;margin:14px 0 6px}#fp p{margin:0 0 10px}#pq{width:100%;min-height:78px;padding:12px 14px;font-size:19px;line-height:1.4;resize:vertical}#fp #ps:empty{display:none}#ps{font-weight:700;margin-top:12px!important}#pe .li{display:inline-block;text-align:left;margin-right:16px}#pa summary{cursor:pointer;padding:10px 0;font-weight:700}#pa div{display:flex;justify-content:space-between;gap:16px;border-top:1px solid #9aa3ab;padding:6px 0}#pa .li{text-align:left}
 #fp .nt{font-size:16px;margin:12px 0 0}
+#fp #pc{margin:18px 4px 20px}html body #px{--c:#e5533d}
 #cv{scroll-margin-top:14px;max-height:62vh;max-height:62dvh;overflow:auto;overscroll-behavior:contain;padding:16px 14px;margin:14px 0;border-radius:10px;background:#e8dcc3;box-shadow:inset 0 3px 9px rgba(40,24,4,.5),inset 0 0 0 1px #6d5a38,0 1px 0 #fff}
 .bl{width:fit-content;max-width:92%;padding:14px 18px;margin:0 0 16px;border-radius:12px;font-size:19px;line-height:1.5;overflow-wrap:anywhere;box-shadow:0 1px 0 #fff inset,0 3px 5px rgba(48,26,6,.35)}.bl:last-child{margin-bottom:4px}#fp .bl p{margin:0 0 8px}.bl.eu{margin-left:auto;background:linear-gradient(#dbe8ff,#bfd5ff);border-bottom-right-radius:2px}#fp .bl.eu p{margin:0}.bl.ia{background:var(--papel);border-bottom-left-radius:2px}.op{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:6px}.op .li{font-size:17px}
 .selo{display:inline-block;padding:3px 12px;margin-bottom:8px;border-radius:6px;background:#dff3e5;color:#0f5a2e;font-weight:800;font-size:16px}.selo.historia,.selo.nao_informa{background:#fff1bd;color:#5c4200}
@@ -34,14 +35,14 @@ blockquote{margin:10px 0 2px;padding:12px 16px;border-radius:0 8px 8px 0;backgro
 </head><body>
 <header class="mm-topo"><div><a href="manual_ministro.html">Voltar ao manual</a><h1>Perguntas e curiosidades</h1><p>Converse sobre a Bíblia e conheça os 66 livros.</p></div></header>
 <div class="mm-corpo">
-<form class="form" id="fp"><h2>Converse sobre a Bíblia</h2><p>Escreva ou fale, como numa conversa. Não conte segredos nem nomes de pessoas.</p><div id="cv" role="log" aria-label="Conversa" tabindex="0" hidden></div><p id="ps" role="status"></p><label for="pq">Sua mensagem</label><textarea id="pq" rows="2" placeholder="Ex.: Quem foi a avó de Timóteo?"></textarea><div class="ac" style="margin:20px 4px 8px"><button class="b" type="submit" id="pb">Enviar</button><button class="b s" type="button" id="pf" hidden>Conversar falando</button><button class="b s" type="button" id="pn" hidden>Nova conversa</button></div><p id="pe"></p><details id="pa" hidden></details><p class="nt">Respostas de inteligência artificial. Confira na sua Bíblia. Texto: Almeida Revista e Atualizada.</p></form>
+<form class="form" id="fp"><h2>Converse sobre a Bíblia</h2><p>Escreva ou fale, como numa conversa. Não conte segredos nem nomes de pessoas.</p><div class="ac" id="pc" hidden><button class="b s" type="button" id="pn">Guardar e começar outra</button><button class="b" type="button" id="px">Apagar e começar outra</button></div><div id="cv" role="log" aria-label="Conversa" tabindex="0" hidden></div><p id="ps" role="status"></p><label for="pq">Sua mensagem</label><textarea id="pq" rows="2" placeholder="Ex.: Quem foi a avó de Timóteo?"></textarea><div class="ac" style="margin:20px 4px 8px"><button class="b" type="submit" id="pb">Enviar</button><button class="b s" type="button" id="pf" hidden>Conversar falando</button></div><p id="pe"></p><details id="pa" hidden></details><p class="nt">Respostas de inteligência artificial. Confira na sua Bíblia. Texto: Almeida Revista e Atualizada.</p></form>
 <label for="q" class="lq">Procurar nos 66 livros</label>
 <input id="q" type="search" placeholder="Livro ou assunto: Rute, anjos, Lutero..." aria-label="Buscar livro ou assunto" autocomplete="off">
 <div id="l"></div>
 <article id="d" tabindex="-1"></article>
 <p class="fim">As datas são aproximadas e seguem a posição evangélica tradicional. Onde há dúvida, o texto avisa. Versículos: Bíblia Livre, <a href="https://creativecommons.org/licenses/by/3.0/br/">CC BY 3.0 BR</a>.</p>
 </div>
-<script src="curiosidades.js?v=20"></script>
+<script src="curiosidades.js?v=21"></script>
 <script>
 {
 const {geral,livros,versos}=CURIOSIDADES,$=i=>document.getElementById(i);
@@ -81,6 +82,6 @@ addEventListener('hashchange',()=>{$('q').value='';mostra(rota());vai()});
 mostra(rota());if(location.hash)vai();
 }
 </script>
-<script src="manual-ia.js?v=20"></script>
-<script src="pergunta-biblia.js?v=20"></script>
+<script src="manual-ia.js?v=21"></script>
+<script src="pergunta-biblia.js?v=21"></script>
 </body></html>

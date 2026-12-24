@@ -19,7 +19,7 @@ const diz=t=>{q('ps').textContent=t};
 const refs=x=>(x.v||[]).map(v=>v.t+' ('+v.ref+')').join('\n\n');
 const balao=(x,i)=>x.e?'<div class="bl eu"><p>'+E(x.t)+'</p></div>'
  :'<div class="bl ia" data-i="'+i+'">'+(SELO[x.o]?'<span class="selo '+x.o+'">'+SELO[x.o]+'</span>':'')+String(x.t).split(/\n+/).map(p=>'<p>'+E(p)+'</p>').join('')+(x.v||[]).map(v=>'<blockquote>'+E(v.t)+' <b>('+E(v.ref)+')</b></blockquote>').join('')+'<div class="op">'+(self.speechSynthesis?'<button class="li" type="button" data-a="ouvir">Ouvir</button>':'')+'<button class="li" type="button" data-a="copiar">Copiar</button><a class="li" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(x.t+(x.v?.length?'\n\n'+refs(x):''))+'">WhatsApp</a></div></div>';
-function pinta(){const l=q('cv');l.innerHTML=C.m.map(balao).join('');l.hidden=!C.m.length;q('pn').hidden=!C.m.length;q('pq').placeholder=C.m.length?'Escreva aqui':'Ex.: Quem foi a avó de Timóteo?';
+function pinta(){const l=q('cv');l.innerHTML=C.m.map(balao).join('');l.hidden=!C.m.length;q('pc').hidden=!C.m.length;q('pq').placeholder=C.m.length?'Escreva aqui':'Ex.: Quem foi a avó de Timóteo?';
  const s=C.m.at(-1)?.s?.length?C.m.at(-1).s:C.m.length?[]:['Quem foi a avó de Timóteo?','Me explique a parábola do filho pródigo','Me dê uma ideia de sermão sobre perdão'];
  q('pe').innerHTML=s.length?(C.m.length?'Continue: ':'Exemplos: ')+s.map(x=>'<button class="li" type="button">'+E(x)+'</button>').join(' '):'';
  const u=l.lastElementChild;if(u)l.scrollTop=C.m.at(-1).e?l.scrollHeight:u.offsetTop-l.offsetTop-10;
@@ -55,7 +55,9 @@ addEventListener('pagehide',()=>{F?.cancel();rec?.abort()});
 q('fp').onsubmit=e=>{e.preventDefault();if(voz)paraVoz();envia(q('pq').value)};
 q('pq').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();q('fp').requestSubmit()}};
 q('pe').onclick=e=>{const b=e.target.closest('button');if(b){if(voz)paraVoz();envia(b.textContent)}};
-q('pn').onclick=()=>{if(voz)paraVoz();cala();guarda();C={m:[]};diz('');pinta();q('pq').focus()};
+const outra=()=>{if(voz)paraVoz();cala();guarda();C={m:[]};diz('');pinta();q('fp').scrollIntoView();q('pq').focus({preventScroll:true})};
+q('pn').onclick=outra;
+q('px').onclick=()=>{if(!confirm('Apagar esta conversa e começar outra? Não dá para desfazer.'))return;G=G.filter(c=>c!==C);C={m:[]};outra()};
 q('pa').onclick=e=>{const{g,x}=e.target.dataset;if(g){if(voz)paraVoz();cala();guarda();C=G[g];q('pa').open=false;diz('');pinta();q('fp').scrollIntoView()}if(x&&confirm('Apagar esta conversa?')){G.splice(x,1);guarda();pinta()}};
 q('cv').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;const x=C.m[b.closest('[data-i]').dataset.i];
  if(b.dataset.a==='ouvir'){if(b.textContent==='Parar')return cala();if(voz)paraVoz();le(x,()=>{b.textContent='Ouvir'});b.textContent='Parar'}
