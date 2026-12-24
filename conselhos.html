@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><script src="manual-dentro.js?v=17" data-v="17" data-d="24/12/2026" data-aba="conselhos"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script src="manual-copias.js?v=17"></script><script src="manual-nuvem.js?v=17"></script><script src="manual-chave.js?v=17"></script>
+<title>Ajuda e conselhos para o pregador</title>
+<meta name="theme-color" content="#c9ced2"><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Figtree:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="ferramentas.css?v=17">
+<style>
+.b{border:0;border-radius:12px;min-height:50px;padding:10px 20px;font-size:17px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+input,select,textarea{width:100%;min-height:50px;padding:10px 14px;font-size:18px}textarea{min-height:110px;line-height:1.5}
+.g{display:flex;flex-wrap:wrap}#l{margin-bottom:26px;padding-top:28px}
+#d{scroll-margin-top:14px}
+#d h2{font-size:clamp(28px,6vw,38px);line-height:1.15;margin:0 0 8px;color:#0a2f7a;font-weight:800}
+#d h3{font-size:24px;line-height:1.25;margin:38px 0 10px;color:#0a2f7a}
+#d p{margin:0 0 14px;max-width:66ch}#d ul,#d ol{margin:0 0 14px;padding-left:1.3em}#d li{margin-bottom:9px;max-width:62ch}
+#d label{display:block;font-weight:700;margin:0 0 16px}#d label :is(input,select,textarea){margin-top:6px;font-weight:500}
+.ac{display:flex;flex-wrap:wrap;margin:22px 4px 26px}
+.sm{padding:16px 20px;border-radius:0 8px 8px 0;margin:20px 0}.sm :last-child{margin-bottom:0!important}
+#d details{border-top:1px solid #e0d8c4}#d details:last-of-type{border-bottom:1px solid #e0d8c4}
+summary{font-size:20px;font-weight:700;line-height:1.3;color:#0f4fc4;padding:15px 0;cursor:pointer}details[open] summary{color:#0a2f7a}
+dl{margin:0;display:grid;grid-template-columns:minmax(120px,auto) 1fr;gap:10px 22px}dt{font-weight:700;color:#0f4fc4}dd{margin:0}
+#d .ck{display:flex;gap:14px;align-items:flex-start;padding:13px 0;border-top:1px solid #e0d8c4;margin:0;font-weight:500;cursor:pointer}.ck input{width:28px;height:28px;min-height:0;flex:none;margin:0!important;accent-color:#0f4fc4}.ck b{display:block}
+.fotos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 22px;margin:22px 0}
+figure{margin:0;padding:10px 10px 14px;background:#fff;box-shadow:0 0 0 1px #ddd5c3,0 3px 5px rgba(48,26,6,.35),0 12px 18px rgba(48,26,6,.22)}figure img{display:block;width:100%;height:auto}figcaption{padding:12px 4px 0;line-height:1.4}figcaption b{display:block;font-size:20px;color:#14663a}figure.nao figcaption b{color:#a32015}
+/* respiração: esfera de vidro azul num encaixe de metal */
+.sopro{width:min(300px,76vw);aspect-ratio:1;margin:26px auto;display:grid;place-items:center;position:relative;text-align:center;border-radius:50%;background:radial-gradient(circle,#0a0e14 58%,#23282d 66%,#8e979f 67%,#f3f5f6 70%,#717a82 72%);box-shadow:0 8px 14px rgba(48,26,6,.45),inset 0 0 0 1px #3d444b}
+.sopro i{position:absolute;inset:17%;border-radius:50%;background:radial-gradient(circle at 34% 24%,#fff 0 3%,#a9cbff 11%,#2f74ee 42%,#0a2f7a 78%,#3f86ff 100%);box-shadow:0 0 26px rgba(63,134,255,.65);transform:scale(.6);transition:transform 1s linear}
+.sopro span{position:relative;color:#fff;font:700 22px/1.15 var(--ftec);text-shadow:0 1px 4px #001,0 0 10px #001}.sopro small{display:block;font-size:36px}
+@media(prefers-reduced-motion:reduce){.sopro i{transition:none;transform:scale(.95)!important}}
+.ler{padding:16px 20px;border-radius:8px;background:#eef4ff;box-shadow:inset 0 1px 3px rgba(10,47,122,.25);font-size:20px;line-height:1.75;margin-bottom:12px}.ler mark{background:none;color:#0f4fc4;font-weight:800}
+/* relógio */
+.rel{border-radius:14px;color:#fff;padding:26px 20px 22px;text-align:center;margin:20px 0 24px;background:var(--paraf) 8px 8px/14px 14px no-repeat,var(--paraf) calc(100% - 8px) 8px/14px 14px no-repeat,var(--paraf) 8px calc(100% - 8px)/14px 14px no-repeat,var(--paraf) calc(100% - 8px) calc(100% - 8px)/14px 14px no-repeat,var(--esc),var(--grafite);box-shadow:var(--chapa),0 10px 16px rgba(48,26,6,.4)}
+.rel .f{font:700 25px/1.2 var(--ftec);overflow-wrap:anywhere}.rel .t{margin:14px auto;max-width:400px;border-radius:9px;background:#0b0705;color:#ffb55c;box-shadow:var(--vao);font:700 clamp(72px,21vw,118px)/1.15 var(--ftec);font-variant-numeric:tabular-nums;text-shadow:0 0 12px rgba(255,140,30,.75)}
+.fx{display:flex;gap:4px;height:18px;margin-top:16px}.fx i{border-radius:4px;overflow:hidden;background:#0b0d0f;box-shadow:inset 0 1px 3px #000}.fx i::before{content:"";display:block;height:100%;width:var(--w,0%);background:linear-gradient(#ffd27a,#ff9f1a)}
+#vt{font-size:23px;line-height:1.8;font-weight:500;max-width:none!important}#vt button{font:inherit;background:#e3ecfb;border:0;border-bottom:3px solid #0f4fc4;color:transparent;border-radius:4px;padding:0 5px;line-height:1.35;cursor:pointer}#vt .l1{color:#0f4fc4;font-weight:800}
+.rv{padding:14px 0;border-top:1px solid #dccb8f}
+.car{display:flex;gap:14px;align-items:center;width:100%;text-align:left;border:0;border-radius:8px;padding:14px 18px;margin-bottom:12px;min-height:62px;font-size:18px;color:#14213d;background:linear-gradient(#fff,#eef2f8);box-shadow:0 0 0 1px #b9c4d6,0 3px 4px rgba(48,26,6,.3);cursor:pointer}.car b{margin-left:auto;font-size:22px;text-align:right;overflow-wrap:anywhere;color:#0a2f7a}.car:disabled{background:#e2f5e8;opacity:1}
+.pt{display:grid;grid-template-columns:1.5fr 1fr;gap:0 16px}
+.sinal{list-style:none;padding:0!important}.sinal li{display:flex;gap:12px;align-items:baseline}.sinal li::before{content:"";flex:none;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff,#ffb32e 60%);box-shadow:0 0 0 2px #4a5159}.sinal .ok::before{background:radial-gradient(circle at 35% 28%,#fff,#1fae55 60%)}
+#cart{padding:24px;border:3px solid #0a2f7a;background:#fff;color:#000;line-height:1.3;overflow-wrap:anywhere}#cart p{max-width:none}#cart .r{font-size:19px;margin:0 0 6px}#cart .fr{font-size:25px;font-weight:800;margin:0 0 16px}#cart ol{font-size:22px;padding-left:1.4em}#cart li{max-width:none}#cart li b{font-size:30px;display:block;color:#0a2f7a;line-height:1.15}#cart .l{font-size:20px;margin:0 0 12px}
+audio{width:100%;margin-top:12px}
+@media(max-width:560px){.pt,dl{grid-template-columns:1fr}.pt{padding-bottom:8px}dl{gap:2px}dd{margin-bottom:14px}.fotos{gap:18px 12px}figcaption{font-size:16px}}
+@media(max-width:420px){.fotos{grid-template-columns:1fr}}
+@media print{.so-cartao #cart{zoom:1.45}.so-cartao :not(:has(#cart)):not(#cart):not(#cart *){display:none!important}.so-cartao :has(#cart){padding:0;margin:0}#mm-nuvem{display:none!important}}
+</style>
+</head><body>
+<header class="mm-topo"><div><a href="manual_ministro.html">Voltar ao manual</a><h1>Ajuda e conselhos para o pregador</h1><p>Preparar, guardar na memória e pregar com calma.</p></div></header>
+<div class="mm-corpo">
+<nav id="l" aria-label="Assuntos"><div class="g">
+<a class="b" href="#hoje">Vou pregar hoje</a><a class="b" href="#montar">Montar o sermão</a><a class="b" href="#atencao">Prender a atenção</a><a class="b" href="#voz">Voz e fala</a><a class="b" href="#postura">Postura no púlpito</a><a class="b" href="#calma">Nervosismo</a><a class="b" href="#memoria">Memória</a><a class="b" href="#ensaio">Ensaio</a><a class="b" href="#semana">Plano da semana</a></div></nav>
+<article id="d" tabindex="-1">
+
+<section id="s-hoje"><h2>Vou pregar hoje</h2><p>Faça só três coisas: respire, confira a lista e relembre a primeira frase.</p>
+<h3>1. Respire com calma</h3><p>Puxe o ar pelo nariz e solte mais devagar. Não prenda a respiração. Dura menos de um minuto.</p>
+<div class="sopro"><i></i><span id="bt">Pronto?</span></div><div class="ac" style="justify-content:center"><button class="b" type="button" id="bi">Começar</button></div>
+<h3>2. Confira a lista</h3><div id="antes"></div>
+<h3>3. Relembre o caminho</h3><div id="cam"></div>
+<h3>Se der branco no púlpito</h3><ol><li>Pare. A pausa parece longa só para quem prega.</li><li>Beba um gole de água.</li><li>Leia o versículo de novo, em voz alta.</li><li>Olhe a próxima palavra no papel e siga.</li></ol>
+<div class="sm"><p><b>Uma frase para ter guardada:</b> "Vamos ler de novo este versículo, porque ele é muito importante." Ela dá tempo para você se achar.</p></div>
+<h3>Se for chamado de surpresa</h3><ol><li>Escolha um versículo que você já conhece bem.</li><li>Conte o que ele diz, com as suas palavras.</li><li>Conte uma situação do dia a dia que combina com ele.</li><li>Diga o que fazer com isso hoje.</li><li>Ore e termine. Cinco minutos bastam.</li></ol></section>
+
+<section id="s-montar" hidden><h2>Montar um sermão fácil</h2><p>Sermão fácil de guardar também é fácil de entender. O segredo é ter uma ideia só, em poucas partes.</p>
+<h3>O caminho em 7 passos</h3><ol><li><b>Leia o texto cinco vezes</b>, em voz alta. Pergunte: o que Deus está dizendo aqui?</li><li><b>Resuma em uma frase</b>, de até 12 palavras. É ela que o povo leva para casa.</li><li><b>Tire 3 pontos do próprio texto</b>, na ordem em que aparecem. A Bíblia vira o seu lembrete.</li><li><b>Comece os pontos do mesmo jeito.</b> "Ele vê. Ele ouve. Ele desce."</li><li><b>Dê uma imagem a cada ponto</b>: um objeto que se vê e se pega.</li><li><b>Em cada ponto, faça três coisas:</b> explique, mostre com um exemplo e diga como viver.</li><li><b>Prepare a primeira e a última frase.</b> O meio você conta.</li></ol>
+<h3>Um exemplo pronto</h3><div class="ler" style="font-size:18px;line-height:1.6"><b>Texto:</b> Êxodo 3.7-8<br><b>Frase:</b> Deus vê, ouve e vem ajudar.<br><b>Começo:</b> "Você já chorou sem ninguém perceber?"<br><b>1. Ele vê</b> a aflição. Imagem: olho.<br><b>2. Ele ouve</b> o clamor. Imagem: ouvido.<br><b>3. Ele desce</b> para livrar. Imagem: escada.<br><b>Fim:</b> "Fale com Deus hoje. Ele vê, ouve e vem."</div>
+<h3>Monte o seu aqui</h3><p>Estas palavras vão para o treino da memória, para o relógio e para o cartão do púlpito.</p>
+<div id="px" hidden><label>Trazer do gerador de esboço<select id="ps"></select></label></div>
+<div id="fm"></div><p id="fs" role="status"></p><div class="ac"><button class="b" type="button" id="fia">Completar com IA</button><button class="b s" type="button" id="mp">Mais um ponto</button><button class="b s" type="button" id="me">Tirar o último ponto</button></div>
+<h3>Está fácil de guardar?</h3><ul class="sinal" id="sin" aria-live="polite"></ul>
+<h3>Cartão do púlpito</h3><p>Uma folha com letra grande. Leve com você sem vergonha: papel dá segurança.</p><div id="cart"></div><div class="ac"><button class="b" type="button" id="im">Imprimir o cartão</button><a class="b s" href="#memoria">Treinar a memória</a><button class="b s" type="button" id="li">Começar outro sermão</button></div>
+<h3>Explique com palavras simples</h3><p>Faça o teste: uma criança de 10 anos entenderia?</p><dl><dt>Graça</dt><dd>Um presente de Deus que ninguém merece.</dd><dt>Justificação</dt><dd>Deus perdoa e declara justo quem crê em Jesus.</dd><dt>Redenção</dt><dd>Jesus pagou o preço para nos libertar.</dd><dt>Arrependimento</dt><dd>Mudar de pensamento e de caminho.</dd><dt>Santificação</dt><dd>Deus separa e muda a nossa vida, dia após dia.</dd><dt>Reconciliação</dt><dd>Fazer as pazes com Deus.</dd><dt>Aliança</dt><dd>Um compromisso que Deus firmou com o seu povo.</dd></dl>
+<div style="margin-top:24px"><label>Outra palavra ou frase difícil<input id="dq" placeholder="Ex.: propiciação"></label><div class="ac"><button class="b s" type="button" id="dia">Explicar com IA</button></div><p id="ds" role="status"></p><div id="dr"></div></div><h3>Três testes antes de pregar</h3><ul><li><b>Teste dos 2 minutos:</b> conte o sermão inteiro a alguém em dois minutos.</li><li><b>Teste da cozinha:</b> explique cada ponto usando só coisas de casa.</li><li><b>Teste da volta:</b> pergunte à pessoa o que ela guardou. Se não foi a frase principal, simplifique.</li></ul></section>
+
+<section id="s-atencao" hidden><h2>Prender a atenção</h2><p>O povo escuta quem fala de um jeito claro, vivo e verdadeiro.</p>
+<h3>Uma ideia para começar</h3><div class="ler" id="ide" aria-live="polite"></div><div class="ac"><button class="b" type="button" id="io">Mostrar outra ideia</button></div><label>Quer ideias para o seu sermão? Escreva o texto ou o assunto<input id="aq" placeholder="Ex.: Lucas 15.11-24"></label><div class="ac"><button class="b s" type="button" id="aia">Criar ideias com IA</button></div><p id="as" role="status"></p><div id="ar"></div>
+<div data-t="at"></div></section>
+
+<section id="s-voz" hidden><h2>Voz e fala</h2><p>Cinco minutos por dia bastam. Se a garganta doer, pare. Rouquidão por mais de 15 dias pede médico.</p>
+<h3>Exercícios</h3><div id="ex"></div><h3>Conselhos de oratória</h3><div data-t="or"></div></section>
+
+<section id="s-postura" hidden><h2>Postura no púlpito</h2><p>O corpo também prega. Procure ficar firme, solto e de frente para o povo.</p>
+<div class="fotos"><figure><img src="postura-boa.webp" width="728" height="910" alt="Boneco de madeira em pé, cabeça erguida, mãos abertas à frente e pés firmes"><figcaption><b>Faça assim</b>Cabeça erguida, mãos abertas e pés firmes.</figcaption></figure><figure><img src="postura-sentado.webp" width="728" height="910" alt="Boneco de madeira sentado, costas retas, Bíblia no colo e uma mão aberta" loading="lazy"><figcaption><b>Também pode</b>Pregar sentado, com as costas retas. Jesus ensinou sentado (Mateus 5.1).</figcaption></figure><figure class="nao"><img src="postura-curvado.webp" width="728" height="910" alt="Boneco de madeira curvado sobre o púlpito, olhando só para o papel" loading="lazy"><figcaption><b>Evite</b>Debruçar no púlpito e ler sem olhar para o povo.</figcaption></figure><figure class="nao"><img src="postura-escondido.webp" width="728" height="910" alt="Boneco de madeira com as mãos escondidas atrás, os pés juntos e a cabeça baixa" loading="lazy"><figcaption><b>Evite</b>Esconder as mãos, juntar os pés e baixar a cabeça.</figcaption></figure></div>
+<div data-t="po"></div></section>
+
+<section id="s-calma" hidden><h2>Controlar o nervosismo</h2><p>Sentir nervoso é normal, mesmo com anos de púlpito. O alvo não é sentir zero. É pregar bem mesmo assim.</p>
+<div class="ac"><a class="b" href="#hoje">Respirar agora</a></div><h3>Escolha uma ou duas técnicas</h3><p>Treine em casa, com calma, para usar no dia.</p><div data-t="ca"></div>
+<div class="sm"><p><b>Cuide da saúde.</b> Estes conselhos ajudam, mas não tratam doença. Quem toma remédio deve seguir o horário do médico. Com dor no peito, falta de ar ou tontura, pare e peça ajuda. Em emergência, ligue 192.</p><p>Se o medo tira o sono ou faz você fugir de pregar, converse com um médico ou psicólogo. Pedir ajuda não é falta de fé.</p></div></section>
+
+<section id="s-memoria" hidden><h2>Treinar a memória</h2><p>Guarde o caminho, não cada palavra. Dez minutos por dia valem mais do que duas horas no sábado.</p>
+<div id="rev"></div>
+<h3>O sermão dentro de casa</h3><p>Imagine a sua casa. Em cada lugar, coloque a imagem de um ponto. Na hora de pregar, ande pela casa em pensamento.</p><div id="lug"></div><div class="ac"><button class="b" type="button" id="tm">Testar a memória</button><button class="b s" type="button" id="to">Pôr em ordem</button><a class="b s" href="#montar">Mudar as palavras</a></div><div id="tst"></div>
+<h3>Guardar um versículo</h3><div class="pt"><label>Versículo<select id="vq"></select></label><label>Jeito de treinar<select id="vj"><option value="s">Vai sumindo</option><option value="l">Só a primeira letra</option><option value="f">Frase por frase</option></select></label></div><label id="vol" hidden>Escreva ou cole o seu texto<textarea id="vo"></textarea></label><p id="vt"></p><p id="vs" role="status"></p><div class="ac"><button class="b" type="button" id="vm"></button><button class="b s" type="button" id="vr">Voltar ao começo</button><button class="b s" type="button" id="vg">Lembrar de revisar</button></div>
+<h3>Técnicas que funcionam</h3><div data-t="me"></div>
+<p style="margin-top:22px">Versículos: Bíblia Livre, <a href="https://creativecommons.org/licenses/by/3.0/br/">CC BY 3.0 BR</a>.</p></section>
+
+<section id="s-ensaio" hidden><h2>Ensaiar com o relógio</h2><p>Escolha o tempo e conte o sermão em voz alta. A tela mostra em que parte você deveria estar.</p><label id="ec">Tempo do sermão, em minutos<select id="em"><option>5</option><option>10</option><option>15</option><option selected>20</option><option>30</option><option>40</option><option>50</option></select></label>
+<div class="rel"><div class="f" id="ef"></div><div class="t" id="et"></div><div id="es"></div><div class="fx" id="fx"></div></div><div class="ac"><button class="b" type="button" id="ei">Começar</button><button class="b s" type="button" id="ez">Terminar</button></div>
+<div id="nota" hidden><h3>Como foi?</h3><div id="nq"></div><label style="margin-top:16px">Uma coisa para melhorar<input id="nm" placeholder="Só uma"></label><div class="ac"><button class="b" type="button" id="ng">Guardar</button></div></div>
+<div id="gr" hidden><h3>Gravar e ouvir</h3><p>Grave alguns minutos e ouça depois. A gravação não é enviada a ninguém e some quando você fecha a página.</p><div class="ac"><button class="b s" type="button" id="gb">Gravar a minha voz</button></div><p id="gs" role="status"></p><audio id="ga" controls hidden></audio></div>
+<div id="hist"></div></section>
+
+<section id="s-semana" hidden><h2>Plano da semana</h2><p id="sr" role="status"></p><div id="sem"></div><div class="ac"><button class="b s" type="button" id="sl">Começar uma nova semana</button></div>
+<h3>Depois do culto</h3><ul><li>Agradeça a Deus antes de se criticar.</li><li>Anote uma coisa boa e uma para melhorar.</li><li>Descanse a voz e beba água.</li><li>Peça a opinião de uma pessoa de confiança, só no dia seguinte.</li></ul></section>
+</article></div>
+<script src="manual-ia.js?v=17"></script>
+<script src="conselhos.js?v=17"></script>
+</body></html>

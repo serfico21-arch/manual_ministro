@@ -1,9 +1,9 @@
 /* NUVEM DO MANUAL: guarda na conta do Sérgio só o que é do manual (pedidos de oração, visitas,
-   esboços e ajustes da Bíblia) e traz de volta no PC e no celular.
+   esboços, treinos, chave do Google e ajustes da Bíblia) e traz de volta no PC e no celular.
    Uso: <script src="manual-nuvem.js"></script> no começo do <head>, sem defer.
    - Entra uma vez por aparelho. Os dados vão trancados com a senha dele.
-   - Cada dado tem um horário; vale o mais novo. A chave do Google não sobe.
-   - Os outros dados deste navegador não são lidos nem mudados. */
+   - Cada dado tem um horário; vale o mais novo. A chave do Google sobe trancada, como todo o resto.
+   - Os outros dados não são mudados. Só a chave do Google guardada na mesma conta é lida, uma vez, se faltar aqui. */
 (function () {
   'use strict';
   if (window.__mmNuvem) return;
@@ -20,7 +20,7 @@
   };
   var SDK = 'https://www.gstatic.com/firebasejs/9.23.0/';
   var META = '_mm_nuvem_t';            // horários de cada chave neste aparelho
-  var DO_MANUAL = /^(fc_oracao|fc_visitas|esboco_(?!api_key)|bib_v)/;
+  var DO_MANUAL = /^(fc_oracao|fc_visitas|esboco_(?!api_key)|bib_v|mm-(chave|celular|treino)$)/;
 
   var LS = window.localStorage;
   if (!LS) return;
@@ -52,7 +52,7 @@
 
   // marca toda mudança feita pelas páginas
   function marcar(k, v) {
-    if (aplicando || !k || !DO_MANUAL.test(k)) return;
+    if (aplicando || !k || !DO_MANUAL.test(k) || (k === 'mm-chave' && !v)) return; // chave apagada aqui não apaga nos outros aparelhos
     var m = lerMeta(); m[k] = agora(); gravarMeta(m);
     fila[k] = { v: v, t: m[k] };
     agendar();
@@ -219,7 +219,7 @@
   function recarregarSePuder() {
     var a = document.activeElement;
     var digitando = a && /INPUT|TEXTAREA|SELECT/.test(a.tagName) || (a && a.isContentEditable);
-    if (digitando || document.querySelector('dialog[open]')) {
+    if (digitando || document.querySelector('dialog[open],#cel')) {
       status('🔄 Dados novos chegaram — toque aqui para ver', true);
       return;
     }
@@ -235,7 +235,7 @@
     bolha.style.display = '';
   }
   function criarBolha() {
-    if (window.self !== window.top) return; // dentro de iframe não mostra
+    if (window.self !== window.top && !document.documentElement.classList.contains('mm-dentro')) return; // em iframe, só nas abas do manual
     var st = document.createElement('style');
     st.textContent =
       '#mm-nuvem{position:fixed;right:10px;bottom:10px;z-index:2147483000;background:#047857;color:#fff;border:0;border-radius:999px;' +
@@ -339,7 +339,15 @@
     status('☁️ Conectando…');
     ref = db.ref('central_sync/' + uid + '/k');
     var r0 = ref;
-    ref.once('value').then(function (snap) { return juntar(snap.val()); }).then(function (mudou) {
+    ref.once('value').then(function (snap) {
+      var tudo = snap.val() || {};
+      return juntar(tudo).then(function (mudou) {
+        // falta a chave do Google: aproveita a que já está trancada nesta mesma conta
+        var x = tudo.fcosta_chaves_google;
+        if (!window.MMChave || MMChave.ler() || !x || !x.e) return mudou;
+        return decifrar(x.e).then(function (v) { MMChave.guardar(MMChave.doCofre(v)); return mudou; }, function () { return mudou; });
+      });
+    }).then(function (mudou) {
       if (r0 !== ref) return;
       if (mudou && primeira && !sessionStorage.getItem('_mm_nuvem_rl')) {
         try { sessionStorage.setItem('_mm_nuvem_rl', '1'); } catch (e) {}

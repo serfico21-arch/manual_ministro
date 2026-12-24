@@ -1,8 +1,7 @@
 <!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8">
-<script src="manual-copias.js"></script>
-<script src="manual-nuvem.js"></script>
-<script src="manual-chave.js"></script>
+<html lang="pt-BR"><head><meta charset="utf-8"><script src="manual-dentro.js?v=17" data-v="17" data-d="24/12/2026" data-aba="biblia"></script><script src="manual-copias.js?v=17"></script>
+<script src="manual-nuvem.js?v=17"></script>
+<script src="manual-chave.js?v=17"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bíblia explicada</title>
 <link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -24,7 +23,7 @@ details{margin:8px 0;font-size:14px}details input{margin:6px 0}h2{font-size:15px
 .tb{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.tb select{flex:1;min-width:150px;max-width:100%;padding:9px;border:1px solid var(--ln);border-radius:10px;background:var(--ca);color:var(--fg);font:14px Georgia,serif}.tv{padding:6px 4px;border-bottom:1px solid var(--ln);cursor:pointer}.tv.sel{background:var(--n1)}.tv>b{color:var(--ac);margin-right:5px;font-size:12px;vertical-align:super}.tv .t2{color:var(--mu);margin-top:3px;font-size:15px}.tl{font-size:11px;color:var(--ac);border:1px solid var(--ln);border-radius:8px;padding:0 5px;margin-right:5px;white-space:nowrap}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Figtree:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="ferramentas.css?v=4">
+<link rel="stylesheet" href="ferramentas.css?v=17">
 <style>
 .mm-corpo h2{font-size:22px;text-transform:none;letter-spacing:0;color:var(--tx);margin:26px 0 10px}
 p.s{font-size:16px}.g{gap:8px}
@@ -160,13 +159,13 @@ let SMP=null;const ACS={};
 function KEY(){return MMChave.ler()}
 async function getS(){if(SMP)return SMP;
 if(KEY())SMP=async(p,o={})=>{const k=KEY();try{let r,j={};
-for(const m of ["gemini-3.6-flash","gemini-2.5-flash","gemini-flash-latest"]){r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+m+":streamGenerateContent?alt=sse",{method:"POST",signal:o.signal,headers:{"content-type":"application/json","x-goog-api-key":k},body:JSON.stringify({contents:[{parts:[{text:p}]}],generationConfig:{maxOutputTokens:4000}})});
+for(const m of ["gemini-3.6-flash","gemini-3.8-flash","gemini-3.5-flash","gemini-3.5-flash-lite"]){r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+m+":streamGenerateContent?alt=sse",{method:"POST",signal:o.signal,headers:{"content-type":"application/json","x-goog-api-key":k},body:JSON.stringify({contents:[{parts:[{text:p}]}],generationConfig:{maxOutputTokens:4000}})});
 if(r.ok){const rd=r.body.getReader(),dc=new TextDecoder();let buf="",text="";
 while(true){const{done,value}=await rd.read();if(done)break;buf+=dc.decode(value,{stream:true});let i;
 while((i=buf.indexOf("\n"))>=0){const ln=buf.slice(0,i).trim();buf=buf.slice(i+1);
 if(ln.startsWith("data:")){try{const jj=JSON.parse(ln.slice(5));const t=((jj.candidates||[])[0]?.content?.parts||[]).map(x=>x.text||"").join("");if(t){text+=t;if(o.onText)o.onText({text})}}catch(e){}}}}
 if(!text)throw{code:"vazio",message:"A resposta veio vazia."};return{text}}
-j=await r.json().catch(()=>({}));if(![404,500,502,503,504].includes(r.status))break}
+j=await r.json().catch(()=>({}));if(![404,429,500,502,503,504].includes(r.status))break}
 throw{code:[400,401,403].includes(r.status)?"not_granted":r.status===429?"rate_limited":"http_"+r.status,message:(j.error&&j.error.message||"").slice(0,160)}}catch(e){if(e&&e.name==="AbortError")throw{code:"cancelled"};if(e&&e.name==="TypeError")throw{code:"rede",message:"Falha de rede ou bloqueio (CORS)."};throw e}};
 return SMP}
 function md(t){return t.replace(/&/g,"&amp;").replace(/</g,"&lt;").split("\n").map(l=>l.startsWith("## ")?`<h5>${l.slice(3)}</h5>`:/^[-•] /.test(l)?`<div class="li">• ${l.slice(2)}</div>`:l.trim()?`<p>${l}</p>`:"").join("").replace(/\*\*(.+?)\*\*/g,"<b>$1</b>")}
