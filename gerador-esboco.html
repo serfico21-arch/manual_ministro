@@ -6,6 +6,7 @@
 <script src="manual-copias.js"></script>
 <script src="manual-nuvem.js"></script>
 <script src="manual-chave.js"></script>
+<script src="curiosidades.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gerador de Esboço de Sermão</title>
 <link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -37,6 +38,8 @@
   .fluxo .pc small { font-size:11px; }
   .bloco { font-size:13px; margin-bottom:8px; }
   .bloco b.t { text-transform:uppercase; font-size:11px; letter-spacing:.5px; display:block; border-bottom:1px solid #999; margin-bottom:2px; }
+  .intro .in { margin-top:2px; }
+  .intro .in b { color:#1a4d8f; }
   .gancho { margin-top:3px; border-left:4px solid #1a4d8f; padding-left:8px; }
   .hl { background:#ffe94d; padding:0 4px; font-weight:bold; }
   .quando { font-size:13px; font-weight:bold; margin:4px 0 0; }
@@ -97,6 +100,8 @@
   .ed-titulo { font-size:1.4em; font-weight:bold; text-align:center; }
   .ed-ref { text-align:center; font-size:.85em; margin:4px 0 6px; }
   .ed-tema { text-align:center; font-weight:bold; margin:0 0 8px; }
+  .ed-intro { font-size:.8em; }
+  .ed-intro p { margin:4px 0; }
   .ed-hr { border:0; border-top:2px solid #000; margin:10px 0 16px; }
   .ed-folha [contenteditable] { outline:none; border-radius:3px; min-width:1ch; }
   .ed-folha [contenteditable]:hover { background:#f2f2f2; }
@@ -161,7 +166,7 @@
   @media print { #saida.ed .bl-x { display:none; } }
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Figtree:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="ferramentas.css?v=3">
+<link rel="stylesheet" href="ferramentas.css?v=4">
 <style>
 .form{border:0;border-radius:16px;background:#eaf2ff;padding:22px;margin-bottom:24px}
 .form label{font-size:16px;font-weight:600;margin:16px 0 5px}
@@ -219,7 +224,7 @@ button.sec{border:2px solid var(--line);border-radius:12px;color:#0f4fc4;font-we
       <button id="abrirblocos" type="button" class="sec">Editor em blocos</button>
     </div>
     <label style="font-weight:normal"><input id="vers" type="checkbox" style="width:auto"> Mostrar o versículo (na tradução escolhida) com a palavra tônica destacada</label>
-    <label style="font-weight:normal"><input id="detalhes" type="checkbox" style="width:auto"> Mostrar detalhes (ilustração, passos práticos, ligações, oração)</label>
+    <label style="font-weight:normal"><input id="detalhes" type="checkbox" style="width:auto"> Mostrar detalhes (passos práticos, ligações, oração)</label>
     <div id="msg" class="msg" role="status"></div>
     <div class="peq">Sem tema, a IA cria um. Sempre confira os versículos de apoio na sua Bíblia antes de pregar. Ao imprimir, o esboço sai em uma folha de A4 (escolha tamanho real, sem ajustar à página). Chave grátis em <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>.</div>
   </div>
@@ -238,10 +243,13 @@ const EXEMPLO = {
  palavra_chave: "AVANÇAR",
  contraponto: "recuar",
  referencia: "Neemias 1:1-11",
+ quebra_gelo: "Quem aqui já recebeu uma notícia que tirou o sono? Levante a mão.",
  introducao: "Neemias, copeiro do rei em Susã: homem de confiança, vida estável, perto do trono. Nome: \"o Senhor consola\".",
  gancho: "Neemias estava bem, no palácio. A dor era do outro, mas bateu na porta dele pedindo ajuda. Ele podia recuar. Ele **AVANÇOU**.",
- ilustracao_titulo: "a águia e a tempestade",
- ilustracao: "Diante da tempestade a águia não foge: abre as asas e deixa o vento levantá-la. Neemias fez igual: a dor do outro virou voo de oração, e o voo virou ação.",
+ curiosidade: "Neemias era copeiro: servia o vinho e tinha a confiança do rei.",
+ curiosidade_ref: "Ne 1:11",
+ ilustracao_titulo: "a porta de madrugada",
+ ilustracao: "Imagine o vizinho batendo na sua porta de madrugada, pedindo ajuda. Você apaga a luz ou abre a porta?",
  abertura_corpo: "A partir do momento que a dor do outro bateu na sua porta, como um pedido de ajuda:",
  partes: [
   { titulo: "A dor bate na porta: quem recua fecha a porta, quem AVANÇA abre, escuta e sente", nota: "",
@@ -294,11 +302,15 @@ PRINCÍPIOS OBRIGATÓRIOS
 
 2. TEMA E PALAVRA-CHAVE. Use o tema recebido, com as palavras do pastor (se o tema não combinar com o texto, ajuste o mínimo possível). Sem tema, crie um curto e forte, ligado à situação do texto. Crie uma PALAVRA-CHAVE: um verbo de ação no infinitivo, em maiúsculas, que RESPONDE ao tema (ex.: AVANÇAR), com um contraponto também verbo (ex.: recuar). O corpo todo se liga à palavra-chave e ela aponta de volta para o tema.
 
-3. INTRODUÇÃO: 1 ou 2 frases: quem é a pessoa, onde está, qual a situação do texto. Sem quebra-gelo, sem humor.
+3. INTRODUÇÃO, na ordem em que será falada, tudo curto:
+ (a) quebra_gelo: 1 ou 2 frases, até 20 palavras, para abrir a conversa com a igreja. Uma pergunta simples do dia a dia ou um convite leve (levantar a mão, falar com o irmão ao lado), ligado ao tema. Leve e respeitoso, sem piada, sem constranger ninguém e sem dizer que algo aconteceu com o pastor.
+ (b) introducao: 1 ou 2 frases: quem é a pessoa, onde está, qual a situação do texto.
+ (c) curiosidade: 1 frase, até 20 palavras, um detalhe interessante do texto, do livro ou da época, ligado ao tema. É proibido inventar: use SOMENTE um dos FATOS CONFERIDOS que vêm no pedido ou algo escrito no próprio texto bíblico recebido. Se nada servir, deixe vazia. curiosidade_ref: o versículo onde se confere, ou vazio.
+ (d) ilustracao: veja a regra 5.
 
 4. GANCHO: 3 a 4 frases curtas, em afirmações, SEM perguntas, ligado ao tema, terminando na palavra-chave conjugada (ex.: "Ele AVANÇOU."). Marque essa palavra com ** assim: **AVANÇOU**.
 
-5. ILUSTRAÇÃO (opcional): ilustracao_titulo curto (ex.: "a águia e a tempestade") e ilustracao com 2 linhas ligadas à palavra-chave. Use só imagem simples e verdadeira (natureza, cena do dia a dia). Não invente histórias "reais", estatísticas nem citações de pessoas. Se não encaixar bem, deixe os dois campos vazios.
+5. ILUSTRAÇÃO: ilustracao_titulo curto (ex.: "a porta de madrugada") e ilustracao com até 25 palavras: uma cena comum do dia a dia que faz entender o tema. Começa SEMPRE com "Imagine", para ficar claro que é um exemplo e não um caso real. Não use nomes de pessoas, datas, estatísticas, pesquisas, citações nem afirmações sobre animais ou ciência.
 
 6. ABERTURA_CORPO: uma frase que começa com "A partir do momento que..." ou "Quando...", põe o ouvinte na situação do tema e termina com dois pontos.
 
@@ -332,10 +344,10 @@ TIPOS DE ESBOÇO (o pedido informa qual usar; o formato do JSON é o mesmo para 
 - TEXTUAL: tire do texto só as ideias principais, na ordem. 3 a 4 tópicos. 1 ou 2 partes bastam.
 - LIMPO E OBJETIVO, PALAVRAS TÔNICAS e 1 FOLHA: seguem exatamente o que o pedido descrever e SUBSTITUEM as regras acima onde forem diferentes (por exemplo, campos que o pedido manda deixar vazios ficam vazios).
 
-NÃO FAÇA: tese; apelo (o apelo é do pastor); transcrição de versículos; parágrafos longos; perguntas no gancho; quebra-gelo, piadas ou humor; jargão teológico; texto em markdown.
+NÃO FAÇA: tese; apelo (o apelo é do pastor); transcrição de versículos; parágrafos longos; perguntas no gancho; piadas; jargão teológico; texto em markdown.
 
 SAÍDA: responda SOMENTE com JSON válido, sem explicações e sem marcas de código, exatamente com estes campos (os campos de texto sem conteúdo ficam como ""):
-{"tema":"","palavra_chave":"","contraponto":"","referencia":"","introducao":"","gancho":"","ilustracao_titulo":"","ilustracao":"","abertura_corpo":"","partes":[{"titulo":"","nota":"","topicos":[{"chave":"","verbo":"","direcao":"","ref":"","subs":[{"titulo":"","texto":"","ref":""},{"titulo":"","texto":"","ref":""}],"pratica":"","ligacao":"","curiosidade":"","apoio_ref":"","apoio_palavras":""}]}],"fechamento":"","resumo_verbos":"","oracao_de":"","oracao":"","apoio":[{"ref":"","ideia":""}]}
+{"tema":"","palavra_chave":"","contraponto":"","referencia":"","quebra_gelo":"","introducao":"","curiosidade":"","curiosidade_ref":"","ilustracao_titulo":"","ilustracao":"","gancho":"","abertura_corpo":"","partes":[{"titulo":"","nota":"","topicos":[{"chave":"","verbo":"","direcao":"","ref":"","subs":[{"titulo":"","texto":"","ref":""},{"titulo":"","texto":"","ref":""}],"pratica":"","ligacao":"","curiosidade":"","apoio_ref":"","apoio_palavras":""}]}],"fechamento":"","resumo_verbos":"","oracao_de":"","oracao":"","apoio":[{"ref":"","ideia":""}]}
 
 EXEMPLO DE FORMATO E NÍVEL (tipo: expositivo; texto: Neemias 1:1-11; tema: A dor do outro chegou na minha casa). Imite o formato, o tamanho e a qualidade. NUNCA copie o conteúdo, a palavra-chave nem as chaves deste exemplo:
 ` + JSON.stringify(EXEMPLO);
@@ -370,10 +382,10 @@ const TIPOS = {
   expositivo: { nome: 'Expositivo', regra: 'EXPOSITIVO: cubra a passagem do começo ao fim, na ordem, juntando versículos vizinhos. 5 a 8 tópicos (máximo 9), cada um tirado de um trecho do texto.' },
   tematico:   { nome: 'Temático',   regra: 'TEMÁTICO: parta do tema e use o texto principal como base, com versículos de outros lugares da Bíblia como apoio. 3 a 5 tópicos; o ref de cada tópico pode ser de outro livro. Não precisa cobrir a passagem toda. 1 ou 2 partes bastam.' },
   textual:    { nome: 'Textual',    regra: 'TEXTUAL: tire do próprio texto as ideias principais, sem cobrir tudo. 3 a 4 tópicos, cada um com uma ideia central do texto, na ordem em que aparecem. 1 ou 2 partes bastam.' },
-  limpo:      { nome: 'Limpo e objetivo', modo: 'limpo', regra: 'LIMPO E OBJETIVO: esboço bem enxuto. Cubra a passagem na ordem, em 4 a 6 tópicos. Cada tópico com chave, direcao curta, ref e EXATAMENTE 2 subs; cada sub só com titulo curto (2 a 5 palavras) e ref. Deixe texto de sub, pratica e ligacao VAZIOS. Deixe ilustracao_titulo, ilustracao, oracao_de e oracao VAZIOS. Introdução em 1 frase, gancho em 2 frases curtas.' },
-  tonicas:    { nome: 'Palavras tônicas', modo: 'tonicas', regra: 'PALAVRAS TÔNICAS: um tópico para cada versículo do texto, na ordem. Em cada tópico: chave = a palavra tônica (a mais marcante) do versículo, em maiúsculas; ref = só o versículo (ex.: Ne 1:2); direcao = 3 a 9 palavras, no formato \"<Palavra-chave> é ...\", é a FRASE QUE LIGA O VERSÍCULO AO TEMA; ligacao = a FRASE QUE INTERLIGA OS TÓPICOS: uma frase curta no formato \"Quem <faz a chave deste tópico>... <CHAVE DO PRÓXIMO>\", terminando apontando para a chave do próximo tópico (o último tópico fica com ligacao VAZIA); curiosidade = fato curto, só se tiver certeza; apoio_ref = um versículo de apoio; apoio_palavras = um trecho CONTÍNUO de poucas palavras desse versículo, copiado exatamente da tradução indicada no pedido. pratica VAZIO e subs = []. Uma única parte, com titulo vazio. Preencha tema, palavra_chave, contraponto, referencia, partes e fechamento (uma frase que responde ao tema, com a palavra-chave marcada com **). Deixe introducao, gancho, ilustracao_titulo, ilustracao, abertura_corpo, resumo_verbos, oracao_de, oracao e apoio VAZIOS (apoio = []).' }
+  limpo:      { nome: 'Limpo e objetivo', modo: 'limpo', regra: 'LIMPO E OBJETIVO: esboço bem enxuto. Cubra a passagem na ordem, em 4 a 6 tópicos. Cada tópico com chave, direcao curta, ref e EXATAMENTE 2 subs; cada sub só com titulo curto (2 a 5 palavras) e ref. Deixe texto de sub, pratica e ligacao VAZIOS. Deixe ilustracao_titulo, oracao_de e oracao VAZIOS. Preencha quebra_gelo, curiosidade, curiosidade_ref e ilustracao, cada um com até 15 palavras. Introdução em 1 frase, gancho em 2 frases curtas.' },
+  tonicas:    { nome: 'Palavras tônicas', modo: 'tonicas', regra: 'PALAVRAS TÔNICAS: um tópico para cada versículo do texto, na ordem. Em cada tópico: chave = a palavra tônica (a mais marcante) do versículo, em maiúsculas; ref = só o versículo (ex.: Ne 1:2); direcao = 3 a 9 palavras, no formato \"<Palavra-chave> é ...\", é a FRASE QUE LIGA O VERSÍCULO AO TEMA; ligacao = a FRASE QUE INTERLIGA OS TÓPICOS: uma frase curta no formato \"Quem <faz a chave deste tópico>... <CHAVE DO PRÓXIMO>\", terminando apontando para a chave do próximo tópico (o último tópico fica com ligacao VAZIA); curiosidade = fato curto, só se tiver certeza; apoio_ref = um versículo de apoio; apoio_palavras = um trecho CONTÍNUO de poucas palavras desse versículo, copiado exatamente da tradução indicada no pedido. pratica VAZIO e subs = []. Uma única parte, com titulo vazio. Preencha tema, palavra_chave, contraponto, referencia, partes e fechamento (uma frase que responde ao tema, com a palavra-chave marcada com **). Preencha também quebra_gelo, curiosidade (a do sermão, fora dos tópicos), curiosidade_ref e ilustracao, cada um com até 15 palavras. Deixe introducao, gancho, ilustracao_titulo, abertura_corpo, resumo_verbos, oracao_de, oracao e apoio VAZIOS (apoio = []).' }
 };
-TIPOS.folha = { nome: '1 folha', modo: 'folha', regra: '1 FOLHA (PALAVRAS TÔNICAS COM VERBO): um tópico para cada versículo do texto, na ordem, em uma única parte com titulo vazio. Em cada tópico: chave = a palavra tônica do versículo, em maiúsculas, a mais marcante E a mais ligada ao tema (a palavra deve vir do próprio versículo); verbo = UM verbo curto no presente, em maiúsculas, que diz o que a pessoa do texto FAZ naquele ponto; os verbos, lidos em sequência, contam a história de ação do texto (ex.: SAI, PERGUNTA, VÊ, CHORA, ORA, ORA, AGE; pode repetir o verbo quando vários versículos são a mesma ação, como numa oração); ref = só o versículo (ex.: Ne 1:2); direcao = frase curtíssima (3 a 8 palavras) no formato \"<Palavra-chave do tema> é ...\", que liga o versículo ao tema; ligacao = frase curta no formato \"Quem <faz a ação deste tópico>... <CHAVE DO PRÓXIMO>\", apontando para a chave do próximo tópico (o último tópico fica com ligacao VAZIA); apoio_ref = um versículo de apoio de OUTRO trecho da Bíblia, que você conhece bem e que reforça a ideia do tópico; apoio_palavras = o trecho CURTO e CONTÍNUO desse versículo de apoio (de 4 a 9 palavras, copiado exatamente como está na tradução indicada no pedido), sem aspas, só se tiver certeza do texto; na dúvida, deixe vazio. curiosidade, pratica VAZIOS e subs = []. Preencha tema, palavra_chave, contraponto (a atitude oposta, em poucas palavras), referencia, partes e fechamento (uma frase que responde ao tema, com a palavra-chave marcada com **). Deixe introducao, gancho, ilustracao_titulo, ilustracao, abertura_corpo, resumo_verbos, oracao_de, oracao e apoio VAZIOS (apoio = []).' };
+TIPOS.folha = { nome: '1 folha', modo: 'folha', regra: '1 FOLHA (PALAVRAS TÔNICAS COM VERBO): um tópico para cada versículo do texto, na ordem, em uma única parte com titulo vazio. Em cada tópico: chave = a palavra tônica do versículo, em maiúsculas, a mais marcante E a mais ligada ao tema (a palavra deve vir do próprio versículo); verbo = UM verbo curto no presente, em maiúsculas, que diz o que a pessoa do texto FAZ naquele ponto; os verbos, lidos em sequência, contam a história de ação do texto (ex.: SAI, PERGUNTA, VÊ, CHORA, ORA, ORA, AGE; pode repetir o verbo quando vários versículos são a mesma ação, como numa oração); ref = só o versículo (ex.: Ne 1:2); direcao = frase curtíssima (3 a 8 palavras) no formato \"<Palavra-chave do tema> é ...\", que liga o versículo ao tema; ligacao = frase curta no formato \"Quem <faz a ação deste tópico>... <CHAVE DO PRÓXIMO>\", apontando para a chave do próximo tópico (o último tópico fica com ligacao VAZIA); apoio_ref = um versículo de apoio de OUTRO trecho da Bíblia, que você conhece bem e que reforça a ideia do tópico; apoio_palavras = o trecho CURTO e CONTÍNUO desse versículo de apoio (de 4 a 9 palavras, copiado exatamente como está na tradução indicada no pedido), sem aspas, só se tiver certeza do texto; na dúvida, deixe vazio. curiosidade, pratica VAZIOS e subs = []. Preencha tema, palavra_chave, contraponto (a atitude oposta, em poucas palavras), referencia, partes e fechamento (uma frase que responde ao tema, com a palavra-chave marcada com **). Preencha também quebra_gelo, curiosidade (a do sermão, fora dos tópicos), curiosidade_ref e ilustracao, cada um com até 15 palavras. Deixe introducao, gancho, ilustracao_titulo, abertura_corpo, resumo_verbos, oracao_de, oracao e apoio VAZIOS (apoio = []).' };
 let tipoGuardado = localStorage.getItem('esboco_tipo');
 $('tipo').value = TIPOS[tipoGuardado] ? tipoGuardado : 'expositivo';
 $('tipo').addEventListener('change', () => localStorage.setItem('esboco_tipo', $('tipo').value));
@@ -454,18 +466,23 @@ function rico(pai, txt, kw, qual) {
 }
 
 /* ---------- Limpeza e validação do que a IA devolve ---------- */
+/* a ilustração é sempre uma cena para imaginar, nunca um caso apresentado como real */
+const cenaImaginada = t => !t || /^imagin/i.test(t) ? t : 'Imagine: ' + t;
 function normalizar(d) {
   if (!d || typeof d !== 'object') throw new FormatoErro('vazio');
   const s = v => (v === undefined || v === null) ? '' : String(v).trim();
   const semMarca = v => s(v).replace(/^[➜↓→•\-–\s]+/, '').replace(/^\d+\s*[º°]\s*[·.:\-–]?\s*/, '');
   const r = {
     tema: s(d.tema), palavra_chave: s(d.palavra_chave).toUpperCase(), contraponto: s(d.contraponto).toLowerCase(),
-    referencia: s(d.referencia), introducao: s(d.introducao), gancho: s(d.gancho),
+    referencia: s(d.referencia), quebra_gelo: s(d.quebra_gelo), introducao: s(d.introducao), gancho: s(d.gancho),
+    curiosidade: s(d.curiosidade), curiosidade_ref: s(d.curiosidade_ref),
     ilustracao_titulo: s(d.ilustracao_titulo), ilustracao: s(d.ilustracao), abertura_corpo: s(d.abertura_corpo),
     fechamento: s(d.fechamento), resumo_verbos: s(d.resumo_verbos), oracao_de: s(d.oracao_de), oracao: s(d.oracao),
     partes: [], apoio: []
   };
   if (!r.ilustracao) r.ilustracao_titulo = '';
+  r.ilustracao = cenaImaginada(r.ilustracao);
+  if (r.curiosidade && r.curiosidade_ref && !r.curiosidade.includes(r.curiosidade_ref)) r.curiosidade += ' (' + r.curiosidade_ref + ')';
   if (!r.oracao) r.oracao_de = '';
   (Array.isArray(d.partes) ? d.partes : []).forEach(p => {
     const topicos = [];
@@ -495,6 +512,16 @@ function normalizar(d) {
 }
 
 /* ---------- Desenho do esboço ---------- */
+/* introdução: quebra-gelo, situação do texto, curiosidade, ilustração e gancho, uma linha para cada */
+function introducao(s, d, kw) {
+  const itens = [['Quebra-gelo', d.quebra_gelo], ['O texto', d.introducao], ['Curiosidade', d.curiosidade],
+    ['Ilustração' + (d.ilustracao_titulo ? ' (' + d.ilustracao_titulo + ')' : ''), d.ilustracao]].filter(x => x[1]);
+  if (!itens.length && !d.gancho) return;
+  const intro = add(s, 'div', 'bloco intro');
+  add(intro, 'b', 't', 'Introdução');
+  itens.forEach(x => { const p = add(intro, 'div', 'in'); add(p, 'b', '', x[0] + ': '); rico(p, x[1]); });
+  if (d.gancho) { const g = add(intro, 'div', 'gancho'); add(g, 'b', '', 'GANCHO: '); rico(g, d.gancho, kw, 'ultimo'); }
+}
 function render(d, rotulo, modo) {
   if (modo === 'folha') { montarFolha(d); return; }
   const s = $('saida'); s.innerHTML = ''; sairEditor();
@@ -511,6 +538,7 @@ function render(d, rotulo, modo) {
         if (d.contraponto) { tx(pc, ' '); add(pc, 'small', '', '(ou ' + d.contraponto + ')'); }
       }
     }
+    introducao(s, d, kw);
     let k = 0;
     d.partes.forEach(p => p.topicos.forEach(t => {
       k++;
@@ -546,19 +574,7 @@ function render(d, rotulo, modo) {
   const pc = add(f, 'span', 'pc', 'PALAVRA-CHAVE: ' + kw);
   if (d.contraponto) { tx(pc, ' '); add(pc, 'small', '', '(ou ' + d.contraponto + ')'); }
 
-  const intro = add(s, 'div', 'bloco');
-  add(intro, 'b', 't', 'Introdução');
-  rico(intro, d.introducao);
-  if (d.gancho) {
-    const g = add(intro, 'div', 'gancho');
-    add(g, 'b', '', 'GANCHO: ');
-    rico(g, d.gancho, kw, 'ultimo');
-  }
-  if (d.ilustracao) {
-    const il = add(s, 'div', 'bloco det');
-    add(il, 'b', 't', 'Ilustração' + (d.ilustracao_titulo ? ': ' + d.ilustracao_titulo : ''));
-    rico(il, d.ilustracao);
-  }
+  introducao(s, d, kw);
   if (d.abertura_corpo) add(s, 'div', 'quando', d.abertura_corpo);
 
   let n = 0, passo = 0;
@@ -690,6 +706,7 @@ function montarFolha(d) {
     titulo: titulo,
     ref: d.referencia || '',
     tema: tema,
+    quebra: d.quebra_gelo, curio: d.curiosidade, ilus: d.ilustracao,
     fech: (d.fechamento || '').replace(/\*\*/g, ''),
     apelo: '',
     itens: topicos.map(t => ({
@@ -741,6 +758,12 @@ function abrirEditor(estado) {
     if (c[2] === 'ref') add(f, 'div', 'ed-tradl').id = 'edtradl';
   });
   edEtiqueta();
+  const ab = add(f, 'div', 'ed-intro');
+  [['Quebra-gelo', 'quebra', 'pergunta ou convite para começar'], ['Curiosidade', 'curio', 'um detalhe do texto ou da época'], ['Ilustração', 'ilus', 'Imagine...']].forEach(c => {
+    const p = add(ab, 'p'); add(p, 'b', '', c[0] + ': ');
+    const vazia = () => p.classList.toggle('ed-vazio', !(ED[c[1]] || '').trim());
+    p.appendChild(edCampo('', c[2], ED[c[1]], v => { ED[c[1]] = v; vazia(); })); vazia();
+  });
   add(f, 'div', 'ed-hr');
   const lista = add(f, 'div'); lista.id = 'edlista';
   add(f, 'div', 'ed-hr');
@@ -868,7 +891,7 @@ function edApagar(i) {
 }
 function edNovo() {
   if (!confirm('Começar um esboço em branco? O que está na tela será apagado (salve o arquivo antes, se quiser guardar).')) return;
-  ED = { fs: ED.fs || 10, traducao: ED.traducao, titulo: '', ref: '', tema: '', fech: '', apelo: '', itens: [edVazio()] };
+  ED = { fs: ED.fs || 10, traducao: ED.traducao, titulo: '', ref: '', tema: '', quebra: '', curio: '', ilus: '', fech: '', apelo: '', itens: [edVazio()] };
   edSalvar(); abrirEditor(ED);
 }
 function edExemplo() {
@@ -890,7 +913,7 @@ function edAbrirArquivo(e) {
       if (!o || !Array.isArray(o.itens)) throw 0;
       o.itens = o.itens.map(x => { const v = edVazio(); for (const k in v) v[k] = String((x && x[k]) || ''); return v; });
       if (!o.itens.length) o.itens.push(edVazio());
-      ['titulo', 'ref', 'tema', 'fech', 'apelo'].forEach(k => { o[k] = String(o[k] || ''); });
+      ['titulo', 'ref', 'tema', 'quebra', 'curio', 'ilus', 'fech', 'apelo'].forEach(k => { o[k] = String(o[k] || ''); });
       o.fs = Number(o.fs) || 10;
       o.traducao = tradValida(o.traducao);
       ED = o; edSalvar(); abrirEditor(ED);
@@ -1313,6 +1336,14 @@ async function chamar(chave, corpo, escolhido) {
   throw falha;
 }
 
+/* fatos já conferidos (curiosidades.js) do livro da passagem, para a IA não inventar curiosidade */
+function fatosDoLivro(ref) {
+  const p = bibParse(ref), o = p && window.CURIOSIDADES && CURIOSIDADES.livros[BIB_LIVROS.findIndex(l => l[0] === p.cod)];
+  if (!o) return '\nFATOS CONFERIDOS: nenhum. A curiosidade só pode ser algo escrito no próprio texto bíblico.';
+  const limpa = t => t.replace(/\s*\[\[(.+?)\]\]/g, ' ($1)');
+  return '\nFATOS CONFERIDOS sobre ' + o.n + ' (a curiosidade só pode sair daqui ou do texto bíblico acima; prefira a que mais combina com a passagem e o tema):\n- Autor: ' + o.a + '\n- Data: ' + o.d + '\n- Contexto: ' + o.c + '\n' + o.k.map(k => '- ' + limpa(k)).join('\n');
+}
+
 let ULTIMO = null, TEMA_FIXO = '';
 /* depois de gerar, trocar a tradução oferece refazer o esboço nela */
 function sugerirRefazer() {
@@ -1361,6 +1392,7 @@ $('gerar').addEventListener('click', async () => {
     msg.textContent = 'Gerando o esboço... (pode levar até 1 minuto)';
     const pedido = 'Texto bíblico: ' + texto +
       (fonte ? '\n' + fonte : '') +
+      fatosDoLivro(texto) +
       (picks ? '\nPALAVRAS TÔNICAS JÁ ESCOLHIDAS NO TEXTO DA ' + sigla + ' (obrigatório: use exatamente estas como chave de cada versículo, na ordem, um tópico por versículo; a ligacao de cada tópico termina apontando para a chave do próximo tópico):\n' + vs.map((v, i) => v.ref + ' → ' + picks[i]).join('\n') : '') +
       '\nTema: ' + (tema || '(crie um tema curto e forte)') +
       '\nTradução bíblica: ' + nomeTrad(sigla) + '. As palavras tônicas (chave) e os trechos de versículos devem ser exatamente desta tradução; se o texto dos versículos veio acima, ele manda. O exemplo do sistema serve só de formato (foi escrito em Neemias e em outra tradução): não reaproveite palavras dele.' +
@@ -1489,6 +1521,9 @@ function blAbrir() {
   });
   $('msg').textContent = ''; s.style.display = 'block'; $('rodape').style.display = 'block';
 }
+const ABERTURA = 'O sermão abre com três coisas curtas, nesta ordem: quebra-gelo (pergunta simples ou convite leve para a igreja, ligado ao tema, respeitoso, sem piada), ' +
+  'curiosidade (um detalhe do texto, do livro ou da época; é proibido inventar: use SOMENTE um dos FATOS CONFERIDOS do pedido ou algo escrito no texto bíblico) e ' +
+  'ilustração (uma cena comum do dia a dia, que começa com "Imagine" para ficar claro que não é um caso real; sem nomes, números nem pesquisas). ';
 async function gerarBlocos(tema, texto, passagem, chave, modelo) {
   const msg = $('msg'), btn = $('gerar');
   const falhar = m => { msg.className = 'msg erro'; msg.textContent = m; };
@@ -1505,18 +1540,20 @@ async function gerarBlocos(tema, texto, passagem, chave, modelo) {
     }
     msg.textContent = 'Gerando o esboço... (pode levar até 1 minuto)';
     const instrucao = 'Você prepara esboços de sermão em português do Brasil, fiéis ao texto bíblico, com frases curtas e simples. Responda só com JSON neste formato: ' +
-      '{"titulo":"","subtitulo":"","referencia":"","gancho":{"ideia":"","texto":""},"processo":[{"titulo":"O Processo ...","versiculos":"v. 1–4","foco":"","ilustracao":"","aplicacao":""}],"fechamento":{"resumo":"","oracao":""}}. ' +
+      '{"titulo":"","subtitulo":"","referencia":"","abertura":{"quebra_gelo":"","curiosidade":"","ilustracao":""},"gancho":{"ideia":"","texto":""},"processo":[{"titulo":"O Processo ...","versiculos":"v. 1–4","foco":"","ilustracao":"","aplicacao":""}],"fechamento":{"resumo":"","oracao":""}}. ' +
+      ABERTURA + 'Em abertura, um campo para cada uma das três. ' +
       'gancho.ideia mostra uma tensão da vida real; gancho.texto apresenta a passagem. processo tem 3 itens (ou quantos a passagem pedir, até 5), em ordem, cada um com seus versículos. ' +
       'ilustracao é uma imagem do cotidiano em uma frase; aplicacao é uma ação concreta para a semana. resumo retoma cada bloco com seus versículos e diz o resultado, sem prometer o que o texto não promete. oracao é o convite da oração final.';
     const pedido = 'Tema escolhido pelo pastor: ' + (tema || '(crie a partir do texto)') +
       '\nTexto bíblico: ' + (texto || '(escolha a passagem mais adequada ao tema)') +
-      '\nTradução: ' + nomeTrad(sigla) + (fonte ? '\nVersículos (use como única fonte do texto principal):\n' + fonte : '');
+      '\nTradução: ' + nomeTrad(sigla) + (fonte ? '\nVersículos (use como única fonte do texto principal):\n' + fonte : '') + fatosDoLivro(texto);
     const mentais = $('tipo').value === 'mentais';
     const instrMentais = 'Você prepara um mapa de memória para o pastor lembrar o sermão enquanto prega, fiel ao texto bíblico, em português do Brasil. Responda só com JSON: {"titulo":"","referencia":"","blocos":[{"titulo":"Gancho","versiculos":"","palavras":["",""]}]}. ' +
-      'Blocos em ordem: Gancho, 3 a 5 pontos do texto, Fechamento. Em cada bloco, 3 a 6 palavras concretas e fáceis de visualizar (uma palavra cada, no máximo duas), na ordem em que serão faladas: ideia, ilustração, aplicação. Sem frases. Tudo cabe em uma folha A4.';
+      '' + ABERTURA + 'As palavras do bloco Gancho lembram essas três coisas, nessa ordem, e depois a ideia do sermão. Blocos em ordem: Gancho, 3 a 5 pontos do texto, Fechamento. Em cada bloco, 3 a 6 palavras concretas e fáceis de visualizar (uma palavra cada, no máximo duas), na ordem em que serão faladas: ideia, ilustração, aplicação. Sem frases. Tudo cabe em uma folha A4.';
     const talking = $('tipo').value === 'talking';
     const instrTalking = 'Atue como um especialista em homilética e oratória de púlpito. Crie um esboço bíblico em fichas de discurso (laudas executivas), para ler rápido sem perder o contato visual. Português do Brasil, fiel ao texto. ' +
       'Responda só com JSON: {"titulo":"","referencia":"","fichas":[{"titulo":"","linhas":[""]}]}. Exatamente 6 fichas: Introdução/Gancho, Contexto Bíblico, Ponto 1, Ponto 2, Ponto 3, Apelo/Conclusão. ' +
+      ABERTURA + 'Elas são os três primeiros tópicos da ficha Introdução/Gancho, começando com "Quebra-gelo:", "Curiosidade:" e "Ilustração:". ' +
       'Cada ficha: 3 a 4 tópicos curtos (ou 1 parágrafo de impacto), no máximo 45 palavras. Cada ponto inclui uma aplicação prática. Frases curtas, diretas, na ordem direta. Só deixas, nunca o texto da pregação por extenso. ' +
       'Palavras-chave em CAIXA ALTA entre ** **. Marcações de oratória entre colchetes, como [PAUSA], [OLHAR PARA A IGREJA], [LER O VERSÍCULO], [ÊNFASE]. Ajuste o ritmo ao tempo de ' + ($('tempo').value.trim() || '30 minutos') + '. O conjunto precisa caber em uma folha A4.';
     const j = await chamar(chave, { systemInstruction: { parts: [{ text: talking ? instrTalking : mentais ? instrMentais : instrucao + ' ' + CURTO }] }, contents: [{ role: 'user', parts: [{ text: pedido }] }],
@@ -1533,8 +1570,9 @@ async function gerarBlocos(tema, texto, passagem, chave, modelo) {
         blocos: d.blocos.map((b, i) => [(i + 1) + '. ' + t(b.titulo) + (b.versiculos ? ' (' + t(b.versiculos) + ')' : ''), [['', [].concat(b.palavras || []).map(t).join('  →  ').toUpperCase()]]]) };
     } else {
     if (!d.gancho || !Array.isArray(d.processo) || !d.processo.length || !d.fechamento) throw new SyntaxError('formato');
+    const ab = d.abertura || {};
     BL = { fs: (BL && BL.fs) || 10, titulo: tema || t(d.titulo), sub: t(d.subtitulo), ref: texto || t(d.referencia), blocos: [
-      ['Bloco 1 — O Gancho (Abertura)', [['Ideia', t(d.gancho.ideia)], ['Texto', t(d.gancho.texto)]]],
+      ['Bloco 1 — O Gancho (Abertura)', [...[['Quebra-gelo', t(ab.quebra_gelo)], ['Curiosidade', t(ab.curiosidade)], ['Ilustração', cenaImaginada(t(ab.ilustracao))]].filter(x => x[1]), ['Ideia', t(d.gancho.ideia)], ['Texto', t(d.gancho.texto)]]],
       ...d.processo.map((p, i) => ['Bloco ' + (i + 2) + ' — ' + t(p.titulo) + (p.versiculos ? ' (' + t(p.versiculos) + ')' : ''),
         [['Foco', t(p.foco)], ['Ilustração', t(p.ilustracao)], ['Aplicação', t(p.aplicacao)]]]),
       ['Bloco ' + (d.processo.length + 2) + ' — Fechamento (O Resultado)', [['Resumo', t(d.fechamento.resumo)], ['Oração final', t(d.fechamento.oracao)]]]
