@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><script src="manual-dentro.js?v=24" data-v="24" data-d="25/12/2026" data-aba="agenda"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script src="manual-copias.js?v=24"></script><script src="manual-nuvem.js?v=24"></script>
+<title>Agenda e anotações</title>
+<meta name="theme-color" content="#c9ced2"><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Figtree:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="ferramentas.css?v=24">
+<style>
+.b{border:0;cursor:pointer;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+label{font-weight:700;display:block;font-size:17px}label :is(input,select,textarea){margin-top:6px;font-weight:500}
+input,select,textarea{width:100%;min-height:52px;padding:10px 14px;font-size:18px}textarea{min-height:120px;line-height:1.5}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:18px}.f .l{grid-column:1/-1}
+.ac{display:flex;flex-wrap:wrap;margin:22px 4px 4px}h2{margin:0 0 14px;font-size:26px;line-height:1.2;color:#0a2f7a}h2+p{margin:-6px 0 16px}
+.c [role=status]:empty{display:none}
+/* folhinha de parede: papel com espiral */
+.cal{position:relative;padding:44px 22px 24px;margin:8px 0 26px;border-radius:4px;background:var(--papel);box-shadow:var(--resma)}
+.cal::before{content:"";position:absolute;left:18px;right:18px;top:-12px;height:36px;background:radial-gradient(circle at 50% 74%,#2b2f34 0 5px,transparent 5.6px) 0 0/34px 36px,linear-gradient(90deg,transparent 14px,#6d757d 14px,#f4f6f7 16.5px,#8a929a 20px,transparent 20px) 0 0/34px 28px repeat-x}
+.mes{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;margin-bottom:18px;padding:0 4px}.mes h2{margin:0;text-align:center;font-size:clamp(22px,6vw,32px)}.mes h2::first-letter{text-transform:uppercase}.mes .b{min-width:54px;font-size:22px}
+table{width:100%;border-collapse:collapse;table-layout:fixed}th{padding:6px 0;font:700 17px var(--ftec);color:#4b5a78}th:first-child,td:first-child button{color:#b3261e}
+td{padding:0;border:1px solid #ddd5c3}td button{position:relative;display:block;width:100%;height:clamp(54px,11vw,74px);padding:6px 0 0;border:0;background:none;color:#14213d;font:600 clamp(19px,4.6vw,23px)/1.1 Figtree,Arial,sans-serif;vertical-align:top;cursor:pointer}
+td button:hover{background:#fff1bd}td .fer{color:#b3261e}td .hj{background:#ffe28a;font-weight:800}td [aria-pressed=true]{box-shadow:inset 0 0 0 4px #0f4fc4}
+td i{position:absolute;left:0;right:0;bottom:7px;display:flex;gap:4px;justify-content:center}td i u{width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#9cc2ff,#0f4fc4 65%)}td i u.v{background:radial-gradient(circle at 35% 30%,#a6efc0,#1d7a45 65%)}td i u.k{background:#b9b19d}
+.dia{margin-top:22px}.dia h3{margin:0 0 4px;font-size:23px;color:#0a2f7a}.dia h3::first-letter{text-transform:uppercase}.dia>p{margin:0 0 8px}
+.it{padding:18px 0;border-top:1px solid #ddd5c3}.it h4{margin:0;font-size:21px;line-height:1.3;overflow-wrap:anywhere}.it p{margin:4px 0 0;color:#2f3b55;white-space:pre-wrap;overflow-wrap:anywhere}.it .q{font-weight:700;color:#0f4fc4}.it.ok h4{text-decoration:line-through;color:#5c6478}.it .ac{margin-top:16px;gap:16px}
+.papel{padding:26px;margin-bottom:26px;border-radius:3px;background:var(--papel);box-shadow:var(--resma)}.papel h2{margin-bottom:6px}
+.vz{margin:12px 0 0;color:#2f3b55}
+@media(max-width:600px){.cal{padding-inline:12px}.papel,.mm-corpo>.c{padding:24px 18px}.ac{gap:16px}}
+@media print{.b,.c,.mes .b,#mm-nuvem{display:none!important}}
+</style>
+</head><body>
+<header class="mm-topo"><div><a href="manual_ministro.html">Voltar ao manual</a><h1>Agenda e anotações</h1><p>Marque o dia, escreva o lembrete e guarde as suas notas.</p></div></header>
+<div class="mm-corpo">
+<section class="cal" aria-label="Calendário"><div class="mes"><button class="b s" type="button" id="ma" aria-label="Mês anterior">‹</button><h2 id="mt" aria-live="polite"></h2><button class="b s" type="button" id="mp" aria-label="Próximo mês">›</button></div><table><thead><tr><th>Dom<th>Seg<th>Ter<th>Qua<th>Qui<th>Sex<th>Sáb</tr></thead><tbody id="ds"></tbody></table>
+<div class="dia" id="dia" aria-live="polite"></div></section>
+<form class="c" id="fm" autocomplete="off"><h2 id="ft">Novo lembrete ou anotação</h2><div class="f">
+<label class="l">O que é?<input id="c_t" placeholder="Ex.: Reunião de obreiros"></label>
+<label>Dia (deixe vazio se for só anotação)<input id="c_d" type="date"></label><label>Hora<input id="c_h" type="time"></label>
+<label>Repetir<select id="c_r"><option value="">Não repetir</option><option value="sem">Toda semana</option><option value="mes">Todo mês</option><option value="ano">Todo ano</option></select></label>
+<label>Avisar<select id="c_a"><option value="60">1 hora antes</option><option value="0">Na hora</option><option value="30">30 minutos antes</option><option value="180">3 horas antes</option><option value="1440">1 dia antes</option><option value="">Não avisar</option></select></label>
+<label class="l">Anotação<textarea id="c_x" placeholder="Escreva o que quiser lembrar"></textarea></label></div>
+<div class="ac"><button class="b" type="submit">Salvar</button><button class="b s" type="button" id="cn" hidden>Cancelar</button></div><p role="status" id="st"></p></form>
+<section class="papel"><h2>Próximos lembretes</h2><div id="px"></div></section>
+<section class="papel"><h2>Anotações</h2><div id="nt"></div></section>
+<form class="c" id="au"><h2>Aulas de batismo</h2><p>Marca de uma vez as seis aulas e o encontro final, uma por semana.</p><div class="f"><label>Dia da primeira aula<input id="aud" type="date" required></label><label>Hora<input id="auh" type="time" value="19:30" required></label></div><div class="ac"><button class="b" type="submit">Marcar as aulas</button></div><p role="status" id="aus"></p></form>
+<section class="c" id="av"><h2>Avisos no celular</h2><p>Com o manual aberto, o aviso aparece na tela. Para tocar também com o manual fechado, use em cada lembrete o botão "Pôr no calendário do celular".</p><div class="ac"><button class="b s" type="button" id="avb">Ligar avisos</button><button class="b s" type="button" id="ics">Baixar todos para o calendário</button></div><p role="status" id="avs"></p></section>
+<div class="c" data-copias="mm-agenda"></div>
+<p class="v">O que você escreve fica neste aparelho. Para ver também em outro, entre na nuvem pelo botão verde.</p>
+</div>
+<script src="agenda-base.js?v=24"></script><script src="agenda.js?v=24"></script>
+</body></html>
