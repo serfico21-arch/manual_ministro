@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Manual do ministro</title>
-<link rel="manifest" href="manual.webmanifest"><meta name="apple-mobile-web-app-title" content="Manual do Ministro">
+<title>Manual do Ministro FCosta</title>
+<link rel="manifest" href="manual.webmanifest"><meta name="apple-mobile-web-app-title" content="Manual do Ministro FCosta">
 <link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Cerimônias, cultos, versículos e modelos de documentos para o ministro evangélico pentecostal.">
 <meta name="theme-color" content="#c9ced2">
@@ -246,10 +246,10 @@ html body>.mm-nova{--c:#ffb32e;display:block;margin:14px auto;min-height:54px;pa
 
 }
 </style></head><body>
-<header><div class="w"><a href="#">Manual do ministro</a><button id="menos" aria-label="Diminuir a letra">A−</button><button id="mais" aria-label="Aumentar a letra">A+</button></div><nav id="abas" aria-label="Ferramentas do pastor"></nav></header>
+<header><div class="w"><a href="#">Manual do Ministro FCosta</a><button id="menos" aria-label="Diminuir a letra">A−</button><button id="mais" aria-label="Aumentar a letra">A+</button></div><nav id="abas" aria-label="Ferramentas do pastor"></nav></header>
 <main id="tela"></main>
 <footer><div class="w"><p>Textos bíblicos: Bíblia Livre, <a href="https://creativecommons.org/licenses/by/3.0/br/">CC BY 3.0 BR</a>, com pequenas correções de digitação e sem os títulos dos salmos. Siga também o estatuto da sua igreja e o regimento da sua convenção.</p><p data-versao></p></div></footer>
-<script src="manual-dentro.js?v=22" data-v="22" data-d="24/12/2026"></script>
+<script src="manual-dentro.js?v=23" data-v="23" data-d="25/12/2026"></script>
 <script>
 // [nome, grupo, preparo[], passos[[título, texto]]]   "FALA:" = palavras do ministro
 const CERIMONIAS = [
@@ -1117,7 +1117,7 @@ async function instalar(){if(pedido){const p=pedido;pedido=null;p.prompt();await
  const dentroDeApp=/; wv\)|FBAN|FBAV|Instagram|WhatsApp/.test(navigator.userAgent);
  $('como').innerHTML=IOS?'<ol><li>Abra esta página no Safari.</li><li>Toque no botão Compartilhar.</li><li>Toque em "Adicionar à Tela de Início".</li></ol>':'<ol>'+(dentroDeApp?'<li>Abra esta página no Chrome.</li>':'')+'<li>Toque nos três pontinhos, no alto do Chrome.</li><li>Toque em "Instalar app" ou "Adicionar à tela inicial".</li><li>Confirme em "Instalar".</li></ol>'}
 function inicio(){
- $('tela').innerHTML='<section class="capa"><div class="w"><div class="texto"><h1>Manual do ministro</h1><p>'+CERIMONIAS.length+' roteiros de cerimônias, cultos, versículos e documentos.</p><p class="versao">'+versao+'</p>'+(podeInst()?'<p><button class="bt" id="inst">Instalar no celular</button></p><div id="como" role="status"></div>':'')+'<label class="busca">O que você vai celebrar?<input type="search" id="q" placeholder="Casamento, ceia, funeral..." autocomplete="off"></label></div></div></section><div class="w"><section class="ferr"><h2>Ferramentas do pastor</h2><div>'+FERR.map(f=>'<a href="'+link(f[0])+'"><b>'+f[1]+'</b>'+f[2]+'</a>').join('')+'</div></section><div class="filtro" id="filtro" role="group" aria-label="Escolher o assunto"><button data-g="">Tudo</button>'+GRUPOS.map(g=>'<button data-g="'+g[0]+'">'+g[0]+'</button>').join('')+'</div><div id="lista"></div></div>';
+ $('tela').innerHTML='<section class="capa"><div class="w"><div class="texto"><h1>Manual do Ministro FCosta</h1><p>'+CERIMONIAS.length+' roteiros de cerimônias, cultos, versículos e documentos.</p><p class="versao">'+versao+'</p>'+(podeInst()?'<p><button class="bt" id="inst">Instalar no celular</button></p><div id="como" role="status"></div>':'')+'<label class="busca">O que você vai celebrar?<input type="search" id="q" placeholder="Casamento, ceia, funeral..." autocomplete="off"></label></div></div></section><div class="w"><section class="ferr"><h2>Ferramentas do pastor</h2><div>'+FERR.map(f=>'<a href="'+link(f[0])+'"><b>'+f[1]+'</b>'+f[2]+'</a>').join('')+'</div></section><div class="filtro" id="filtro" role="group" aria-label="Escolher o assunto"><button data-g="">Tudo</button>'+GRUPOS.map(g=>'<button data-g="'+g[0]+'">'+g[0]+'</button>').join('')+'</div><div id="lista"></div></div>';
  if($('inst'))$('inst').onclick=instalar;
  $('q').value=termo;$('q').oninput=e=>{termo=e.target.value;grupo='';listar()};
  $('filtro').onclick=e=>{const b=e.target.closest('button');if(b){grupo=b.dataset.g;termo=$('q').value='';listar()}};listar()}
@@ -1321,7 +1321,7 @@ function cerimonia(n){if(CERIMONIAS[n][1]==='Documentos')return carta(n);const c
 // aba de ferramenta: #gerador, #gerador?ref=João 3:16, #curiosidades/rute
 let quadro=null;
 function marcaAba(k){for(const a of $('abas').children){const x=a.hash==='#'+k;x?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(x)$('abas').scrollLeft=a.offsetLeft-60}
- document.title=ABAS.find(a=>a[0]===k)[2]+' | Manual do ministro'}
+ document.title=ABAS.find(a=>a[0]===k)[2]+' | Manual do Ministro FCosta'}
 function ferramenta(k,resto){const a=ABAS.find(x=>x[0]===k),u=a[1]+(resto[0]==='/'?'#'+resto.slice(1):resto);
  document.body.classList.remove('pregando');document.body.classList.add('fer');quadro=document.createElement('iframe');quadro.title=a[2];quadro.allow='microphone; screen-wake-lock; fullscreen; clipboard-write';quadro.src=u;
  // links entre as ferramentas trocam de aba sem recarregar
@@ -1330,7 +1330,7 @@ function ferramenta(k,resto){const a=ABAS.find(x=>x[0]===k),u=a[1]+(resto[0]==='
 $('abas').innerHTML='<a href="#">Início</a>'+ABAS.map(a=>'<a href="#'+a[0]+'">'+a[2]+'</a>').join('');
 function abrir(){const f=location.hash.match(/^#([a-z]+)([?\/].*)?$/);if(f&&!BASE&&ABAS.some(a=>a[0]===f[1])){if(IOS)location.replace(ABAS.find(a=>a[0]===f[1])[1]+(f[2]||'').replace(/^\//,'#'));else ferramenta(f[1],f[2]||'');return}
  document.body.classList.remove('fer','pregando');quadro=null;const n=location.hash.slice(1)-1;if(CERIMONIAS[n]&&location.hash)cerimonia(n);else inicio();
- document.title=(CERIMONIAS[n]&&location.hash?CERIMONIAS[n][0]+' | ':'')+'Manual do ministro';scrollTo(0,0)}
+ document.title=(CERIMONIAS[n]&&location.hash?CERIMONIAS[n][0]+' | ':'')+'Manual do Ministro FCosta';scrollTo(0,0)}
 addEventListener('hashchange',abrir);abrir();
 }
 </script></body></html>
