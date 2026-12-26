@@ -187,7 +187,7 @@ html body :is(.mini.tira,.acoes button:first-child,.olha,.bt.sim){color:#0a101c;
 :is(.ferr,.grupo,.ordem) h2::before{content:"";flex:none;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff,color-mix(in srgb,var(--c,#ffab1f) 50%,#fff) 30%,var(--c,#ffab1f) 75%);box-shadow:0 0 0 2px #000,0 0 0 3px #6a7178,0 0 10px 3px color-mix(in srgb,var(--c,#ffab1f) 70%,transparent)}
 .ferr{padding:26px 26px 32px;margin-top:34px}.ferr h2{margin-bottom:22px}
 .ferr div{gap:22px}.ferr a{padding:20px 18px 18px;color:#0a101c;font-size:1.02rem;font-weight:600!important}
-@media(min-width:901px){.ferr a:nth-child(9):last-child{grid-column:span 2}}.ferr a:nth-child(9){--c:#1fbf5f}
+@media(min-width:901px){.ferr a:nth-child(9):last-child{grid-column:span 2}}.ferr a:nth-child(9){--c:#1fbf5f}.ferr a:nth-child(10){--c:#e8604c}@media(min-width:501px) and (max-width:900px){.ferr a:nth-child(10):last-child{grid-column:span 2}}
 .ferr b{color:#0a101c;font-size:1.32rem}.ferr a:first-child{--c:#f2762e;grid-column:1/-1}.ferr a:nth-child(2){--c:#2f74ee}.ferr a:nth-child(3){--c:#1fbf5f}.ferr a:nth-child(4){--c:#f5b52a}.ferr a:nth-child(5){--c:#8b63f0}.ferr a:nth-child(7){--c:#27a9dc}
 .mm-hoje{display:grid;gap:8px;margin-top:30px;padding:22px 26px;border-radius:3px;color:#14213d;text-decoration:none;background:var(--papel);box-shadow:var(--resma)}.mm-hoje b{font-size:1.3rem;color:#0a2f7a}.mm-hoje i{font-style:normal;font-weight:700;color:#0f4fc4}.mm-hoje i::first-letter{text-transform:uppercase}.mm-hoje+*{margin-top:0}
 /* chaves de seleção com luz */
@@ -251,8 +251,8 @@ html body>.mm-nova{--c:#ffb32e;display:block;margin:14px auto;min-height:54px;pa
 <header><div class="w"><a href="#">Manual do Ministro FCosta</a><button id="menos" aria-label="Diminuir a letra">A−</button><button id="mais" aria-label="Aumentar a letra">A+</button></div><nav id="abas" aria-label="Ferramentas do pastor"></nav></header>
 <main id="tela"></main>
 <footer><div class="w"><p>Textos bíblicos: Bíblia Livre, <a href="https://creativecommons.org/licenses/by/3.0/br/">CC BY 3.0 BR</a>, com pequenas correções de digitação e sem os títulos dos salmos. Siga também o estatuto da sua igreja e o regimento da sua convenção.</p><p data-versao></p></div></footer>
-<script src="manual-dentro.js?v=29" data-v="29" data-d="26/12/2026"></script>
-<script src="agenda-base.js?v=29"></script>
+<script src="manual-dentro.js?v=30" data-v="30" data-d="26/12/2026"></script>
+<script src="agenda-base.js?v=30"></script>
 <script>
 // [nome, grupo, preparo[], passos[[título, texto]]]   "FALA:" = palavras do ministro
 const CERIMONIAS = [
@@ -1661,9 +1661,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const mem={get(k){try{return localStorage.getItem('mm-'+k)}catch{return null}},set(k,v){try{localStorage.setItem('mm-'+k,v)}catch{}}};
 const GRUPOS=[['Ordenanças','O que Jesus mandou fazer.'],['Família','Do noivado às bodas.'],['Consolo','Doença, luto e visitas.'],['Igreja','Vida dos membros.'],['Ministério','Obreiros e líderes.'],['Templo','Obra e casa de oração.'],['Cultos','Roteiros para cada reunião.'],['Datas especiais','O calendário da igreja.'],['Documentos','Cartas com a logo e a assinatura, em PDF.'],['Textos bíblicos','Versículos já separados.'],['Doutrina','A base da nossa fé.']];
-const FERR=[['agenda.html','Agenda e anotações','Calendário, lembretes e notas.'],['pedidos-oracao.html','Pedidos de oração','Anote, ore e registre as respostas.'],['visitas-pastorais.html','Visitas e aconselhamento','Quem visitar e quando.'],['gerador-esboco.html','Gerador de esboço','Do texto bíblico ao esboço.'],['biblia-explicada.html','Bíblia explicada','Livros, capítulos e versículos.'],['resumo-biblia.html','Resumo da Bíblia','A história, a ordem dos fatos, os reis e os profetas.'],['plano-leitura.html','Plano de leitura','A Bíblia toda em 365 dias, na ordem dos fatos.'],['curiosidades.html','Perguntas e curiosidades','Converse sobre a Bíblia e conheça os 66 livros.'],['conselhos.html','Ajuda e conselhos para o pregador','Memória, oratória, postura e calma no púlpito.']];
+const FERR=[['agenda.html','Agenda e anotações','Calendário, lembretes e notas.'],['pedidos-oracao.html','Pedidos de oração','Anote, ore e registre as respostas.'],['visitas-pastorais.html','Visitas e aconselhamento','Quem visitar e quando.'],['gerador-esboco.html','Gerador de esboço','Do texto bíblico ao esboço.'],['biblia-explicada.html','Bíblia explicada','Livros, capítulos e versículos.'],['resumo-biblia.html','Resumo da Bíblia','A história, a ordem dos fatos, os reis e os profetas.'],['estudos.html','Estudos bíblicos','100 personagens, 100 perguntas difíceis e o mapa dos 66 livros.'],['plano-leitura.html','Plano de leitura','A Bíblia toda em 365 dias, na ordem dos fatos.'],['curiosidades.html','Perguntas e curiosidades','Converse sobre a Bíblia e conheça os 66 livros.'],['conselhos.html','Ajuda e conselhos para o pregador','Memória, oratória, postura e calma no púlpito.']];
 // cada ferramenta abre como aba, dentro desta página
-const ABAS=[['agenda','agenda.html','Agenda'],['gerador','gerador-esboco.html','Esboço'],['conselhos','conselhos.html','Conselhos'],['biblia','biblia-explicada.html','Bíblia explicada'],['resumo','resumo-biblia.html','Resumo da Bíblia'],['plano','plano-leitura.html','Plano de leitura'],['curiosidades','curiosidades.html','Perguntas'],['oracao','pedidos-oracao.html','Oração'],['visitas','visitas-pastorais.html','Visitas']];
+const ABAS=[['agenda','agenda.html','Agenda'],['gerador','gerador-esboco.html','Esboço'],['conselhos','conselhos.html','Conselhos'],['biblia','biblia-explicada.html','Bíblia explicada'],['resumo','resumo-biblia.html','Resumo da Bíblia'],['estudos','estudos.html','Estudos'],['plano','plano-leitura.html','Plano de leitura'],['curiosidades','curiosidades.html','Perguntas'],['oracao','pedidos-oracao.html','Oração'],['visitas','visitas-pastorais.html','Visitas']];
 // arquivo baixado e aberto sozinho: as ferramentas abrem no site
 const BASE=location.protocol==='file:'?'https://serfico21-arch.github.io/manual_ministro/':'';
 if(BASE)for(const [k,f] of [['--mesa','mesa.webp'],['--foto','capa.webp']])document.documentElement.style.setProperty(k,'url('+BASE+f+')');

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><script src="manual-dentro.js?v=30" data-v="30" data-d="26/12/2026" data-aba="estudos"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Estudos bíblicos</title>
+<meta name="theme-color" content="#c9ced2"><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Figtree:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="ferramentas.css?v=30">
+<style>
+.b{border:0;border-radius:12px;min-height:48px;padding:10px 20px;font-size:17px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.g{display:flex;flex-wrap:wrap}#l .g{padding-top:8px}.ac{display:flex;flex-wrap:wrap;margin-top:28px}
+#l label{display:block;margin:20px 0 6px;font-weight:700}#busca{width:100%;min-height:52px;padding:10px 16px;font-size:19px}
+#d h2{font-size:clamp(27px,6vw,38px);line-height:1.15;margin:0 0 6px;color:#0a2f7a;font-weight:800;text-wrap:balance}
+#d h3{font-size:23px;line-height:1.25;margin:30px 0 8px;color:#0a2f7a}
+#d p{margin:0 0 10px;font-size:19px;line-height:1.6}#d .cap{color:#4b5a78;font-size:18px}
+.nl{list-style:none;margin:0;padding:0}.nl a{display:block;padding:14px 0;border-top:1px solid #e0d8c4;color:#14213d;text-decoration:none;font-size:20px;font-weight:700;line-height:1.35}.nl a small{display:block;font-size:17px;font-weight:500;color:#4b5a78}.nl a:hover{color:#0f4fc4}
+.li{margin:18px 0;padding:14px 18px;border-radius:8px;background:#fff1bd;box-shadow:inset 5px 0 0 #f2b62e;font-size:20px!important;font-weight:700}
+.rs{display:flex;flex-wrap:wrap;gap:10px 18px;margin:8px 0}.vr{border:0;background:none;padding:8px 0;min-height:44px;color:#0f4fc4;font-size:18px;font-weight:700;text-decoration:underline;cursor:pointer}
+#d blockquote{margin:6px 0 16px;padding:14px 18px;border-radius:8px;background:#eef3ff;font-size:20px;line-height:1.6}#d blockquote b{display:block;font-size:17px;color:#0a2f7a}#d blockquote sup{font-size:13px;color:#0f4fc4;font-weight:700;margin-right:3px;line-height:0}
+.ficha{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:18px 0 0;font-size:18px}.ficha dt{font-weight:700;color:#0a2f7a}.ficha dd{margin:0}
+/* mapa do livro: placa no centro e as ideias ligadas por um fio */
+.mapa{position:relative;margin:26px 0 10px;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:20px 96px}
+.mapa::before{content:"";position:absolute;top:0;bottom:30px;left:50%;width:6px;margin-left:-3px;border-radius:3px;background:linear-gradient(90deg,#8d6a1c,#f1cf73 45%,#8d6a1c);box-shadow:0 1px 3px rgba(0,0,0,.4)}
+.mapa .pl{grid-column:1/-1;justify-self:center;position:relative;z-index:1;padding:14px 34px;border-radius:12px;color:#fff;text-align:center;font:700 clamp(23px,5vw,30px)/1.15 var(--ftec);background:var(--esc,none),linear-gradient(180deg,#1b4aa8,#0a2560);background-blend-mode:overlay;box-shadow:0 0 0 4px #d9ad45,0 0 0 6px #7b5a14,0 8px 14px rgba(40,24,4,.45)}
+.mapa .id{position:relative;padding:14px 16px 14px;border-radius:9px;background:linear-gradient(180deg,#fff,#f6eed8);box-shadow:0 0 0 1px #d5c59a,0 4px 8px rgba(60,36,6,.28);font-size:18px;line-height:1.45}
+.mapa .id b{display:block;font-size:20px;color:#0a2f7a;line-height:1.25;margin-bottom:3px}
+.mapa .id i{position:absolute;top:14px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:700 17px var(--ftec);color:#3b2a05;background:radial-gradient(circle at 35% 28%,#fff6d6,#e9c25a 55%,#9a7420);box-shadow:0 0 0 2px #6d5111,0 2px 4px rgba(0,0,0,.45)}
+.mapa .id:nth-child(even) i{right:-41px}.mapa .id:nth-child(odd) i{left:-41px}
+html body #d a.ant{--c:#9aa6b4}html body #d a.esb{--c:#2f74ee}
+.caps{list-style:none;margin:0;padding:0}.caps li{display:grid;grid-template-columns:88px 1fr;gap:14px;align-items:center;padding:10px 0;border-top:1px solid #e0d8c4;font-size:19px}.caps b{padding:5px 4px;border-radius:7px;text-align:center;color:#0a2f7a;background:#dbe8ff;font-size:17px}
+.fim{font-size:16px;padding:14px 18px;border-radius:10px;background:rgba(255,255,255,.88);margin-top:24px}
+@media(max-width:560px){.mapa{grid-template-columns:1fr;gap:14px;padding-left:44px}.mapa::before{left:16px;top:20px}.mapa .pl{justify-self:stretch;margin-left:-44px;padding:14px 16px}.mapa .id i{left:-44px!important;right:auto!important}.caps li{grid-template-columns:74px 1fr}.ficha{grid-template-columns:1fr;gap:2px}.ficha dd{margin-bottom:10px}}
+@media print{#l,.ac,.fim{display:none!important}#d{padding:0}.mapa .id,.caps li{break-inside:avoid}#d p,.mapa .id,.caps li,#d blockquote{font-size:14px}.mapa .pl{color:#000;background:none;box-shadow:none;border:2px solid #000}}
+</style>
+</head><body>
+<header class="mm-topo"><div><a href="manual_ministro.html">Voltar ao manual</a><h1>Estudos bíblicos</h1><p>Personagens, perguntas difíceis e o mapa de cada livro da Bíblia.</p></div></header>
+<div class="mm-corpo">
+<div id="l"><div class="g"><button class="b" type="button" data-s="personagens">100 personagens</button><button class="b" type="button" data-s="perguntas">100 perguntas difíceis</button><button class="b" type="button" data-s="livros">Mapa dos 66 livros</button></div>
+<label for="busca">Procurar nos estudos</label><input id="busca" type="search" autocomplete="off" placeholder="Exemplo: Davi, dízimo, Romanos"></div>
+<article id="d" tabindex="-1"></article>
+<p class="fim">Quando os cristãos pensam diferente sobre um assunto, a resposta diz isso. Datas e autores seguem a tradição mais aceita. Texto bíblico: Bíblia Livre, licença CC BY 3.0 BR.</p>
+</div>
+<script src="estudos-dados.js?v=30"></script><script src="estudos.js?v=30"></script>
+</body></html>
