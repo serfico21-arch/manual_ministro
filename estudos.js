@@ -6,7 +6,7 @@ const sem = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(
 const T = {
   personagens: { u: 'personagem', g: pers, t: '100 personagens da Bíblia', c: 'Quem foi, o que fez e o que aprendemos.', nome: o => o.n, sub: o => o.q },
   perguntas: { u: 'pergunta', g: perg, t: '100 perguntas difíceis', c: 'Resposta curta e a passagem para conferir.', nome: o => o.p, sub: () => '' },
-  livros: { u: 'livro', g: atlas, t: 'Mapa dos 66 livros', c: 'As ideias principais de cada livro, parte por parte.', nome: o => livros[o.b], sub: o => o.t }
+  livros: { u: 'livro', g: atlas, t: 'Atlas da Bíblia: os 66 livros', c: 'Toque num livro para ver o mapa dele: as ideias principais e o que há em cada parte.', nome: o => livros[o.b], sub: o => o.t }
 };
 for (const k in T) T[k].l = T[k].g.flatMap(g => g.i);
 const UM = new Set([30, 56, 62, 63, 64]); // livros de um capítulo só
@@ -36,7 +36,7 @@ const CORPO = {
     p: '*' + o.n + '*\n' + o.q + '\n\n' + o.h + '\n\n*Lição:* ' + o.l + '\n\nVersículo: ' + nomeRef(o.k) + '\nOnde ler: ' + o.o, r: o.k }),
   perguntas: o => ({ h: '<h2>' + esc(o.p) + '</h2><p style="margin-top:14px">' + esc(o.r) + '</p><h3>Confira na Bíblia</h3>' + refs(o.k),
     p: '*' + o.p + '*\n\n' + o.r + '\n\nNa Bíblia: ' + o.k.map(nomeRef).join('; '), r: o.k[0] }),
-  livros: o => ({ h: '<h2>' + livros[o.b] + '</h2><p class="cap">' + esc(o.t) + '</p><ul class="mapa"><li class="pl">' + livros[o.b] + '</li>' + o.m.map((m, i) => '<li class="id"><i>' + (i + 1) + '</i><b>' + esc(m[0]) + '</b>' + esc(m[1]) + '</li>').join('') + '</ul><h3>Ficha do livro</h3><dl class="ficha">'
+  livros: o => ({ h: '<h2>' + livros[o.b] + '</h2><p class="cap">Atlas da Bíblia. ' + esc(o.t) + '</p><ul class="mapa"><li class="pl">' + livros[o.b] + '</li>' + o.m.map((m, i) => '<li class="id"><i>' + (i + 1) + '</i><b>' + esc(m[0]) + '</b>' + esc(m[1]) + '</li>').join('') + '</ul><h3>Ficha do livro</h3><dl class="ficha">'
       + [['Nome', o.s], ['Autor', o.a], ['Data', o.dt], ['Tamanho', o.cv[0] + (o.cv[0] === 1 ? ' capítulo, ' : ' capítulos, ') + o.cv[1].toLocaleString('pt-BR') + ' versículos'], ['Quem aparece', o.p]].map(x => '<dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '</dd>').join('') + '</dl><h3>' + (o.cv[0] === 1 ? 'O conteúdo' : 'Parte por parte') + '</h3><ul class="caps">' + o.c.map(c => '<li><b>' + capr(c) + '</b>' + esc(c[2]) + '</li>').join('') + '</ul><h3>O que o livro mostra sobre Deus</h3><p>' + esc(o.d) + '</p><p class="li">' + esc(o.v) + '</p><h3>Versículo principal</h3>' + refs([o.k]),
     p: '*' + livros[o.b] + '*\n' + o.t + '\n\n' + o.m.map(m => '- ' + m[0] + ': ' + m[1]).join('\n') + '\n\n*Parte por parte*\n' + o.c.map(c => '- ' + capr(c) + ': ' + c[2]).join('\n') + '\n\n*Sobre Deus:* ' + o.d + '\n*Para viver:* ' + o.v + '\n\nVersículo: ' + nomeRef(o.k), r: o.k })
 };
@@ -53,6 +53,7 @@ function mostra(k, i) {
 const indice = Object.keys(T).flatMap(k => T[k].l.map((o, i) => [k, i, sem(T[k].nome(o)), sem(Object.values(o).filter(v => typeof v === 'string').join(' ') + (o.m ? o.m.flat().join(' ') + o.c.map(c => c[2]).join(' ') : ''))]));
 function procura() {
   const q = sem($('busca').value.trim()); if (q.length < 2) { rota(); return; }
+  if (/^(o )?(atlas|mapas?)\b/.test(q)) { lista('livros'); return; }
   const w = q.split(/\s+/), a = indice.filter(x => w.every(p => x[2].includes(p))), b = indice.filter(x => !a.includes(x) && w.every(p => x[3].includes(p))), r = [...a, ...b].slice(0, 40);
   $('d').innerHTML = '<h2>' + (r.length ? 'O que achei' : 'Nada encontrado') + '</h2>' + (r.length ? Object.keys(T).map(k => { const l = r.filter(x => x[0] === k); return l.length ? '<h3>' + T[k].t + '</h3><ul class="nl">' + l.map(x => item(k, x[1])).join('') + '</ul>' : ''; }).join('') : '<p>Tente uma palavra só. Para perguntar com as suas palavras, use a aba Perguntas.</p>');
 }

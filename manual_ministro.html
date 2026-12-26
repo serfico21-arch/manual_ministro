@@ -187,7 +187,7 @@ html body :is(.mini.tira,.acoes button:first-child,.olha,.bt.sim){color:#0a101c;
 :is(.ferr,.nov,.grupo,.ordem) h2::before{content:"";flex:none;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff,color-mix(in srgb,var(--c,#ffab1f) 50%,#fff) 30%,var(--c,#ffab1f) 75%);box-shadow:0 0 0 2px #000,0 0 0 3px #6a7178,0 0 10px 3px color-mix(in srgb,var(--c,#ffab1f) 70%,transparent)}
 .ferr{padding:26px 26px 32px;margin-top:34px}.ferr h2{margin-bottom:22px}
 .ferr div{gap:22px}.ferr a{padding:20px 18px 18px;color:#0a101c;font-size:1.02rem;font-weight:600!important}
-@media(min-width:901px){.ferr a:nth-child(9):last-child{grid-column:span 2}}.ferr a:nth-child(9){--c:#1fbf5f}.ferr a:nth-child(10){--c:#e8604c}@media(min-width:501px) and (max-width:900px){.ferr a:nth-child(10):last-child{grid-column:span 2}}
+@media(min-width:901px){.ferr a:nth-child(9):last-child{grid-column:span 2}}.ferr a:nth-child(9){--c:#1fbf5f}.ferr a:nth-child(10){--c:#e8604c}.ferr a:nth-child(11){--c:#9a6bf0}@media(min-width:901px){.ferr a:nth-child(11):last-child{grid-column:1/-1}}@media(min-width:501px) and (max-width:900px){.ferr a:nth-child(10):last-child{grid-column:span 2}}
 .ferr b{color:#0a101c;font-size:1.32rem}.ferr a:first-child{--c:#f2762e;grid-column:1/-1}.ferr a:nth-child(2){--c:#2f74ee}.ferr a:nth-child(3){--c:#1fbf5f}.ferr a:nth-child(4){--c:#f5b52a}.ferr a:nth-child(5){--c:#8b63f0}.ferr a:nth-child(7){--c:#27a9dc}
 .mm-hoje{display:grid;gap:8px;margin-top:30px;padding:22px 26px;border-radius:3px;color:#14213d;text-decoration:none;background:var(--papel);box-shadow:var(--resma)}.mm-hoje b{font-size:1.3rem;color:#0a2f7a}.mm-hoje i{font-style:normal;font-weight:700;color:#0f4fc4}.mm-hoje i::first-letter{text-transform:uppercase}.mm-hoje+*{margin-top:0}
 /* chaves de seleção com luz */
@@ -259,8 +259,8 @@ html body>.mm-nova{--c:#ffb32e;display:block;margin:14px auto;min-height:54px;pa
 <header><div class="w"><a href="#">Manual do Ministro FCosta</a><button id="menos" aria-label="Diminuir a letra">A−</button><button id="mais" aria-label="Aumentar a letra">A+</button></div><nav id="abas" aria-label="Ferramentas do pastor"></nav></header>
 <main id="tela"></main>
 <footer><div class="w"><p>Textos bíblicos: Bíblia Livre, <a href="https://creativecommons.org/licenses/by/3.0/br/">CC BY 3.0 BR</a>, com pequenas correções de digitação e sem os títulos dos salmos. Siga também o estatuto da sua igreja e o regimento da sua convenção.</p><p data-versao></p></div></footer>
-<script src="manual-dentro.js?v=33" data-v="33" data-d="26/12/2026"></script>
-<script src="agenda-base.js?v=33"></script>
+<script src="manual-dentro.js?v=34" data-v="34" data-d="26/12/2026"></script>
+<script src="agenda-base.js?v=34"></script>
 <script>
 // [nome, grupo, preparo[], passos[[título, texto]]]   "FALA:" = palavras do ministro
 const CERIMONIAS = [
@@ -1669,11 +1669,12 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const mem={get(k){try{return localStorage.getItem('mm-'+k)}catch{return null}},set(k,v){try{localStorage.setItem('mm-'+k,v)}catch{}}};
 const GRUPOS=[['Ordenanças','O que Jesus mandou fazer.'],['Família','Do noivado às bodas.'],['Consolo','Doença, luto e visitas.'],['Igreja','Vida dos membros.'],['Ministério','Obreiros e líderes.'],['Templo','Obra e casa de oração.'],['Cultos','Roteiros para cada reunião.'],['Datas especiais','O calendário da igreja.'],['Documentos','Cartas com a logo e a assinatura, em PDF.'],['Textos bíblicos','Versículos já separados.'],['Doutrina','A base da nossa fé.']];
-const FERR=[['agenda.html','Agenda e anotações','Calendário, lembretes e notas.'],['pedidos-oracao.html','Pedidos de oração','Anote, ore e registre as respostas.'],['visitas-pastorais.html','Visitas e aconselhamento','Quem visitar e quando.'],['gerador-esboco.html','Gerador de esboço','Do texto bíblico ao esboço.'],['biblia-explicada.html','Bíblia explicada','Livros, capítulos e versículos.'],['resumo-biblia.html','Resumo da Bíblia','A história, a ordem dos fatos, os reis e os profetas.'],['estudos.html','Estudos bíblicos','100 personagens, 100 perguntas difíceis e o mapa dos 66 livros.'],['plano-leitura.html','Plano de leitura','A Bíblia toda em 365 dias, na ordem dos fatos.'],['curiosidades.html','Perguntas e curiosidades','Converse sobre a Bíblia e conheça os 66 livros.'],['conselhos.html','Ajuda e conselhos para o pregador','Memória, oratória, postura e calma no púlpito.']];
+const FERR=[['agenda.html','Agenda e anotações','Calendário, lembretes e notas.'],['pedidos-oracao.html','Pedidos de oração','Anote, ore e registre as respostas.'],['visitas-pastorais.html','Visitas e aconselhamento','Quem visitar e quando.'],['gerador-esboco.html','Gerador de esboço','Do texto bíblico ao esboço.'],['biblia-explicada.html','Bíblia explicada','Livros, capítulos e versículos.'],['resumo-biblia.html','Resumo da Bíblia','A história, a ordem dos fatos, os reis e os profetas.'],['estudos.html','Estudos bíblicos','100 personagens e 100 perguntas difíceis da Bíblia.'],['estudos.html#livros','Atlas da Bíblia','O mapa das ideias de cada um dos 66 livros.'],['plano-leitura.html','Plano de leitura','A Bíblia toda em 365 dias, na ordem dos fatos.'],['curiosidades.html','Perguntas e curiosidades','Converse sobre a Bíblia e conheça os 66 livros.'],['conselhos.html','Ajuda e conselhos para o pregador','Memória, oratória, postura e calma no púlpito.']];
 // cada ferramenta abre como aba, dentro desta página
 // Novidades: [data, título, frase, aonde leva, páginas novas do manual]. Pôr a mais nova em cima; o selo "Novo" some sozinho 30 dias depois
 const NOVIDADES=[
-['2026-12-26','Estudos bíblicos','100 personagens, 100 perguntas difíceis e o mapa dos 66 livros.','estudos.html'],
+['2026-12-26','Atlas da Bíblia','O mapa das ideias de cada um dos 66 livros.','estudos.html#livros'],
+['2026-12-26','Estudos bíblicos','100 personagens e 100 perguntas difíceis da Bíblia.','estudos.html'],
 ['2026-12-26','Plano de leitura','A Bíblia toda em 365 dias, com o texto para ler ali mesmo.','plano-leitura.html'],
 ['2026-12-25','Resumo da Bíblia','A ordem dos fatos, os reis e os profetas.','resumo-biblia.html'],
 ['2026-12-25','Modelos de esboço','Modelos prontos e em branco no gerador, e a lista dos esboços guardados.','gerador-esboco.html'],
@@ -1702,12 +1703,13 @@ async function copiar(t,bt){const o=bt.textContent;let ok=true;try{await navigat
 const versao=(v=>v?'Versão '+v.v+', de '+v.d:'')(document.querySelector('script[data-v]')?.dataset);
 // início
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1; // no iPhone a impressão de aba embutida falha
-const link=f=>BASE||IOS?BASE+f:'#'+ABAS.find(a=>a[1]===f)[0];
+const link=f=>{const [p,h]=f.split('#');return BASE||IOS?BASE+f:'#'+ABAS.find(a=>a[1]===p)[0]+(h?'/'+h:'')};
 let grupo='',termo='';
 function listar(){const q=norm(termo.trim());
- $('lista').innerHTML=GRUPOS.map(([g,d])=>{if(grupo&&g!==grupo)return'';
+ const fs=q&&FERR.filter(f=>norm(f[1]+' '+f[2]).includes(q)).map(f=>'<a href="'+link(f[0])+'">'+f[1]+selo(f[0])+'</a>').join('');
+ $('lista').innerHTML=(fs?'<section class="grupo"><div><h2>Ferramentas</h2><p>Abra direto daqui.</p></div><div class="lista">'+fs+'</div></section>':'')+(GRUPOS.map(([g,d])=>{if(grupo&&g!==grupo)return'';
   const l=CERIMONIAS.map((c,i)=>c[1]===g&&norm(c[0]+' '+g+(g==='Textos bíblicos'?' '+c[3].map(s=>s[0]).join(' '):'')).includes(q)?'<a href="#'+(i+1)+'">'+esc(c[0])+selo(i+1)+'</a>':'').join('');
-  return l&&'<section class="grupo"><div><h2>'+g+'</h2><p>'+d+'</p></div><div class="lista">'+l+'</div></section>'}).join('')||'<p class="vazio">Nada encontrado. Tente outra palavra, como casamento ou carta.</p>';
+  return l&&'<section class="grupo"><div><h2>'+g+'</h2><p>'+d+'</p></div><div class="lista">'+l+'</div></section>'}).join('')||(fs?'':'<p class="vazio">Nada encontrado. Tente outra palavra, como casamento ou carta.</p>'));
  for(const b of $('filtro').children)b.setAttribute('aria-pressed',b.dataset.g===grupo)}
 // instalar no celular: aplicativo só do manual (manual.webmanifest), que também abre sem internet (manual-sw.js)
 let pedido=null;
@@ -1926,14 +1928,15 @@ function cerimonia(n){if(CERIMONIAS[n][1]==='Documentos')return carta(n);const c
  document.querySelector('.ordem').onclick=e=>{const b=e.target.closest('button');if(b)$('p'+b.dataset.p).scrollIntoView()}}
 // aba de ferramenta: #gerador, #gerador?ref=João 3:16, #curiosidades/rute
 let quadro=null;
-function marcaAba(k){for(const a of $('abas').children){const x=a.hash==='#'+k;x?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(x)$('abas').scrollLeft=a.offsetLeft-60}
+function marcaAba(k){for(const a of $('abas').children){const x=a.hash==='#'+k+(k==='estudos'&&/^#estudos\/livro/.test(location.hash)?'/livros':'');x?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(x)$('abas').scrollLeft=a.offsetLeft-60}
  document.title=ABAS.find(a=>a[0]===k)[2]+' | Manual do Ministro FCosta'}
 function ferramenta(k,resto){const a=ABAS.find(x=>x[0]===k),u=a[1]+(resto[0]==='/'?'#'+resto.slice(1):resto);
  document.body.classList.remove('pregando');document.body.classList.add('fer');quadro=document.createElement('iframe');quadro.title=a[2];quadro.allow='microphone; screen-wake-lock; fullscreen; clipboard-write';quadro.src=u;
  // links entre as ferramentas trocam de aba sem recarregar
  quadro.onload=function(){try{const w=this.contentWindow,b=ABAS.find(x=>w.location.pathname.endsWith('/'+x[1]));if(!b){location.hash='';return}w.document.querySelector('.mm-topo a')?.remove();if(!location.hash.startsWith('#'+b[0]))history.replaceState(null,'','#'+b[0]);marcaAba(b[0])}catch{}};
  $('tela').replaceChildren(quadro);marcaAba(k)}
-$('abas').innerHTML='<a href="#">Início</a>'+ABAS.map(a=>'<a href="#'+a[0]+'">'+a[2]+selo(a[1])+'</a>').join('');
+$('abas').innerHTML='<a href="#">Início</a>'+ABAS.map(a=>'<a href="#'+a[0]+'">'+a[2]+selo(a[1])+'</a>'+(a[0]==='estudos'?'<a href="#estudos/livros">Atlas'+selo('estudos.html#livros')+'</a>':'')).join('');
+$('abas').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.hash&&a.hash===location.hash)abrir()});
 function abrir(){const f=location.hash.match(/^#([a-z]+)([?\/].*)?$/);if(f&&!BASE&&ABAS.some(a=>a[0]===f[1])){if(IOS)location.replace(ABAS.find(a=>a[0]===f[1])[1]+(f[2]||'').replace(/^\//,'#'));else ferramenta(f[1],f[2]||'');return}
  document.body.classList.remove('fer','pregando');quadro=null;const n=location.hash.slice(1)-1;if(CERIMONIAS[n]&&location.hash)cerimonia(n);else inicio();
  document.title=(CERIMONIAS[n]&&location.hash?CERIMONIAS[n][0]+' | ':'')+'Manual do Ministro FCosta';scrollTo(0,0)}
