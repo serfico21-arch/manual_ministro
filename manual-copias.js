@@ -2,7 +2,7 @@
    e deixa voltar uma delas. Uma cópia por dia, até 30, só quando algo mudou.
    Uso: <script src="manual-copias.js"></script>; onde houver <div data-copias="nome do dado"></div> aparece o botão. */
 window.MMCopias = (function () {
-  var DADOS = ['fc_oracao', 'fc_visitas', 'esboco_editor_v1', 'mm-agenda'], MAX = 30, L = window.localStorage;
+  var DADOS = ['fc_oracao', 'fc_visitas', 'esboco_editor_v1', 'mm-agenda', 'mm-plano'], MAX = 30, L = window.localStorage;
   function abrir() {
     return new Promise(function (ok, erro) {
       var r = indexedDB.open('mm-copias', 1);

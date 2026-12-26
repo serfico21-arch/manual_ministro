@@ -20,7 +20,7 @@
   };
   var SDK = 'https://www.gstatic.com/firebasejs/9.23.0/';
   var META = '_mm_nuvem_t';            // horários de cada chave neste aparelho
-  var DO_MANUAL = /^(fc_oracao|fc_visitas|esboco_(?!api_key)|bib_v|mm-(chave|celular|treino|agenda)$)/;
+  var DO_MANUAL = /^(fc_oracao|fc_visitas|esboco_(?!api_key)|bib_v|mm-(chave|celular|treino|agenda|plano)$)/;
 
   var LS = window.localStorage;
   if (!LS) return;
