@@ -64,4 +64,6 @@ q('cv').onclick=async e=>{const b=e.target.closest('[data-a]');if(!b)return;cons
  else{try{await navigator.clipboard.writeText(x.t+(x.v?.length?'\n\n'+refs(x):''));b.textContent='Copiado'}catch{b.textContent='Não deu para copiar'}setTimeout(()=>{b.textContent='Copiar'},2000)}};
 if(G[0]&&G[0].m.at(-1)&&!G[0].m.at(-1).e)C=G[0];
 pinta();
+// pergunta que veio da busca da capa: já fica escrita; a IA só responde quando a pessoa toca em enviar
+{const p=new URLSearchParams(location.search).get('pergunta');if(p){q('pq').value=p.slice(0,300);scrollTo(0,q('pq').getBoundingClientRect().top+scrollY-120)}}
 }

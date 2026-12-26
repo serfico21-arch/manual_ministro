@@ -242,7 +242,7 @@ html body>footer{background:var(--esc),var(--grafite);box-shadow:var(--chapa)}
 .fer{display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}.fer>header{flex:none;position:static}.fer>header .w,.fer>footer,.pregando>header{display:none}
 .fer #abas{display:flex;gap:17px;overflow-x:auto;padding:12px 18px 15px;scrollbar-width:none}.fer #abas a{flex:none;margin:0;display:flex;align-items:center;min-height:46px;padding:8px 16px;font-size:17px;--c:#2f74ee}.fer #abas a:first-child{--c:#9aa6b4}.fer #abas a[aria-current]{--c:#ffb32e}
 .fer>main{flex:1;min-height:0;padding:0;margin:0;max-width:none}.fer iframe{display:block;width:100%;height:100%;border:0}
-@media(min-width:900px){.fer #abas{justify-content:center}}
+@media(min-width:900px){.fer #abas{justify-content:safe center}}@media(min-width:900px) and (min-height:600px){.fer #abas{flex-wrap:wrap;gap:11px 13px;padding:10px 14px 13px}.fer #abas a{min-height:42px;padding:6px 14px}}.selo{white-space:nowrap}
 /* aviso de versão nova */
 html body>.mm-nova{--c:#ffb32e;display:block;margin:14px auto;min-height:54px;padding:10px 22px;font-size:18px;cursor:pointer}@media print{.mm-nova{display:none!important}}
 
@@ -254,13 +254,25 @@ html body>.mm-nova{--c:#ffb32e;display:block;margin:14px auto;min-height:54px;pa
 @media(min-width:701px){.nov a:last-child:nth-child(odd){grid-column:1/-1}}
 @media(min-width:961px) and (max-height:590px){.capa .w{padding-block:10px}.capa .texto{padding:18px 34px 20px}.capa .texto>.versao{float:right;margin:16px 0 0;font-size:.95rem;max-width:46%;line-height:1.3}.capa #como{clear:both}}
 
+/* busca da capa */
+.capa .busca{max-width:none;margin:16px 0 22px}.busca label{display:block;font:700 1.35rem/1.2 var(--ftec);color:#0a2f7a}.busca>div{display:flex;gap:18px;align-items:center;margin-top:12px;padding-left:7px}
+.busca input{flex:1;min-width:0;width:auto;margin:0;height:58px;padding:0 16px;font-size:1.15rem}html body .busca .bt{--c:#ffb32e;flex:none;margin:0;min-height:62px;padding:10px 20px;font-size:1.15rem}
+html body .busca .fecha{display:none}.buscando .busca .fecha{display:inline-block;--c:#9aa6b4;min-height:50px;margin-top:20px}
+.buscando .capa{background:none;box-shadow:none}.buscando .capa .w{min-height:0;padding-block:22px 0}.buscando .capa .w::before{display:none}.buscando .capa .texto{max-width:none;margin:0;padding:20px 30px 22px}
+.buscando :is(.capa h1,.capa .texto>p,#como,#hoje,.nov,.ferr,.filtro,#lista){display:none}.buscando .busca{margin:0}
+#achados .qtd{margin:22px 0 0;padding:12px 18px;border-radius:8px;background:#fffdf6;font-size:1.15rem;font-weight:600;box-shadow:0 2px 5px rgba(60,36,6,.35)}#achados .grupo{margin-top:20px}
+#achados small{display:block;font-size:.95rem;margin-top:3px}#achados .mostra{margin:20px 0 0 2px}#achados .grupo:nth-of-type(even){--c:#1fbf8f}#achados .grupo:nth-of-type(odd){--c:#ffab1f}
+html body>header #procura{flex:none;width:auto;min-width:0;padding:0 14px}@media(max-width:420px){body>header .w{gap:10px}body>header .w>a{font-size:1rem}}
+@media(max-width:960px){.buscando .capa .w{padding:16px 14px 0}}
+@media(max-width:420px){.capa .busca>div{gap:14px}html body .busca .bt{padding:10px 14px}.busca input{padding:0 12px;font-size:1.05rem}}
+
 }
 </style></head><body>
-<header><div class="w"><a href="#">Manual do Ministro FCosta</a><button id="menos" aria-label="Diminuir a letra">A−</button><button id="mais" aria-label="Aumentar a letra">A+</button></div><nav id="abas" aria-label="Ferramentas do pastor"></nav></header>
+<header><div class="w"><a href="#">Manual do Ministro FCosta</a><button id="procura">Buscar</button><button id="menos" aria-label="Diminuir a letra">A−</button><button id="mais" aria-label="Aumentar a letra">A+</button></div><nav id="abas" aria-label="Ferramentas do pastor"></nav></header>
 <main id="tela"></main>
 <footer><div class="w"><p>Textos bíblicos: Bíblia Livre, <a href="https://creativecommons.org/licenses/by/3.0/br/">CC BY 3.0 BR</a>, com pequenas correções de digitação e sem os títulos dos salmos. Siga também o estatuto da sua igreja e o regimento da sua convenção.</p><p data-versao></p></div></footer>
-<script src="manual-dentro.js?v=34" data-v="34" data-d="26/12/2026"></script>
-<script src="agenda-base.js?v=34"></script>
+<script src="manual-dentro.js?v=35" data-v="35" data-d="26/12/2026"></script>
+<script src="agenda-base.js?v=35"></script>
 <script>
 // [nome, grupo, preparo[], passos[[título, texto]]]   "FALA:" = palavras do ministro
 const CERIMONIAS = [
@@ -1673,6 +1685,7 @@ const FERR=[['agenda.html','Agenda e anotações','Calendário, lembretes e nota
 // cada ferramenta abre como aba, dentro desta página
 // Novidades: [data, título, frase, aonde leva, páginas novas do manual]. Pôr a mais nova em cima; o selo "Novo" some sozinho 30 dias depois
 const NOVIDADES=[
+['2026-12-26','Busca no manual','Escreva uma palavra e ache tudo: nomes, perguntas, Atlas e cerimônias.','#buscar'],
 ['2026-12-26','Atlas da Bíblia','O mapa das ideias de cada um dos 66 livros.','estudos.html#livros'],
 ['2026-12-26','Estudos bíblicos','100 personagens e 100 perguntas difíceis da Bíblia.','estudos.html'],
 ['2026-12-26','Plano de leitura','A Bíblia toda em 365 dias, com o texto para ler ali mesmo.','plano-leitura.html'],
@@ -1705,12 +1718,41 @@ const versao=(v=>v?'Versão '+v.v+', de '+v.d:'')(document.querySelector('script
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1; // no iPhone a impressão de aba embutida falha
 const link=f=>{const [p,h]=f.split('#');return BASE||IOS?BASE+f:'#'+ABAS.find(a=>a[1]===p)[0]+(h?'/'+h:'')};
 let grupo='',termo='';
-function listar(){const q=norm(termo.trim());
- const fs=q&&FERR.filter(f=>norm(f[1]+' '+f[2]).includes(q)).map(f=>'<a href="'+link(f[0])+'">'+f[1]+selo(f[0])+'</a>').join('');
- $('lista').innerHTML=(fs?'<section class="grupo"><div><h2>Ferramentas</h2><p>Abra direto daqui.</p></div><div class="lista">'+fs+'</div></section>':'')+(GRUPOS.map(([g,d])=>{if(grupo&&g!==grupo)return'';
-  const l=CERIMONIAS.map((c,i)=>c[1]===g&&norm(c[0]+' '+g+(g==='Textos bíblicos'?' '+c[3].map(s=>s[0]).join(' '):'')).includes(q)?'<a href="#'+(i+1)+'">'+esc(c[0])+selo(i+1)+'</a>':'').join('');
-  return l&&'<section class="grupo"><div><h2>'+g+'</h2><p>'+d+'</p></div><div class="lista">'+l+'</div></section>'}).join('')||(fs?'':'<p class="vazio">Nada encontrado. Tente outra palavra, como casamento ou carta.</p>'));
+function listar(){$('lista').innerHTML=GRUPOS.map(([g,d])=>{if(grupo&&g!==grupo)return'';
+  const l=CERIMONIAS.map((c,i)=>c[1]===g?'<a href="#'+(i+1)+'">'+esc(c[0])+selo(i+1)+'</a>':'').join('');
+  return l&&'<section class="grupo"><div><h2>'+g+'</h2><p>'+d+'</p></div><div class="lista">'+l+'</div></section>'}).join('');
  for(const b of $('filtro').children)b.setAttribute('aria-pressed',b.dataset.g===grupo)}
+// busca da capa: ferramentas, estudos, atlas, curiosidades e todas as páginas do manual. Os estudos só são carregados quando a pessoa vai buscar
+const ATALHOS=[['estudos.html#personagens','100 personagens da Bíblia','Quem foi, o que fez e o que aprendemos.','homens mulheres profetas reis apóstolos'],['estudos.html#perguntas','100 perguntas difíceis','Resposta curta e a passagem para conferir.','dúvidas'],['resumo-biblia.html#fatos','Ordem dos fatos','Da criação ao Apocalipse, do mais antigo ao mais novo.','linha do tempo cronologia história'],['resumo-biblia.html#reis','Reis e profetas','Israel e Judá lado a lado.','reino'],
+['conselhos.html#hoje','Vou pregar hoje','Calma, lista e caminho da mensagem.','nervosismo branco surpresa'],['conselhos.html#montar','Montar um sermão fácil','O caminho em 7 passos.','esboço pregação mensagem'],['conselhos.html#atencao','Prender a atenção','Começo, exemplos e objetos.','ilustração interesse povo'],['conselhos.html#voz','Voz e fala','Exercícios e conselhos de oratória.','falar dicção'],['conselhos.html#postura','Postura no púlpito','Mãos, olhar e corpo.','gestos'],['conselhos.html#calma','Controlar o nervosismo','Técnicas para treinar em casa.','ansiedade medo respiração'],['conselhos.html#memoria','Treinar a memória','O sermão dentro de casa e versículos.','decorar memorização lembrar'],['conselhos.html#ensaio','Ensaiar com o relógio','Tempo, gravação e repetição.','treinar minutos'],['conselhos.html#semana','Plano da semana','O que fazer em cada dia até o culto.','preparo']];
+const MAISPAL={'agenda.html':'lembrete aviso anotação compromisso data','pedidos-oracao.html':'orar intercessão','visitas-pastorais.html':'visita hospital aconselhar família','gerador-esboco.html':'sermão pregação mensagem modelos esboços guardados imprimir','biblia-explicada.html':'explicação ler versículo','resumo-biblia.html':'história linha do tempo','estudos.html':'personagem pergunta','estudos.html#livros':'mapas livro','plano-leitura.html':'ler ano diário','curiosidades.html':'autores datas conversa inteligência','conselhos.html':'nervosismo ansiedade sermão'};
+const VAZIAS=new Set('a o as os e de da do das dos um uma em no na nos nas para pra por com que quem qual quais como onde quando foi foram era eram ser sobre se ao aos meu minha quero preciso'.split(' '));
+let INDICE=null,EXTRA=null,cresce=new Set();
+const junta=x=>typeof x==='string'?x:Array.isArray(x)?x.map(junta).join(' '):x&&typeof x==='object'?junta(Object.values(x)):'';
+function indice(){const l=[],p=(g,u,t,s,x)=>l.push({g,u,t,s,a:' '+norm(t),b:' '+norm((s||'')+' '+(x||''))});
+ for(const f of FERR)p('Ferramentas',f[0],f[1],f[2],MAISPAL[f[0]]);for(const f of ATALHOS)p('Ferramentas',...f);
+ CERIMONIAS.forEach((c,i)=>p('Páginas do manual','#'+(i+1),c[0],c[1],junta(c.slice(2)).replace(/<[^>]*>/g,' ')));
+ const E=window.ESTUDOS,C=window.CURIOSIDADES,todos=g=>g.flatMap(x=>x.i);
+ if(E){todos(E.pers).forEach((o,i)=>p('Personagens','estudos.html#personagem-'+(i+1),o.n,o.q,o.h+' '+o.l));todos(E.perg).forEach((o,i)=>p('Perguntas difíceis','estudos.html#pergunta-'+(i+1),o.p,'',o.r));
+  todos(E.atlas).forEach((o,i)=>p('Atlas da Bíblia','estudos.html#livro-'+(i+1),E.livros[o.b],o.t,'atlas mapa '+[o.p,o.d,o.v,junta(o.m),junta(o.c)].join(' ')))}
+ if(C)C.livros.forEach(o=>p('Curiosidades','curiosidades.html#'+norm(o.n).replace(/ /g,'-'),o.n,'Autor, data, contexto e curiosidades.',o.a+' '+o.c+' '+junta(o.k)));
+ return l}
+const carregaEstudos=()=>EXTRA||(EXTRA=Promise.all(['estudos-dados.js','curiosidades.js'].map(script)).then(()=>{INDICE=null;if(termo.trim()&&$('achados'))achar()}).catch(()=>{EXTRA=null}));
+function achar(){const q=norm(termo).replace(/[^a-z0-9 ]+/g,' ').trim(),liga=q.length>1;
+ if(liga!==document.body.classList.contains('buscando')){document.body.classList.toggle('buscando',liga);scrollTo(0,0)}
+ if(!liga){$('achados').innerHTML='';return}
+ carregaEstudos();INDICE=INDICE||indice();
+ let w=q.split(/ +/);const s=w.filter(x=>!VAZIAS.has(x));if(s.length)w=s;w=w.map(x=>x.length>3?x.replace(/s$/,''):x);
+ const re=w.map(x=>new RegExp('[^a-z0-9]'+x+(x.length<3?'(?![a-z0-9])':''))),j=' '+w.join(' ');
+ let r=INDICE.map(o=>{let n=0,k=0;for(const x of re){const a=x.test(o.a),b=!a&&x.test(o.b);if(a||b)k++;n+=a?4:b?1:0}
+  if(o.a.startsWith(j))n+=3;if(o.a.trim()===q)n+=6;if(n&&o.g==='Ferramentas')n+=1;return{o,n,k}}).filter(x=>x.k);
+ const cheios=r.filter(x=>x.k===w.length),meio=!cheios.length;r=meio?r.filter(x=>x.n>=4):cheios;r.sort((a,b)=>b.n-a.n);
+ const g=new Map();for(const x of r){if(!g.has(x.o.g))g.set(x.o.g,[]);g.get(x.o.g).push(x.o)}
+ const T=esc(termo.trim()),ia='<a class="pia" href="'+(BASE||IOS?BASE+'curiosidades.html':'#curiosidades')+'?pergunta='+encodeURIComponent(termo.trim())+'"><span>Perguntar para a IA<small>'+T+'</small></span></a>';
+ $('achados').innerHTML='<p class="qtd" role="status">'+(!r.length?EXTRA&&!window.ESTUDOS?'Procurando...':'Não achei "'+T+'". Tente uma palavra só, ou pergunte para a IA.':meio?'Não achei tudo junto. Veja o que chega mais perto:':r.length===1?'Achei 1 resultado':'Achei '+r.length+' resultados')+'</p>'
+  +[...g].map(([t,l])=>{const n=cresce.has(t)?l.length:t==='Ferramentas'?4:6;return'<section class="grupo"><div><h2>'+t+'</h2></div><div><div class="lista">'+l.slice(0,n).map(o=>'<a href="'+(o.u[0]==='#'?o.u:link(o.u))+'"><span>'+esc(o.t)+selo(o.u[0]==='#'?+o.u.slice(1):o.u)+(o.s?'<small>'+esc(o.s)+'</small>':'')+'</span></a>').join('')+'</div>'+(l.length>n?'<button class="bt mostra" data-mais="'+t+'">Mostrar todos os '+l.length+'</button>':'')+'</div></section>'}).join('')
+  +'<section class="grupo"><div><h2>Outra pergunta?</h2></div><div class="lista">'+ia+'</div></section>'}
+function buscar(){if(location.hash!=='#buscar'){location.hash='buscar';return}const q=$('q');q.scrollIntoView({block:'center'});q.focus();q.select()}
 // instalar no celular: aplicativo só do manual (manual.webmanifest), que também abre sem internet (manual-sw.js)
 let pedido=null;
 const podeInst=()=>!BASE&&self===top&&!matchMedia('(display-mode:standalone)').matches&&!navigator.standalone;
@@ -1721,12 +1763,14 @@ async function instalar(){if(pedido){const p=pedido;pedido=null;p.prompt();await
  const dentroDeApp=/; wv\)|FBAN|FBAV|Instagram|WhatsApp/.test(navigator.userAgent);
  $('como').innerHTML=IOS?'<ol><li>Abra esta página no Safari.</li><li>Toque no botão Compartilhar.</li><li>Toque em "Adicionar à Tela de Início".</li></ol>':'<ol>'+(dentroDeApp?'<li>Abra esta página no Chrome.</li>':'')+'<li>Toque nos três pontinhos, no alto do Chrome.</li><li>Toque em "Instalar app" ou "Adicionar à tela inicial".</li><li>Confirme em "Instalar".</li></ol>'}
 function inicio(){
- $('tela').innerHTML='<section class="capa"><div class="w"><div class="texto"><h1>Manual do Ministro FCosta</h1><p>'+CERIMONIAS.length+' páginas com cerimônias, cultos, textos bíblicos e documentos.</p><p class="versao">'+versao+'</p>'+(podeInst()?'<p><button class="bt" id="inst">Instalar no celular</button></p><div id="como" role="status"></div>':'')+'<label class="busca">O que você procura?<input type="search" id="q" placeholder="Casamento, dízimos, consolo..." autocomplete="off"></label></div></div></section><div class="w"><div id="hoje"></div>'+(NOVIDADES.length?'<section class="nov"><h2>Novidades</h2><div>'+NOVIDADES.map(n=>'<a href="'+(n[3][0]==='@'?'#lista" data-ir="'+n[3].slice(1):n[3][0]==='#'?n[3]:link(n[3]))+'"><b>'+n[1]+SELO+'</b>'+n[2]+'<small>'+dia(n[0]).replace(/ de \d+$/,'')+'</small></a>').join('')+'</div></section>':'')+'<section class="ferr"><h2>Ferramentas do pastor</h2><div>'+FERR.map(f=>'<a href="'+link(f[0])+'"><b>'+f[1]+selo(f[0])+'</b>'+f[2]+'</a>').join('')+'</div></section><div class="filtro" id="filtro" role="group" aria-label="Escolher o assunto"><button data-g="">Tudo</button>'+GRUPOS.map(g=>'<button data-g="'+g[0]+'">'+g[0]+selo('@'+g[0])+'</button>').join('')+'</div><div id="lista"></div></div>';
+ $('tela').innerHTML='<section class="capa"><div class="w"><div class="texto"><h1>Manual do Ministro FCosta</h1><form class="busca" id="fb" role="search"><label for="q">Buscar no manual</label><div><input type="search" id="q" placeholder="Ex.: atlas, Davi, dízimo" autocomplete="off" enterkeyhint="search"><button class="bt">Buscar</button></div><button class="bt fecha" type="button" id="fecha">Fechar a busca</button></form><p>'+CERIMONIAS.length+' páginas com cerimônias, cultos, textos bíblicos e documentos.</p><p class="versao">'+versao+'</p>'+(podeInst()?'<p><button class="bt" id="inst">Instalar no celular</button></p><div id="como" role="status"></div>':'')+'</div></div></section><div class="w"><div id="achados"></div><div id="hoje"></div>'+(NOVIDADES.length?'<section class="nov"><h2>Novidades</h2><div>'+NOVIDADES.map(n=>'<a href="'+(n[3][0]==='@'?'#lista" data-ir="'+n[3].slice(1):n[3][0]==='#'?n[3]:link(n[3]))+'"><b>'+n[1]+SELO+'</b>'+n[2]+'<small>'+dia(n[0]).replace(/ de \d+$/,'')+'</small></a>').join('')+'</div></section>':'')+'<section class="ferr"><h2>Ferramentas do pastor</h2><div>'+FERR.map(f=>'<a href="'+link(f[0])+'"><b>'+f[1]+selo(f[0])+'</b>'+f[2]+'</a>').join('')+'</div></section><div class="filtro" id="filtro" role="group" aria-label="Escolher o assunto"><button data-g="">Tudo</button>'+GRUPOS.map(g=>'<button data-g="'+g[0]+'">'+g[0]+selo('@'+g[0])+'</button>').join('')+'</div><div id="lista"></div></div>';
  if(!BASE&&window.MMAgenda)MMAgenda.faixa($('hoje'),link('agenda.html'));
  if($('inst'))$('inst').onclick=instalar;
- document.querySelectorAll('[data-ir]').forEach(a=>a.onclick=e=>{e.preventDefault();grupo=a.dataset.ir;termo=$('q').value='';listar();$('filtro').scrollIntoView()});
- $('q').value=termo;$('q').oninput=e=>{termo=e.target.value;grupo='';listar()};
- $('filtro').onclick=e=>{const b=e.target.closest('button');if(b){grupo=b.dataset.g;termo=$('q').value='';listar()}};listar()}
+ document.querySelectorAll('[data-ir]').forEach(a=>a.onclick=e=>{e.preventDefault();grupo=a.dataset.ir;listar();$('filtro').scrollIntoView()});
+ $('q').value=termo;$('q').onfocus=carregaEstudos;$('q').oninput=e=>{termo=e.target.value;cresce.clear();achar()};
+ $('fb').onsubmit=e=>{e.preventDefault();if(termo.trim().length>1)$('q').blur();else $('q').focus()};$('fecha').onclick=()=>{termo=$('q').value='';achar()};
+ $('achados').onclick=e=>{const b=e.target.closest('[data-mais]');if(b){cresce.add(b.dataset.mais);achar()}};achar();
+ $('filtro').onclick=e=>{const b=e.target.closest('button');if(b){grupo=b.dataset.g;listar()}};listar()}
 // cartas: {Nome do campo|tipo=valor}, ? some se ficar vazio, @DATA, @ASSINA, @LINHA
 const ENDER='Rua Senador José Ermírio de Moraes, 199, Jardim São Fernando, Ferraz de Vasconcelos, SP',EMAIL='obpcsaofernando199@gmail.com';
 const CAMPO=/\{([^}|=]+)(?:\|(\w+))?(?:=([^}]*))?\}/g;
@@ -1935,11 +1979,13 @@ function ferramenta(k,resto){const a=ABAS.find(x=>x[0]===k),u=a[1]+(resto[0]==='
  // links entre as ferramentas trocam de aba sem recarregar
  quadro.onload=function(){try{const w=this.contentWindow,b=ABAS.find(x=>w.location.pathname.endsWith('/'+x[1]));if(!b){location.hash='';return}w.document.querySelector('.mm-topo a')?.remove();if(!location.hash.startsWith('#'+b[0]))history.replaceState(null,'','#'+b[0]);marcaAba(b[0])}catch{}};
  $('tela').replaceChildren(quadro);marcaAba(k)}
-$('abas').innerHTML='<a href="#">Início</a>'+ABAS.map(a=>'<a href="#'+a[0]+'">'+a[2]+selo(a[1])+'</a>'+(a[0]==='estudos'?'<a href="#estudos/livros">Atlas'+selo('estudos.html#livros')+'</a>':'')).join('');
+$('abas').innerHTML='<a href="#">Início</a><a href="#buscar">Buscar</a>'+ABAS.map(a=>'<a href="#'+a[0]+'">'+a[2]+selo(a[1])+'</a>'+(a[0]==='estudos'?'<a href="#estudos/livros">Atlas'+selo('estudos.html#livros')+'</a>':'')).join('');
 $('abas').addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.hash&&a.hash===location.hash)abrir()});
+$('procura').onclick=buscar;
+for(const a of document.querySelectorAll('body>header a[href="#"]'))a.addEventListener('click',()=>{if(termo){termo='';if($('q')){$('q').value='';achar()}}});
 function abrir(){const f=location.hash.match(/^#([a-z]+)([?\/].*)?$/);if(f&&!BASE&&ABAS.some(a=>a[0]===f[1])){if(IOS)location.replace(ABAS.find(a=>a[0]===f[1])[1]+(f[2]||'').replace(/^\//,'#'));else ferramenta(f[1],f[2]||'');return}
  document.body.classList.remove('fer','pregando');quadro=null;const n=location.hash.slice(1)-1;if(CERIMONIAS[n]&&location.hash)cerimonia(n);else inicio();
- document.title=(CERIMONIAS[n]&&location.hash?CERIMONIAS[n][0]+' | ':'')+'Manual do Ministro FCosta';scrollTo(0,0)}
+ document.title=(CERIMONIAS[n]&&location.hash?CERIMONIAS[n][0]+' | ':'')+'Manual do Ministro FCosta';scrollTo(0,0);if(location.hash==='#buscar')buscar()}
 addEventListener('hashchange',abrir);abrir();
 }
 </script></body></html>
