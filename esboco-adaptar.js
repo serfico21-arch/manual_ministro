@@ -10,6 +10,7 @@
 #modelos .abas{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:14px 4px 24px}html body #modelos .abas button{margin:0!important;min-height:58px;line-height:1.2;--c:#9aa6b4}html body #modelos .abas .on{--c:#ffb32e}
 #modelos .novo{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:6px;background:#b3150c;color:#fff;font-size:14px;text-shadow:none}
 #adaptar textarea{min-height:240px;line-height:1.45}#adaptar .botoes{gap:18px;margin-top:18px;padding:0 4px}html body #adaptar .botoes button{margin:0!important}
+.mm-corpo .form input.ad-escondido{position:absolute;width:1px;height:1px;min-height:0;padding:0;opacity:0;pointer-events:none}
 .ad-fotos{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}.ad-fotos:empty{display:none}.ad-fotos img{height:130px;max-width:100%;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.5)}
 #ad-cam{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;background:#111}#ad-cam>div:first-child{flex:1;min-height:0;display:flex}#ad-cam :is(video,canvas){width:100%;height:100%;object-fit:contain}
 #ad-cam p{margin:0;padding:10px 16px;color:#fff;text-align:center;font-size:18px}#ad-cam .pe{display:grid;grid-template-columns:1fr 1.6fr;gap:20px;padding:10px 20px calc(20px + env(safe-area-inset-bottom))}html body #ad-cam .pe button{margin:0!important;min-height:64px;font-size:21px}
@@ -87,7 +88,7 @@ body:has(#ad-cam){overflow:hidden}body:has(#ad-cam) #mm-nuvem{display:none!impor
   async function recebe(lista) {
     const fs = [...lista]; if (!fs.length) return fala('A foto ou o arquivo não chegou. Tente de novo.', true);
     const bts = [foto, arq, ir];
-    bts.forEach(b => b.disabled = true); const espera = calma(lido);
+    bts.forEach(b => b.disabled = true); window.MMOcupado = true; const espera = calma(lido);
     try {
       fala('Abrindo...');
       mini.replaceChildren(...fs.filter(f => /^image\//.test(f.type)).map(f => { const i = new Image(); i.alt = 'Foto enviada'; i.onload = () => URL.revokeObjectURL(i.src); i.onerror = () => i.remove(); i.src = URL.createObjectURL(f); return i; }));
@@ -117,15 +118,23 @@ body:has(#ad-cam){overflow:hidden}body:has(#ad-cam) #mm-nuvem{display:none!impor
       if (!novo) throw falha('Não encontrei texto. Tire a foto mais de perto, com boa luz.');
       txt.value = havia ? havia + '\n\n' + novo : novo; lembra();
       fala('Pronto. Confira o texto acima' + (novo.includes('[?]') ? ' e complete onde está [?], que não consegui ler' : '') + '.' + (havia ? ' Ele entrou depois do que já estava escrito. Para começar outro, toque antes em Limpar.' : ''));
-    } catch (e) { fala(e.aviso || MMIA.erro(e), true); } finally { clearTimeout(espera); bts.forEach(b => b.disabled = false); }
+    } catch (e) { fala(e.aviso || MMIA.erro(e), true); } finally { clearTimeout(espera); window.MMOcupado = false; bts.forEach(b => b.disabled = false); }
   }
   // no Android, abrir a câmera ou as pastas pode fechar a página por falta de memória: a marca avisa quando ela volta
   const M = 'mm-foto', marca = on => { try { on ? localStorage.setItem(M, Date.now()) : localStorage.removeItem(M); } catch (e) {} };
+  const DENTRO_DE_APP = /; wv\)/.test(navigator.userAgent); // aberto dentro de outro aplicativo: muitos não entregam o arquivo à página
+  const PELO_CHROME = ' O manual está aberto dentro de outro aplicativo. Abra pelo Chrome, ou pelo ícone do manual, e tente de novo.';
   const escolhe = conf => {
-    const i = add(painel, 'input'); i.type = 'file'; i.hidden = true; Object.assign(i, conf);
-    i.onchange = async () => { marca(false); await recebe(i.files); i.value = ''; };
-    i.addEventListener('cancel', () => { marca(false); fala('Nenhuma foto ou arquivo escolhido.'); });
-    return () => { marca(true); i.click(); };
+    const i = add(painel, 'input'); i.type = 'file'; i.tabIndex = -1; i.setAttribute('aria-hidden', 'true'); Object.assign(i, conf);
+    i.className = 'ad-escondido'; // fora da vista, mas não com display:none, que alguns celulares ignoram
+    let espera = false;
+    const chegou = async () => { if (!i.files.length) return; fim(); await recebe(i.files); i.value = ''; };
+    const nada = () => { if (!espera) return; fim(); fala('O celular não entregou a foto ou o arquivo.' + (DENTRO_DE_APP ? PELO_CHROME : ' Se você escolheu um, tente de novo.'), true); };
+    const fim = () => { espera = window.MMOcupado = false; marca(false); };
+    i.onchange = chegou; i.addEventListener('cancel', nada);
+    // se o celular não avisar a página, confere na volta
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && espera) { setTimeout(() => { if (espera) chegou(); }, 1500); setTimeout(nada, 8000); } });
+    return () => { i.value = ''; espera = window.MMOcupado = true; marca(true); fala('Esperando a foto ou o arquivo...'); i.click(); };
   };
   const cameraDoCelular = escolhe({ id: 'ad-foto', accept: 'image/*', capture: 'environment' });
   arq.onclick = escolhe({ id: 'ad-arq', accept: 'image/*,.pdf,.docx,.txt,application/pdf,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document', multiple: true });
@@ -135,7 +144,7 @@ body:has(#ad-cam){overflow:hidden}body:has(#ad-cam) #mm-nuvem{display:none!impor
     let s; foto.disabled = true;
     try { s = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 2560 }, height: { ideal: 1440 } } }); }
     catch (e) {
-      if (e.name === 'NotAllowedError') fala('A câmera está bloqueada para o manual. Tire a foto pela câmera do celular e depois toque em "Escolher foto ou arquivo".', true); else cameraDoCelular();
+      if (e.name === 'NotAllowedError') fala('A câmera está bloqueada para o manual.' + (DENTRO_DE_APP ? PELO_CHROME : ' Tire a foto pela câmera do celular e depois toque em "Escolher foto ou arquivo".'), true); else cameraDoCelular();
       return;
     } finally { foto.disabled = false; }
     const c = add(document.body, 'div'); c.id = 'ad-cam'; c.setAttribute('role', 'dialog'); c.setAttribute('aria-label', 'Câmera');
@@ -160,7 +169,7 @@ body:has(#ad-cam){overflow:hidden}body:has(#ad-cam) #mm-nuvem{display:none!impor
   mostra(branco); addEventListener('hashchange', rota); addEventListener('load', rota); rota();
   try {
     const t = +localStorage.getItem(M); marca(false);
-    if (t && Date.now() - t < 6e5) { vai(); fala('O celular fechou o manual antes de a foto chegar. Tente de novo em "Tirar foto", ou cole o texto.', true); }
+    if (t && Date.now() - t < 6e5) { vai(); fala('O celular fechou o manual antes de a foto ou o arquivo chegar. Feche os outros aplicativos e toque em "Tirar foto", que agora abre aqui dentro, ou cole o texto.', true); }
   } catch (e) {}
 
   /* ---------- O pedido para a IA ---------- */
@@ -278,7 +287,7 @@ body:has(#ad-cam){overflow:hidden}body:has(#ad-cam) #mm-nuvem{display:none!impor
     if (dele.length < 40) { diz(dele ? 'O texto está muito curto. Cole o esboço inteiro.' : 'Cole o seu esboço primeiro.', true); txt.focus(); return; }
     if (dele.length > LIMITE) return diz('O texto está grande demais. Cole só o esboço, sem a pregação inteira.', true);
     const chave = $('chave').value.trim(); if (chave) MMChave.guardar(chave);
-    const id = k + sig + dele; ir.disabled = true; sel.disabled = true; const espera = calma(msg);
+    const id = k + sig + dele; ir.disabled = true; sel.disabled = true; window.MMOcupado = true; const espera = calma(msg);
     try {
       if (!pronto || pronto.id !== id) {
         diz('Buscando os versículos do seu esboço...');
@@ -315,7 +324,7 @@ body:has(#ad-cam){overflow:hidden}body:has(#ad-cam) #mm-nuvem{display:none!impor
       diz('Pronto: seu esboço no tipo ' + TIPO[k][1] + ' está logo abaixo. O texto que você colou continua aqui.');
       const n = document.createElement('div'); n.className = 'ad-nota'; add(n, 'b', '', 'Seu esboço no tipo ' + TIPO[k][1]); aviso.forEach(a => add(n, 'div', '', a));
       $('edfolha').before(n);
-    } catch (e) { diz(MMIA.erro(e), true); } finally { clearTimeout(espera); ir.disabled = false; sel.disabled = false; }
+    } catch (e) { diz(MMIA.erro(e), true); } finally { clearTimeout(espera); window.MMOcupado = false; ir.disabled = false; sel.disabled = false; }
   }
   ir.onclick = adapta;
 
