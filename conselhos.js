@@ -59,10 +59,49 @@ lista('antes','antes',['Orei e entreguei a mensagem a Deus.','Comi algo leve.','
 const DIAS=['<b>Segunda</b>Descansar. Faz parte do trabalho.','<b>Terça</b>Ler o texto cinco vezes, em voz alta.','<b>Quarta</b>Achar a frase principal.','<b>Quinta</b>Montar os 3 pontos, com uma imagem em cada um.','<b>Sexta</b>Treinar a memória e contar o sermão a alguém.','<b>Sábado</b>Fazer um ensaio com o relógio e dormir cedo.','<b>Domingo</b>Orar, respirar e pregar.'];
 const sem=()=>{const n=DIAS.filter((_,i)=>D.sem?.[i]).length;$('sr').textContent=n===7?'Semana completa. Que Deus dê fruto!':n?`Você já fez ${n} de 7 dias.`:'Uma tarefa pequena por dia. Se pular um dia, siga em frente.'};lista('sem','sem',DIAS,sem);sem();$('sl').onclick=()=>{D.sem={};salva();lista('sem','sem',DIAS,sem);sem()};
 
-/* ---------- Respiração: 4 para dentro, 6 para fora, sem prender ---------- */
-let bt=0,bn=0;const bola=(e,t)=>{const i=document.querySelector('.sopro i');i.style.transitionDuration=t+'s';i.style.transform=`scale(${e})`};
-function paraB(m='Pronto?'){clearInterval(bt);bt=0;$('bt').textContent=m;$('bi').textContent='Começar';bola(.6,1)}
-$('bi').onclick=()=>{if(bt)return paraB();bn=0;$('bi').textContent='Parar';const p=()=>{if(bn>=50){paraB('Muito bem');$('bi').textContent='Mais uma vez';return}const x=bn%10;if(x===0)bola(1,4);if(x===4)bola(.6,6);$('bt').innerHTML=(x<4?'Puxe o ar':'Solte devagar')+`<small>${x<4?4-x:10-x}</small>`;bn++};bt=setInterval(p,1000);p()};
+/* ---------- Respiração: 4 para dentro e 6 para fora, ou o ritmo que o pastor achou na calibragem. Nunca prende o ar ---------- */
+const PADRAO={ent:4,sai:6},MINC=4,MAXC=13; // tempos em segundos; MINC e MAXC limitam a volta inteira
+let bt=0,cal=null; // bt: relógio da esfera; cal: calibragem em andamento
+const ritmo=()=>D.resp?.ent>0&&D.resp?.sai>0?D.resp:PADRAO,seg=n=>String(n).replace('.',',');
+const bola=(e,t)=>{const i=document.querySelector('.sopro i');i.style.transitionDuration=t+'s';i.style.transform=`scale(${e})`};
+const meio=v=>Math.round(v*2)/2,entre=(v,a,b)=>Math.min(b,Math.max(a,v));
+// divide a volta em puxar e soltar; r = quantas vezes soltar é maior que puxar
+const divide=(c,r)=>{c=meio(entre(c,MINC,MAXC));const ent=meio(c/(1+r));return{ent,sai:c-ent}};
+const botoes=l=>{$('rb').innerHTML=l.map(([n,r,forte])=>`<button class="b${forte?'':' s'}" type="button" data-n="${n}">${r}</button>`).join('')};
+function paraB(m='Pronto?',b='Começar'){clearInterval(bt);bt=0;cal=null;window.MMOcupado=false;$('bt').textContent=m;$('bi').textContent=b;$('bi').hidden=false;bola(.6,1);
+ const r=ritmo();$('rt').innerHTML=D.resp?`<b>O seu ritmo:</b> puxe em ${seg(r.ent)} e solte em ${seg(r.sai)} segundos.`:'Cada pessoa tem o seu ritmo. Ache o seu em uns 3 minutos, num momento calmo.';
+ botoes(D.resp?[['mais','Mais devagar'],['menos','Mais rápido'],['cal','Calibrar de novo']]:[['cal','Achar o meu ritmo']])}
+// guia n respirações e chama fim
+function sopra({ent,sai},n,fim){clearInterval(bt);const ini=performance.now(),c=ent+sai;let fase='';
+ const p=()=>{const t=(performance.now()-ini)/1000;if(t>=c*n){clearInterval(bt);bt=0;return fim()}
+  const x=t%c,puxa=x<ent,f=Math.floor(t/c)+(puxa?'p':'s');if(f!==fase){fase=f;puxa?bola(1,ent):bola(.6,sai)}
+  $('bt').innerHTML=(puxa?'Puxe o ar':'Solte devagar')+`<small>${Math.ceil((puxa?ent:c)-x)}</small>`};bt=setInterval(p,100);p()}
+
+/* Calibragem. Passo 1: mede a respiração normal pelos toques. Passo 2: alonga aos poucos e para onde ainda é confortável. */
+function calibra(){paraB();cal={passo:1,q:[]};window.MMOcupado=true;$('bt').textContent='Do seu jeito';$('bi').textContent='Comecei a puxar';
+ $('rt').innerHTML='<b>Passo 1 de 2.</b> Sente e respire normal, sem forçar. Toque no botão cada vez que começar a puxar e cada vez que começar a soltar o ar.';botoes([['sai','Parar']])}
+function toque(){const q=cal.q,t=performance.now();if(q.length&&t-q.at(-1)<400)return; // toque duplo sem querer
+ q.push(t);const puxando=q.length%2===1;bola(puxando?1:.6,2);
+ if(q.length<9){$('bi').textContent=puxando?'Comecei a soltar':'Comecei a puxar';$('bt').innerHTML=`${puxando?'Puxando':'Soltando'}<small>${Math.ceil(q.length/2)} de 4</small>`;return}
+ // 4 respirações; a primeira não conta, porque ainda é de costume
+ const med=a=>a.sort((x,y)=>x-y)[1],d=q.slice(1).map((x,i)=>(x-q[i])/1000),e=med([d[2],d[4],d[6]]),s=med([d[3],d[5],d[7]]);
+ if(e<.7||s<.7||e+s>20){calibra();$('rt').innerHTML='<b>Não deu para medir.</b> Vamos de novo, com calma. Toque só quando começar a puxar e quando começar a soltar.';return}
+ cal={passo:2,r:entre(s/e,1.2,1.8),c:entre((e+s)*1.25,5,10),bom:null};testa()}
+function testa(){$('bi').hidden=true;botoes([['sai','Parar']]);$('rt').innerHTML='<b>Passo 2 de 2.</b> Acompanhe a esfera, de leve, sem encher demais o peito.';
+ sopra(divide(cal.c,cal.r),3,()=>{bola(.6,1);$('bt').textContent='Como foi?';$('rt').innerHTML='<b>Como foi essa respiração?</b> Respire normal enquanto escolhe.';botoes([['facil','Fácil, posso ir mais devagar'],['boa','Boa assim',1],['dificil','Faltou ar ou foi difícil'],['sai','Parar']])})}
+function guarda(c,fala){const r=cal?cal.r:ritmo().sai/ritmo().ent;D.resp=divide(c,r);salva();paraB();if(fala)$('rt').innerHTML=`<b>${fala}</b><br>`+$('rt').innerHTML}
+const PRONTO='Pronto! Este ritmo está guardado.';
+const ACAO={cal:calibra,sai:()=>paraB(),tenta:testa,
+ boa:()=>guarda(cal.c,PRONTO),
+ facil:()=>{if(cal.c>=MAXC)return guarda(cal.c,PRONTO);cal.bom=cal.c;cal.c=Math.min(MAXC,cal.c*1.25);testa()},
+ dificil:()=>{if(cal.bom)return guarda(cal.bom,'Pronto! Fiquei com o ritmo anterior, que foi fácil para você.');
+  if(cal.c<=MINC){paraB();$('rt').innerHTML='<b>Hoje não force.</b> Respire do seu jeito normal e tente outro dia. Se a falta de ar não passar, procure ajuda médica.';return}
+  cal.c=Math.max(MINC,cal.c*.8);$('bt').textContent='Descanse';$('rt').innerHTML='<b>Tudo bem.</b> Respire do seu jeito até ficar confortável. Depois tente um ritmo mais curto.';botoes([['tenta','Tentar mais curto',1],['sai','Parar']])},
+ mais:()=>muda(1),menos:()=>muda(-1)};
+function muda(x){const r=ritmo(),c=r.ent+r.sai+x;if(c<MINC||c>MAXC){$('rt').innerHTML=x>0?'<b>Este já é o ritmo mais devagar.</b>':'<b>Este já é o ritmo mais rápido.</b>';return}guarda(c)}
+$('rb').onclick=e=>{const b=e.target.closest('[data-n]');if(b)ACAO[b.dataset.n]()};
+$('bi').onclick=()=>{if(cal)return toque();if(bt)return paraB();const r=ritmo();$('bi').textContent='Parar';botoes([]);sopra(r,Math.max(3,Math.round(50/(r.ent+r.sai))),()=>paraB('Muito bem','Mais uma vez'))};
+paraB();
 
 /* ---------- Voz ---------- */
 const VOZ=[['1. Aquecer','Um minuto.','Boca fechada, faça <mark>hummm</mark> bem leve.<br>Vibre os lábios: <mark>brrrr</mark>.<br>Boceje e solte os ombros.'],['2. Abrir a boca','Leia devagar, exagerando as vogais.','A, É, Ê, I, Ó, Ô, U.<br>Pai, céu, fé, luz, amor, perdão, salvação.'],['3. Falar claro','Comece devagar. Só depois aumente.','O rato roeu a roupa do rei de Roma.<br>Três pratos de trigo para três tigres tristes.<br>O povo de Deus prossegue sem perder a paz.'],['4. Fazer pausa','Em cada traço, pare e conte: um, dois.','Deus <mark>/</mark> não esqueceu de você. <mark>/</mark><br>Ele viu <mark>/</mark> a sua lágrima. <mark>/</mark><br>Ele ouviu <mark>/</mark> a sua oração. <mark>/</mark>'],['5. Dar peso à palavra','Leia três vezes. Em cada vez, dê força à palavra em cor.','<mark>Jesus</mark> salva hoje.<br>Jesus <mark>salva</mark> hoje.<br>Jesus salva <mark>hoje</mark>.'],['6. Mudar o tom','Leia cada linha de um jeito.','<mark>Baixo:</mark> Era noite, e o barco balançava.<br><mark>Rápido:</mark> O vento crescia, a água entrava!<br><mark>Firme:</mark> Jesus se levantou.<br><mark>Bem calmo:</mark> E houve paz.']];
@@ -168,8 +207,8 @@ $('gb').onclick=async()=>{if(mr?.state==='recording')return paraG();let st;try{s
 /* ---------- Assuntos ---------- */
 ficha();
 const AB=[...document.querySelectorAll('#l a')].map(a=>a.hash.slice(1));let pri=true;
-function ir(){let h=location.hash.slice(1);const tem=AB.includes(h);if(!tem)h=AB[0];if(h!=='hoje'&&bt)paraB();if(h!=='ensaio')paraG();$('lug').hidden=false;$('tst').innerHTML='';
+function ir(){let h=location.hash.slice(1);const rit=h==='ritmo';if(rit)h='hoje';const tem=AB.includes(h);if(!tem)h=AB[0];if(h!=='hoje'&&(bt||cal))paraB();if(h!=='ensaio')paraG();$('lug').hidden=false;$('tst').innerHTML='';
  for(const a of AB)$('s-'+a).hidden=a!==h;for(const l of document.querySelectorAll('#l a')){const x=l.hash==='#'+h;l.classList.toggle('on',x);x?l.setAttribute('aria-current','page'):l.removeAttribute('aria-current')}
- if(!pri||tem){$('d').scrollIntoView();$('d').focus({preventScroll:true})}pri=false}
+ if(rit)$('resp').scrollIntoView();else if(!pri||tem){$('d').scrollIntoView();$('d').focus({preventScroll:true})}pri=false}
 addEventListener('hashchange',ir);ir();
 }
