@@ -12,9 +12,9 @@ async function versiculo(ref){const m=String(ref).trim().match(/^((?:[123]\s*)?[
  return L.length?{ref:LIVROS[i][1]+' '+c+'.'+v+(f>v?'-'+f:''),t:L.map(x=>x.text.trim()).join(' ')}:null}
 const versiculos=async l=>(await Promise.all([].concat(l||[]).slice(0,5).map(versiculo))).filter(Boolean);
 const parado={}; // modelo sem cota vai para o fim da fila por 10 minutos
-async function json(sistema,texto,calor=.4){const chaves=window.MMChave?.todas()||[];if(!chaves.length)throw Error('SEMCHAVE');let falha,pref='';try{pref=localStorage.getItem('esboco_modelo')||''}catch{}
+async function json(sistema,texto,calor=.4,primeiro=''){const chaves=window.MMChave?.todas()||[];if(!chaves.length)throw Error('SEMCHAVE');let falha,pref='';try{pref=localStorage.getItem('esboco_modelo')||''}catch{}
  // modelo ocupado, sem cota, retirado ou mais de 1 minuto sem responder: passa para o próximo
- const livre=m=>Date.now()-(parado[m]||0)>6e5,todos=[...new Set([pref,...MODELOS])].filter(Boolean),fila=[...todos.filter(livre),...todos.filter(m=>!livre(m))];
+ const livre=m=>Date.now()-(parado[m]||0)>6e5,todos=[...new Set([primeiro,pref,...MODELOS])].filter(Boolean),fila=[...todos.filter(livre),...todos.filter(m=>!livre(m))];
  for(const[m,chave]of[...chaves.flatMap(c=>fila.map(m=>[m,c])),...fila.map(m=>[m,chaves[0]])]){let r,j;try{r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(m)+':generateContent',{method:'POST',signal:AbortSignal.timeout(6e4),headers:{'Content-Type':'application/json','x-goog-api-key':chave},body:JSON.stringify({systemInstruction:{parts:[{text:sistema}]},contents:Array.isArray(texto)?texto:[{role:'user',parts:[{text:texto}]}],generationConfig:{temperature:calor,responseMimeType:'application/json',maxOutputTokens:8192,...(/^gemini-[3-9]/.test(m)?{thinkingConfig:{thinkingLevel:'low'}}:{})}})});j=await r.json()}catch(e){if(e.name==='TimeoutError')parado[m]=Date.now();falha=Error('REDE');continue}
   if(!r.ok){if(r.status===429&&chave===chaves.at(-1))parado[m]=Date.now();const e=j?.error?.message||'';const x=/API key/i.test(e)?'CHAVE':r.status===429?'LIMITE':'SERVIDOR';if(!/CHAVE|LIMITE/.test(falha?.message))falha=Error(x);continue}
   if(j.promptFeedback?.blockReason)throw Error('RECUSA');

@@ -10,6 +10,10 @@
 #modelos .abas{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:14px 4px 24px}html body #modelos .abas button{margin:0!important;min-height:58px;line-height:1.2;--c:#9aa6b4}html body #modelos .abas .on{--c:#ffb32e}
 #modelos .novo{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:6px;background:#b3150c;color:#fff;font-size:14px;text-shadow:none}
 #adaptar textarea{min-height:240px;line-height:1.45}#adaptar .botoes{gap:18px;margin-top:18px;padding:0 4px}html body #adaptar .botoes button{margin:0!important}
+.ad-fotos{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}.ad-fotos:empty{display:none}.ad-fotos img{height:130px;max-width:100%;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.5)}
+#ad-cam{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;background:#111}#ad-cam>div:first-child{flex:1;min-height:0;display:flex}#ad-cam :is(video,canvas){width:100%;height:100%;object-fit:contain}
+#ad-cam p{margin:0;padding:10px 16px;color:#fff;text-align:center;font-size:18px}#ad-cam .pe{display:grid;grid-template-columns:1fr 1.6fr;gap:20px;padding:10px 20px calc(20px + env(safe-area-inset-bottom))}html body #ad-cam .pe button{margin:0!important;min-height:64px;font-size:21px}
+body:has(#ad-cam){overflow:hidden}body:has(#ad-cam) #mm-nuvem{display:none!important}
 .bl-campo.da-ia{background:#dff5e3;box-shadow:-5px 0 0 #1d7a45;border-radius:3px}
 #saida .ad-nota{max-width:640px;margin:0 auto 14px;padding:12px 16px;border-radius:8px;background:#fff1bd;color:#14213d;font-size:17px;line-height:1.45;text-align:left}
 #saida.ed.imp .ad-nota{display:none}#saida.ed.imp .da-ia{background:none;box-shadow:none}
@@ -32,7 +36,7 @@
   const txt = add(painel, 'textarea'); txt.id = 'ad-texto'; txt.placeholder = 'Toque aqui e cole o seu esboço';
   const ent = add(painel, 'div', 'botoes'), foto = add(ent, 'button', 'b s', 'Tirar foto'), arq = add(ent, 'button', 'b s', 'Escolher foto ou arquivo');
   foto.type = arq.type = 'button'; foto.hidden = !matchMedia('(pointer:coarse)').matches; // câmera só em celular e tablet
-  const lido = add(painel, 'div', 'msg'); lido.id = 'ad-lido'; lido.setAttribute('role', 'status');
+  const mini = add(painel, 'div', 'ad-fotos'), lido = add(painel, 'div', 'msg'); lido.id = 'ad-lido'; lido.setAttribute('role', 'status');
   add(painel, 'label', '', 'Adaptar para o tipo').htmlFor = 'ad-tipo';
   const sel = add(painel, 'select'); sel.id = 'ad-tipo';
   Object.keys(TIPO).forEach(k => { const o = add(sel, 'option', '', estrelas(TIPO[k][0]) + ' ' + TIPO[k][1] + ' — ' + TIPO[k][2]); o.value = k; });
@@ -44,7 +48,7 @@
   const lembra = () => { try { localStorage.setItem(K, txt.value); } catch (e) {} };
   try { txt.value = localStorage.getItem(K) || ''; } catch (e) {}
   txt.addEventListener('input', lembra);
-  lp.onclick = () => { if (txt.value.trim() && !confirm('Limpar o esboço que você colou?')) return; txt.value = ''; lembra(); diz(''); lido.textContent = ''; txt.focus(); };
+  lp.onclick = () => { if (txt.value.trim() && !confirm('Limpar o esboço que você colou?')) return; txt.value = ''; lembra(); diz(''); lido.textContent = ''; mini.replaceChildren(); txt.focus(); };
 
   /* ---------- Foto ou arquivo: o texto lido entra no campo, para o pastor conferir antes de adaptar ---------- */
   const LEITURA = 'Você copia o texto de esboços de sermão a partir de fotos (muitas vezes escritas à mão) ou de PDF. Responda só com JSON: {"texto":""}. Copie tudo o que está escrito, na ordem das páginas, em português, com uma linha para cada linha ou tópico. ' +
@@ -79,19 +83,22 @@
     const W = 'http://schemas.openxmlformats.org/wordprocessingml/2006/main', doc = new DOMParser().parseFromString(xml, 'application/xml');
     return [...doc.getElementsByTagNameNS(W, 'p')].map(l => [...l.getElementsByTagNameNS(W, '*')].map(e => e.localName === 't' ? e.textContent : e.localName === 'br' ? '\n' : e.localName === 'tab' && e.parentNode.localName === 'r' ? ' ' : '').join('')).join('\n');
   }
+  const fala = (m, ruim) => { lido.className = ruim ? 'msg erro' : 'msg'; lido.textContent = m; };
   async function recebe(lista) {
-    const fs = [...lista]; if (!fs.length) return;
-    const fala = (m, ruim) => { lido.className = ruim ? 'msg erro' : 'msg'; lido.textContent = m; }, bts = [foto, arq, ir];
+    const fs = [...lista]; if (!fs.length) return fala('A foto ou o arquivo não chegou. Tente de novo.', true);
+    const bts = [foto, arq, ir];
     bts.forEach(b => b.disabled = true); const espera = calma(lido);
     try {
       fala('Abrindo...');
+      mini.replaceChildren(...fs.filter(f => /^image\//.test(f.type)).map(f => { const i = new Image(); i.alt = 'Foto enviada'; i.onload = () => URL.revokeObjectURL(i.src); i.onerror = () => i.remove(); i.src = URL.createObjectURL(f); return i; }));
+      lido.scrollIntoView({ block: 'center' });
       const textos = []; let partes = [], tam = 0;
       // fotos e PDFs seguidos vão juntos para a IA; a ordem dos arquivos é mantida
       const le = async () => {
         if (!partes.length) return;
         fala('Lendo o seu esboço... (pode levar até 1 minuto)');
         const chave = $('chave').value.trim(); if (chave) MMChave.guardar(chave);
-        const d = await MMIA.json(LEITURA, [{ role: 'user', parts: [{ text: 'Copie o texto deste esboço.' }, ...partes] }], .1);
+        const d = await MMIA.json(LEITURA, [{ role: 'user', parts: [{ text: 'Copie o texto deste esboço.' }, ...partes] }], .1, 'gemini-3.5-flash-lite'); // o mais rápido para ler
         textos.push(String(d.texto || '')); partes = [];
       };
       for (const f of fs) {
@@ -112,12 +119,38 @@
       fala('Pronto. Confira o texto acima' + (novo.includes('[?]') ? ' e complete onde está [?], que não consegui ler' : '') + '.' + (havia ? ' Ele entrou depois do que já estava escrito. Para começar outro, toque antes em Limpar.' : ''));
     } catch (e) { fala(e.aviso || MMIA.erro(e), true); } finally { clearTimeout(espera); bts.forEach(b => b.disabled = false); }
   }
-  const escolhe = (bt, conf) => {
+  // no Android, abrir a câmera ou as pastas pode fechar a página por falta de memória: a marca avisa quando ela volta
+  const M = 'mm-foto', marca = on => { try { on ? localStorage.setItem(M, Date.now()) : localStorage.removeItem(M); } catch (e) {} };
+  const escolhe = conf => {
     const i = add(painel, 'input'); i.type = 'file'; i.hidden = true; Object.assign(i, conf);
-    i.onchange = async () => { await recebe(i.files); i.value = ''; }; bt.onclick = () => i.click();
+    i.onchange = async () => { marca(false); await recebe(i.files); i.value = ''; };
+    i.addEventListener('cancel', () => { marca(false); fala('Nenhuma foto ou arquivo escolhido.'); });
+    return () => { marca(true); i.click(); };
   };
-  escolhe(foto, { id: 'ad-foto', accept: 'image/*', capture: 'environment' });
-  escolhe(arq, { id: 'ad-arq', accept: 'image/*,.pdf,.docx,.txt,application/pdf,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document', multiple: true });
+  const cameraDoCelular = escolhe({ id: 'ad-foto', accept: 'image/*', capture: 'environment' });
+  arq.onclick = escolhe({ id: 'ad-arq', accept: 'image/*,.pdf,.docx,.txt,application/pdf,text/plain,application/vnd.openxmlformats-officedocument.wordprocessingml.document', multiple: true });
+
+  /* A câmera abre dentro do próprio manual, sem sair da página. Se não puder, usa a do celular. */
+  foto.onclick = async () => {
+    let s; foto.disabled = true;
+    try { s = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' }, width: { ideal: 2560 }, height: { ideal: 1440 } } }); }
+    catch (e) {
+      if (e.name === 'NotAllowedError') fala('A câmera está bloqueada para o manual. Tire a foto pela câmera do celular e depois toque em "Escolher foto ou arquivo".', true); else cameraDoCelular();
+      return;
+    } finally { foto.disabled = false; }
+    const c = add(document.body, 'div'); c.id = 'ad-cam'; c.setAttribute('role', 'dialog'); c.setAttribute('aria-label', 'Câmera');
+    const tela = add(c, 'div'), v = add(tela, 'video'), q = document.createElement('canvas'), p = add(c, 'p', '', 'Ponha a folha inteira na tela, com boa luz.'), pe = add(c, 'div', 'pe'), a = add(pe, 'button', 'b s'), b = add(pe, 'button', 'b');
+    a.type = b.type = 'button'; v.muted = v.playsInline = v.autoplay = true; v.srcObject = s; v.play().catch(() => {});
+    const fecha = () => { s.getTracks().forEach(x => x.stop()); c.remove(); };
+    const mirar = () => { tela.replaceChildren(v); v.play().catch(() => {}); p.textContent = 'Ponha a folha inteira na tela, com boa luz.'; a.textContent = 'Sair'; b.textContent = 'Fotografar'; a.onclick = fecha; b.onclick = tira; };
+    const tira = () => {
+      if (!v.videoWidth) return;
+      q.width = v.videoWidth; q.height = v.videoHeight; q.getContext('2d').drawImage(v, 0, 0); tela.replaceChildren(q);
+      p.textContent = 'Dá para ler bem?'; a.textContent = 'Tirar outra'; b.textContent = 'Usar esta foto'; a.onclick = mirar;
+      b.onclick = () => { b.disabled = true; q.toBlob(x => { fecha(); recebe(x ? [new File([x], 'foto.jpg', { type: 'image/jpeg' })] : []); }, 'image/jpeg', .9); };
+    };
+    mirar();
+  };
 
   const vai = () => { mostra(painel); caixa.scrollIntoView(); };
   const atalho = document.createElement('button'); atalho.type = 'button'; atalho.className = 'sec'; atalho.textContent = 'Já tenho um esboço: adaptar para este tipo';
@@ -125,6 +158,10 @@
   $('tipo').after(atalho);
   const rota = () => { if (location.hash === '#adaptar') vai(); };
   mostra(branco); addEventListener('hashchange', rota); addEventListener('load', rota); rota();
+  try {
+    const t = +localStorage.getItem(M); marca(false);
+    if (t && Date.now() - t < 6e5) { vai(); fala('O celular fechou o manual antes de a foto chegar. Tente de novo em "Tirar foto", ou cole o texto.', true); }
+  } catch (e) {}
 
   /* ---------- O pedido para a IA ---------- */
   const REGRA = 'Você reorganiza o esboço de sermão de um pastor evangélico pentecostal brasileiro em outro formato. Português do Brasil, palavras simples, frases curtas. Responda só com JSON, no formato do pedido. ' +

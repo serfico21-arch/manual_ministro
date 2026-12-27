@@ -271,8 +271,8 @@ html body>header #procura{flex:none;width:auto;min-width:0;padding:0 14px}@media
 <header><div class="w"><a href="#">Manual do Ministro FCosta</a><button id="procura">Buscar</button><button id="menos" aria-label="Diminuir a letra">A−</button><button id="mais" aria-label="Aumentar a letra">A+</button></div><nav id="abas" aria-label="Ferramentas do pastor"></nav></header>
 <main id="tela"></main>
 <footer><div class="w"><p>Textos bíblicos: Bíblia Livre, <a href="https://creativecommons.org/licenses/by/3.0/br/">CC BY 3.0 BR</a>, com pequenas correções de digitação e sem os títulos dos salmos. Siga também o estatuto da sua igreja e o regimento da sua convenção.</p><p data-versao></p></div></footer>
-<script src="manual-dentro.js?v=36" data-v="36" data-d="27/12/2026"></script>
-<script src="agenda-base.js?v=36"></script>
+<script src="manual-dentro.js?v=37" data-v="37" data-d="27/12/2026"></script>
+<script src="agenda-base.js?v=37"></script>
 <script>
 // [nome, grupo, preparo[], passos[[título, texto]]]   "FALA:" = palavras do ministro
 const CERIMONIAS = [
@@ -1976,7 +1976,7 @@ let quadro=null;
 function marcaAba(k){for(const a of $('abas').children){const x=a.hash==='#'+k+(k==='estudos'&&/^#estudos\/livro/.test(location.hash)?'/livros':'');x?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');if(x)$('abas').scrollLeft=a.offsetLeft-60}
  document.title=ABAS.find(a=>a[0]===k)[2]+' | Manual do Ministro FCosta'}
 function ferramenta(k,resto){const a=ABAS.find(x=>x[0]===k),u=a[1]+(resto[0]==='/'?'#'+resto.slice(1):resto);
- document.body.classList.remove('pregando');document.body.classList.add('fer');quadro=document.createElement('iframe');quadro.title=a[2];quadro.allow='microphone; screen-wake-lock; fullscreen; clipboard-write';quadro.src=u;
+ document.body.classList.remove('pregando');document.body.classList.add('fer');quadro=document.createElement('iframe');quadro.title=a[2];quadro.allow='microphone; camera; screen-wake-lock; fullscreen; clipboard-write';quadro.src=u;
  // links entre as ferramentas trocam de aba sem recarregar
  quadro.onload=function(){try{const w=this.contentWindow,b=ABAS.find(x=>w.location.pathname.endsWith('/'+x[1]));if(!b){location.hash='';return}w.document.querySelector('.mm-topo a')?.remove();if(!location.hash.startsWith('#'+b[0]))history.replaceState(null,'','#'+b[0]);marcaAba(b[0])}catch{}};
  $('tela').replaceChildren(quadro);marcaAba(k)}
