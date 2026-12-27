@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8"><script src="manual-dentro.js?v=35" data-v="35" data-d="26/12/2026" data-aba="gerador"></script><script src="senha-esboco.js?v=35"></script>
-<script src="manual-copias.js?v=35"></script>
-<script src="manual-nuvem.js?v=35"></script>
-<script src="manual-chave.js?v=35"></script>
-<script src="curiosidades.js?v=35" defer></script>
+<meta charset="UTF-8"><script src="manual-dentro.js?v=36" data-v="36" data-d="27/12/2026" data-aba="gerador"></script><script src="senha-esboco.js?v=36"></script>
+<script src="manual-copias.js?v=36"></script>
+<script src="manual-nuvem.js?v=36"></script>
+<script src="manual-chave.js?v=36"></script>
+<script src="curiosidades.js?v=36" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gerador de Esboço de Sermão</title>
 <link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -165,7 +165,7 @@
   @media print { #saida.ed .bl-x { display:none; } }
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Figtree:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="ferramentas.css?v=35">
+<link rel="stylesheet" href="ferramentas.css?v=36">
 <style>
 .form{border:0;border-radius:16px;background:#eaf2ff;padding:22px;margin-bottom:24px}
 .form label{font-size:16px;font-weight:600;margin:16px 0 5px}
@@ -1160,7 +1160,7 @@ function bibAcompanharLig(trocas, listaLig) {
   });
 }
 /* ---------- Palavra tônica escolhida NO TEXTO da tradução ---------- */
-const STOP = new Set(('a o as os um uma uns umas de do da dos das em no na nos nas por pelo pela pelos pelas para pra com sem sob sobre entre ate e ou mas que se nao nem como quando entao pois porque ja mais muito tambem ainda eu tu ele ela vos eles elas me te lhe lhes meu minha meus minhas teu tua teus tuas seu sua seus suas nosso nossa vosso vossa este esta estes estas esse essa esses essas isto isso aquele aquela aquilo ser sao foi era eram sera seja sejam estar estao estava estavam tem tinha tinham ter haver ha havia ao aos dele dela deles delas nele nela neles nelas ali aqui la ca so toda todo todos todas cada qual quem onde quanto quanta mesmo mesma outro outra outros outras tao assim ai alguns algumas algum alguma').split(' '));
+const STOP = new Set(('a o as os um uma uns umas de do da dos das em no na nos nas por pelo pela pelos pelas para pra com sem sob sobre entre ate e ou mas que se nao nem como quando entao pois porque ja mais muito tambem ainda eu tu ele ela vos eles elas me te lhe lhes meu minha meus minhas teu tua teus tuas seu sua seus suas nosso nossa vosso vossa este esta estes estas esse essa esses essas isto isso aquele aquela aquilo ser sao foi era eram sera seja sejam estar estao estava estavam tem tinha tinham ter haver ha havia ao aos dele dela deles delas nele nela neles nelas ali aqui la ca so toda todo todos todas cada qual quem onde quanto quanta mesmo mesma outro outra outros outras tao assim ai alguns algumas algum alguma naquele naquela naqueles naquelas daquele daquela daqueles daquelas disse dizendo').split(' '));
 const normPal = p => semAcento(String(p).toLowerCase()).replace(/[^a-z0-9]/g, '');
 /* plano B (sem IA): a palavra mais "cheia" do versículo que ainda não foi usada */
 function tonicaLocal(texto, usadas) {
@@ -1586,9 +1586,10 @@ async function gerarBlocos(tema, texto, passagem, chave, modelo) {
 }
 $('abrirblocos').addEventListener('click', () => { blAbrir(); $('saida').scrollIntoView({ behavior: 'smooth' }); });
 </script>
-<script src="manual-ia.js?v=35"></script>
-<script src="esboco-facil.js?v=35"></script>
-<script src="esboco-celular.js?v=35"></script>
-<script src="esboco-modelos.js?v=35"></script>
+<script src="manual-ia.js?v=36"></script>
+<script src="esboco-facil.js?v=36"></script>
+<script src="esboco-celular.js?v=36"></script>
+<script src="esboco-modelos.js?v=36"></script>
+<script src="esboco-adaptar.js?v=36"></script>
 </div></body>
 </html>
