@@ -69,10 +69,9 @@ const meio=v=>Math.round(v*2)/2,entre=(v,a,b)=>Math.min(b,Math.max(a,v));
 function ajuste(){const r=ritmo();$('rb').innerHTML=[['ent','Puxar o ar'],['sai','Soltar o ar']].map(([k,n])=>`<div class="tempo"><b>${n}</b><span><button class="b s" type="button" data-k="${k}" data-x="-0.5" aria-label="${n}: menos tempo"${r[k]<=MINF?' disabled':''}>−</button><output>${segs(r[k])}</output><button class="b s" type="button" data-k="${k}" data-x="0.5" aria-label="${n}: mais tempo"${r[k]>=MAXF?' disabled':''}>+</button></span></div>`).join('')+`<button class="b s" type="button" data-n="cal">${D.resp?'Medir de novo':'Medir a minha respiração'}</button>`}
 function paraB(m='Pronto?',b='Começar'){clearInterval(bt);bt=0;cal=null;window.MMOcupado=false;$('bt').textContent=m;$('bi').textContent=b;bola(VAZIA,1);
  $('rt').innerHTML=D.resp?'<b>Este é o seu ritmo.</b> Mude quando quiser.':'<b>Você controla o tempo.</b> Mude nos botões, ou deixe o manual medir a sua respiração.';ajuste()}
-// guia n respirações e chama fim
-function sopra({ent,sai},n,fim){clearInterval(bt);const ini=performance.now(),c=ent+sai;let fase='';
- const p=()=>{const t=(performance.now()-ini)/1000;if(t>=c*n){clearInterval(bt);bt=0;return fim()}
-  const x=t%c,puxa=x<ent,f=Math.floor(t/c)+(puxa?'p':'s');if(f!==fase){fase=f;puxa?bola(1,ent):bola(VAZIA,sai)}
+// guia até ele tocar em Parar; não para sozinha nem deixa a nuvem recarregar a página no meio
+function sopra({ent,sai}){window.MMOcupado=true;clearInterval(bt);const ini=performance.now(),c=ent+sai;let fase='';
+ const p=()=>{const t=(performance.now()-ini)/1000;const x=t%c,puxa=x<ent,f=Math.floor(t/c)+(puxa?'p':'s');if(f!==fase){fase=f;puxa?bola(1,ent):bola(VAZIA,sai)}
   $('bt').innerHTML=(puxa?'Puxe o ar':'Solte devagar')+`<small>${Math.ceil((puxa?ent:c)-x)}</small>`};bt=setInterval(p,100);p()}
 
 /* Medição: cada toque troca de puxar para soltar. Dura quanto ele quiser; a conta sobe até o toque e ele guarda quando achar bom. */
@@ -89,7 +88,7 @@ function toque(){const t=performance.now(),q=cal;if(q.length&&t-q.at(-1)<400)ret
 const ACAO={cal:mede,sai:()=>paraB(),guarda:()=>{D.resp=medido();salva();paraB();$('rt').innerHTML='<b>Pronto! O seu ritmo está guardado.</b> Toque em "Começar" para usar.'}};
 $('rb').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.n)return ACAO[b.dataset.n]();
  const {k,x}=b.dataset,r=ritmo();D.resp={ent:r.ent,sai:r.sai,[k]:entre(r[k]+ +x,MINF,MAXF)};salva();paraB();$('rb').querySelector(`[data-k="${k}"][data-x="${x}"]`).focus()};
-$('bi').onclick=()=>{if(cal)return toque();if(bt)return paraB();const r=ritmo();$('bi').textContent='Parar';$('rb').innerHTML='';sopra(r,Math.max(3,Math.round(50/(r.ent+r.sai))),()=>paraB('Muito bem','Mais uma vez'))};
+$('bi').onclick=()=>{if(cal)return toque();if(bt)return paraB('Muito bem','Mais uma vez');const r=ritmo();$('bi').textContent='Parar';$('rb').innerHTML='';$('rt').innerHTML='Siga a esfera. Ela só para quando você tocar em <b>Parar</b>.';sopra(r)};
 paraB();
 
 /* ---------- Voz ---------- */
