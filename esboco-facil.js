@@ -1,5 +1,5 @@
 /* Tipo "Fácil" do gerador: uma frase, 3 pontos na ordem do texto que começam do mesmo jeito,
-   explicar, mostrar e viver, primeira e última frase. Abre no editor em blocos, em uma folha A4, e na tela do celular.
+   explicar, mostrar e viver, primeira e última frase. Abre no editor em blocos, em uma página de 15 x 23 cm, e na tela do celular.
    Usa as funções do gerador-esboco.html (bibVersos, fatosDoLivro, blAbrir...) e do manual-ia.js. */
 (() => {
   const sel = $('tipo'), op = document.createElement('option');
