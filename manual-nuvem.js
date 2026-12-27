@@ -219,7 +219,7 @@
   function recarregarSePuder() {
     var a = document.activeElement;
     var digitando = a && /INPUT|TEXTAREA|SELECT/.test(a.tagName) || (a && a.isContentEditable);
-    if (digitando || document.querySelector('dialog[open],#cel')) {
+    if (digitando || window.MMOcupado || document.querySelector('dialog[open],#cel,#ad-cam')) { // MMOcupado: esperando foto, arquivo ou IA
       status('🔄 Dados novos chegaram — toque aqui para ver', true);
       return;
     }
