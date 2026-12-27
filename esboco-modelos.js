@@ -87,10 +87,11 @@
     try { localStorage.setItem(K, JSON.stringify(l)); return true; } catch (e) { alert('Este aparelho está sem espaço para guardar o esboço atual. Nada foi trocado.'); return false; }
   }
   function poe(e, l) {
-    const folha = !!e.itens; if (!guardaAtual(l, folha)) return;
+    const folha = !!e.itens; if (!guardaAtual(l, folha)) return false;
     e = JSON.parse(JSON.stringify(e));
     if (folha) { ED = e; edSalvar(); abrirEditor(ED); } else blTrocar(e);
     lista(); $('saida').scrollIntoView({ behavior: 'smooth' });
+    return true;
   }
 
   /* ---------- A caixa na tela ---------- */
@@ -127,4 +128,5 @@ html body #modelos .gd button{margin:0!important;width:100%;display:block;text-a
   const rapido = document.getElementById('rapido');
   if (rapido) rapido.after(cx); else document.querySelector('.folha').prepend(cx);
   lista();
+  window.MMModelos = { TIPO, DICA, estrelas, poe, lerLista, caixa: cx }; // usado pelo esboco-adaptar.js
 })();
