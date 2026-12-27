@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8"><script src="manual-dentro.js?v=38" data-v="38" data-d="27/12/2026" data-aba="gerador"></script><script src="senha-esboco.js?v=38"></script>
-<script src="manual-copias.js?v=38"></script>
-<script src="manual-nuvem.js?v=38"></script>
-<script src="manual-chave.js?v=38"></script>
-<script src="curiosidades.js?v=38" defer></script>
+<meta charset="UTF-8"><script src="manual-dentro.js?v=39" data-v="39" data-d="27/12/2026" data-aba="gerador"></script><script src="senha-esboco.js?v=39"></script>
+<script src="manual-copias.js?v=39"></script>
+<script src="manual-nuvem.js?v=39"></script>
+<script src="manual-chave.js?v=39"></script>
+<script src="curiosidades.js?v=39" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gerador de Esboço de Sermão</title>
 <link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-  @page { size: A4; margin: 10mm; }
+  @page { size: 150mm 230mm; margin: 8mm; }
   * { box-sizing: border-box; }
   body { background:#fff; color:#111; font-family: Arial, Helvetica, sans-serif; margin:0; padding:16px; line-height:1.3; }
   .folha { max-width: 780px; margin: 0 auto; }
@@ -94,7 +94,7 @@
   .ed-barra button.ed-prin { background:#111; color:#fff; font-weight:bold; }
   .ed-barra button:active { background:#ccc; color:#111; }
   .ed-dica { text-align:center; font-size:12px; color:#444; margin-bottom:10px; }
-  .ed-folha { border:1px solid #999; background:#fff; max-width:14cm; margin:0 auto 24px; padding:20px 18px 26px;
+  .ed-folha { border:1px solid #999; background:#fff; max-width:15cm; margin:0 auto 24px; padding:20px 18px 26px;
     font-family: Verdana, "DejaVu Sans", Arial, sans-serif; font-size: var(--edfss, 16px); line-height:1.3; color:#000; }
   .ed-titulo { font-size:1.4em; font-weight:bold; text-align:center; }
   .ed-ref { text-align:center; font-size:.85em; margin:4px 0 6px; }
@@ -165,7 +165,7 @@
   @media print { #saida.ed .bl-x { display:none; } }
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Figtree:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="ferramentas.css?v=38">
+<link rel="stylesheet" href="ferramentas.css?v=39">
 <style>
 .form{border:0;border-radius:16px;background:#eaf2ff;padding:22px;margin-bottom:24px}
 .form label{font-size:16px;font-weight:600;margin:16px 0 5px}
@@ -177,6 +177,10 @@ button.sec{border:2px solid var(--line);border-radius:12px;color:#0f4fc4;font-we
 #saida{font-family:Arial,Helvetica,sans-serif;line-height:1.3;color:#111}
 .folha{max-width:none}
 @media print{.mm-corpo .folha{max-width:none}}
+/* enquanto mede e imprime: sem moldura nem espaço sobrando, para a letra sair maior */
+#saida.cabe{padding:0;margin:0;background:none;box-shadow:none}
+#saida.cabe .top{padding:3px 0}#saida.cabe .bloco{margin-bottom:5px}#saida.cabe .grupo{margin-top:3px;padding-top:3px}#saida.cabe .linha1{line-height:1.2}
+@media print{#saida{padding:0;margin:0;background:none;box-shadow:none}}
 @media print{.mm-topo{display:none!important}.mm-corpo{margin:0!important;padding:0!important;max-width:none!important}}
 </style>
 
@@ -200,7 +204,7 @@ button.sec{border:2px solid var(--line);border-radius:12px;color:#0f4fc4;font-we
       <option value="textual">Textual — só as ideias principais do texto</option>
       <option value="limpo">Limpo e objetivo — 2 subtópicos por ponto</option>
       <option value="tonicas">Palavras tônicas — uma palavra por versículo</option>
-      <option value="folha">Palavras tônicas em 1 folha — verbo + palavra forte (A4)</option>
+      <option value="folha">Palavras tônicas em 1 folha — verbo + palavra forte</option>
     </select>
     <label for="tempo">Tempo de pregação (usado no Talking Points)</label>
     <input id="tempo" type="text" value="30 minutos">
@@ -225,7 +229,7 @@ button.sec{border:2px solid var(--line);border-radius:12px;color:#0f4fc4;font-we
     <label style="font-weight:normal"><input id="vers" type="checkbox" style="width:auto"> Mostrar o versículo (na tradução escolhida) com a palavra tônica destacada</label>
     <label style="font-weight:normal"><input id="detalhes" type="checkbox" style="width:auto"> Mostrar detalhes (passos práticos, ligações, oração)</label>
     <div id="msg" class="msg" role="status"></div>
-    <div class="peq">Sem tema, a IA cria um. Sempre confira os versículos de apoio na sua Bíblia antes de pregar. Ao imprimir, o esboço sai em uma folha de A4 (escolha tamanho real, sem ajustar à página). Chave grátis em <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>.</div>
+    <div class="peq">Sem tema, a IA cria um. Sempre confira os versículos de apoio na sua Bíblia antes de pregar. Ao imprimir, o esboço sai em uma página só, de 15 x 23 cm (escolha tamanho real, 100%). Chave grátis em <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>.</div>
   </div>
 
   <div id="saida"></div>
@@ -293,7 +297,7 @@ const EXEMPLO = {
 };
 
 /* ---------- Instruções para a IA ---------- */
-const INSTRUCAO = `Você prepara esboços de pregação para um pastor evangélico pentecostal brasileiro, que precisa de esboços SIMPLES e REDUZIDOS. Escreva em português do Brasil, direto, com palavras simples. Frases curtas, sem parágrafos: o pastor passa os olhos e prega. Na dúvida entre dizer mais ou dizer menos, diga menos. Meta: o esboço inteiro com cerca de 500 a 700 palavras.
+const INSTRUCAO = `Você prepara esboços de pregação para um pastor evangélico pentecostal brasileiro, que precisa de esboços SIMPLES e REDUZIDOS. Escreva em português do Brasil, direto, com palavras simples. Frases curtas, sem parágrafos: o pastor passa os olhos e prega. Na dúvida entre dizer mais ou dizer menos, diga menos. Meta: o esboço inteiro com cerca de 350 a 450 palavras.
 
 PRINCÍPIOS OBRIGATÓRIOS
 
@@ -373,7 +377,7 @@ if (!guardado || guardado === 'gemini-2.5-flash') guardado = MODELOS[0];
 $('chave').value = MMChave.ler();
 $('modelo').value = guardado;
 
-const CURTO = 'FRASES RESUMIDAS (obrigatório): cada frase com no máximo 12 palavras, um campo = uma frase, sem repetir ideias. O esboço inteiro precisa caber em UMA folha A4; em passagens longas, resuma ainda mais.';
+const CURTO = 'FRASES RESUMIDAS (obrigatório): cada frase com no máximo 12 palavras, um campo = uma frase, sem repetir ideias. O esboço inteiro precisa caber em UMA página pequena, de 15 x 23 cm, com letra boa de ler; em passagens longas, resuma ainda mais.';
 const TIPOS = {
   talking: { nome: 'Talking Points' },
   mentais: { nome: 'Palavras mentais' },
@@ -407,27 +411,41 @@ $('vers').checked = localStorage.getItem('esboco_vers') !== '0';
 $('vers').addEventListener('change', aplicarVers);
 aplicarVers();
 
-/* Folha para a Bíblia: 14 cm x 22 cm (área útil 13 x 21 cm). Ao imprimir, ajusta o tamanho para caber em UMA folha. */
+/* Todo esboço sai em UMA página de 15 x 23 cm (margem de 8 mm): a letra diminui, se precisar, para caber */
+const PAG = { l: 134, a: 208 }; /* área escrita, em mm, com uma folga embaixo */
+let letraPt = 0; /* tamanho da letra na última impressão */
+function pxPorMm() {
+  const ref = document.createElement('div');
+  ref.style.cssText = 'position:absolute;visibility:hidden;height:0;width:100mm';
+  document.body.appendChild(ref);
+  const p = ref.getBoundingClientRect().width / 100; ref.remove();
+  return p;
+}
 function caberNaFolha() {
   if (modoEditor) { caberEditor(); return; }
   const sd = $('saida');
   if (!sd || sd.style.display === 'none') return;
-  const ref = document.createElement('div');
-  ref.style.cssText = 'position:absolute;visibility:hidden;height:0;width:100mm';
-  document.body.appendChild(ref);
-  const pxmm = ref.getBoundingClientRect().width / 100;
-  ref.remove();
-  const L = 190, A = 260;
+  sd.classList.add('cabe');
+  const max = PAG.a * pxPorMm();
   let z = 1.4;
   for (; z >= 0.15; z -= 0.02) {
     sd.style.zoom = z;
-    sd.style.width = (L / z) + 'mm';
-    if (sd.getBoundingClientRect().height <= A * pxmm) break;
+    sd.style.width = (PAG.l / z) + 'mm';
+    if (sd.getBoundingClientRect().height <= max) break;
   }
+  letraPt = 13 * z * 0.75;
 }
-function soltarFolha() { if (modoEditor) { soltarEditor(); return; } const sd = $('saida'); if (sd) { sd.style.zoom = ''; sd.style.width = ''; } }
+function avisarLetra() {
+  const m = $('msg');
+  if (m.dataset.letra) { delete m.dataset.letra; m.className = 'msg'; m.textContent = ''; }
+  if (!letraPt || letraPt >= 7.5) return;
+  m.className = 'msg erro'; m.dataset.letra = '1';
+  m.textContent = 'O esboço está comprido, e a letra saiu pequena para caber na página de 15 x 23 cm. Para ela crescer, ' +
+    (modoEditor ? 'apague ou encurte alguma parte.' : 'desmarque "Mostrar detalhes" ou escolha um texto bíblico mais curto.');
+}
+function soltarFolha() { if (modoEditor) { soltarEditor(); return; } const sd = $('saida'); if (sd) { sd.classList.remove('cabe'); sd.style.zoom = ''; sd.style.width = ''; } }
 window.addEventListener('beforeprint', caberNaFolha);
-window.addEventListener('afterprint', soltarFolha);
+window.addEventListener('afterprint', () => { soltarFolha(); avisarLetra(); });
 
 function el(tag, cls, txt) {
   const e = document.createElement(tag);
@@ -625,7 +643,7 @@ function render(d, rotulo, modo) {
   $('rodape').style.display = 'block';
 }
 
-/* ---------- Editor manual: escrever e editar à mão (1 folha, A4) ---------- */
+/* ---------- Editor manual: escrever e editar à mão (1 página, 15 x 23 cm) ---------- */
 let modoEditor = false, ED = null, edVerMostrar = false;
 const ED_CHAVE = 'esboco_editor_v1';
 const ED_EXEMPLO = {
@@ -663,7 +681,7 @@ function edCarregar() {
 function paginaAjustar(on) {
   let st = $('pgstyle');
   if (!st) { st = document.createElement('style'); st.id = 'pgstyle'; document.head.appendChild(st); }
-  st.textContent = on ? '@page { size: A4; margin: 10mm; }' : '';
+  st.textContent = on ? '@page { size: 150mm 230mm; margin: 8mm; }' : '';
 }
 function sairEditor() {
   modoEditor = false;
@@ -749,7 +767,7 @@ function abrirEditor(estado) {
   add(tr, 'div', 'ed-status').id = 'edstatus';
   const inp = add(s, 'input'); inp.type = 'file'; inp.id = 'edabrir'; inp.accept = '.json,application/json'; inp.style.display = 'none';
   inp.addEventListener('change', edAbrirArquivo);
-  add(s, 'div', 'ed-dica', 'Toque em qualquer texto da folha para escrever. Tudo é salvo sozinho neste aparelho. Ao imprimir, o papel é A4: escolha tamanho real (100%), sem ajustar à página.');
+  add(s, 'div', 'ed-dica', 'Toque em qualquer texto da folha para escrever. Tudo é salvo sozinho neste aparelho. Ao imprimir, sai em uma página só, de 15 x 23 cm: escolha tamanho real (100%).');
 
   const f = add(s, 'div', 'ed-folha'); f.id = 'edfolha';
   [['ed-titulo', 'Título do sermão', 'titulo', 'div'], ['ed-ref', 'Texto bíblico', 'ref', 'div'], ['ed-tema', 'Tema / ideia central', 'tema', 'div']].forEach(c => {
@@ -920,26 +938,24 @@ function edAbrirArquivo(e) {
   };
   r.readAsText(f); e.target.value = '';
 }
-/* Impressão: reduz a letra, se precisar, para caber em UMA folha de A4 */
+/* Impressão: reduz a letra, se precisar, para caber em UMA página de 15 x 23 cm */
 function caberEditor() {
   const f = $('edfolha'), s = $('saida'); if (!f) return;
-  s.classList.add('imp');
-  const ref = document.createElement('div');
-  ref.style.cssText = 'position:absolute;visibility:hidden;height:0;width:100mm';
-  document.body.appendChild(ref);
-  const pxmm = ref.getBoundingClientRect().width / 100; ref.remove();
-  f.style.width = '190mm';
+  s.classList.add('imp', 'cabe');
+  const max = PAG.a * pxPorMm();
   let fs = Number(f.dataset.fs) || ED.fs || 10;
+  f.style.width = PAG.l + 'mm';
   for (; fs >= 6; fs -= 0.25) {
     f.style.fontSize = fs + 'pt';
-    if (f.getBoundingClientRect().height <= 270 * pxmm) break;
+    if (f.getBoundingClientRect().height <= max) break;
   }
+  letraPt = Math.max(fs, 6);
   const alt = f.getBoundingClientRect().height;
-  if (alt > 270 * pxmm) s.style.zoom = 255 * pxmm / alt;
+  if (alt > max) { s.style.zoom = 0.97 * max / alt; letraPt *= max / alt; }
 }
 function soltarEditor() {
   const f = $('edfolha'), s = $('saida');
-  s.classList.remove('imp'); s.style.zoom = '';
+  s.classList.remove('imp', 'cabe'); s.style.zoom = '';
   if (f) { f.style.width = ''; f.style.fontSize = ''; }
 }
 
@@ -1501,7 +1517,7 @@ function blAbrir() {
     arq.text().then(t => { const o = JSON.parse(t); if (!blValido(o)) throw 0; o.fs = Number(o.fs) || 10; blTrocar(o); })
       .catch(() => alert('Este arquivo não é um esboço em blocos.'));
   };
-  add(s, 'div', 'ed-dica', 'Toque em qualquer texto para editar. Tudo é salvo sozinho neste aparelho. Imprima em tamanho real (A4).');
+  add(s, 'div', 'ed-dica', 'Toque em qualquer texto para editar. Tudo é salvo sozinho neste aparelho. Ao imprimir, sai em uma página só, de 15 x 23 cm: escolha tamanho real (100%).');
   const f = add(s, 'div', 'ed-folha'); f.id = 'edfolha'; f.dataset.fs = BL.fs; if (BL.mentais) f.classList.add('mentais'); if (BL.tp) f.classList.add('tp');
   f.style.setProperty('font-size', (BL.fs * 1.6) + 'px');
   f.appendChild(blCampo(BL, 'titulo', 'Tema', 'ed-titulo', 'div'));
@@ -1548,13 +1564,13 @@ async function gerarBlocos(tema, texto, passagem, chave, modelo) {
       '\nTradução: ' + nomeTrad(sigla) + (fonte ? '\nVersículos (use como única fonte do texto principal):\n' + fonte : '') + fatosDoLivro(texto);
     const mentais = $('tipo').value === 'mentais';
     const instrMentais = 'Você prepara um mapa de memória para o pastor lembrar o sermão enquanto prega, fiel ao texto bíblico, em português do Brasil. Responda só com JSON: {"titulo":"","referencia":"","blocos":[{"titulo":"Gancho","versiculos":"","palavras":["",""]}]}. ' +
-      '' + ABERTURA + 'As palavras do bloco Gancho lembram essas três coisas, nessa ordem, e depois a ideia do sermão. Blocos em ordem: Gancho, 3 a 5 pontos do texto, Fechamento. Em cada bloco, 3 a 6 palavras concretas e fáceis de visualizar (uma palavra cada, no máximo duas), na ordem em que serão faladas: ideia, ilustração, aplicação. Sem frases. Tudo cabe em uma folha A4.';
+      '' + ABERTURA + 'As palavras do bloco Gancho lembram essas três coisas, nessa ordem, e depois a ideia do sermão. Blocos em ordem: Gancho, 3 a 5 pontos do texto, Fechamento. Em cada bloco, 3 a 6 palavras concretas e fáceis de visualizar (uma palavra cada, no máximo duas), na ordem em que serão faladas: ideia, ilustração, aplicação. Sem frases. Tudo cabe em uma página pequena, de 15 x 23 cm.';
     const talking = $('tipo').value === 'talking';
     const instrTalking = 'Atue como um especialista em homilética e oratória de púlpito. Crie um esboço bíblico em fichas de discurso (laudas executivas), para ler rápido sem perder o contato visual. Português do Brasil, fiel ao texto. ' +
       'Responda só com JSON: {"titulo":"","referencia":"","fichas":[{"titulo":"","linhas":[""]}]}. Exatamente 6 fichas: Introdução/Gancho, Contexto Bíblico, Ponto 1, Ponto 2, Ponto 3, Apelo/Conclusão. ' +
       ABERTURA + 'Elas são os três primeiros tópicos da ficha Introdução/Gancho, começando com "Quebra-gelo:", "Curiosidade:" e "Ilustração:". ' +
       'Cada ficha: 3 a 4 tópicos curtos (ou 1 parágrafo de impacto), no máximo 45 palavras. Cada ponto inclui uma aplicação prática. Frases curtas, diretas, na ordem direta. Só deixas, nunca o texto da pregação por extenso. ' +
-      'Palavras-chave em CAIXA ALTA entre ** **. Marcações de oratória entre colchetes, como [PAUSA], [OLHAR PARA A IGREJA], [LER O VERSÍCULO], [ÊNFASE]. Ajuste o ritmo ao tempo de ' + ($('tempo').value.trim() || '30 minutos') + '. O conjunto precisa caber em uma folha A4.';
+      'Palavras-chave em CAIXA ALTA entre ** **. Marcações de oratória entre colchetes, como [PAUSA], [OLHAR PARA A IGREJA], [LER O VERSÍCULO], [ÊNFASE]. Ajuste o ritmo ao tempo de ' + ($('tempo').value.trim() || '30 minutos') + '. O conjunto precisa caber em uma página pequena, de 15 x 23 cm.';
     const j = await chamar(chave, { systemInstruction: { parts: [{ text: talking ? instrTalking : mentais ? instrMentais : instrucao + ' ' + CURTO }] }, contents: [{ role: 'user', parts: [{ text: pedido }] }],
       generationConfig: { temperature: 0.7, responseMimeType: 'application/json', maxOutputTokens: 16384 } }, modelo);
     const d = lerJSON(textoDaResposta(j));
@@ -1586,10 +1602,10 @@ async function gerarBlocos(tema, texto, passagem, chave, modelo) {
 }
 $('abrirblocos').addEventListener('click', () => { blAbrir(); $('saida').scrollIntoView({ behavior: 'smooth' }); });
 </script>
-<script src="manual-ia.js?v=38"></script>
-<script src="esboco-facil.js?v=38"></script>
-<script src="esboco-celular.js?v=38"></script>
-<script src="esboco-modelos.js?v=38"></script>
-<script src="esboco-adaptar.js?v=38"></script>
+<script src="manual-ia.js?v=39"></script>
+<script src="esboco-facil.js?v=39"></script>
+<script src="esboco-celular.js?v=39"></script>
+<script src="esboco-modelos.js?v=39"></script>
+<script src="esboco-adaptar.js?v=39"></script>
 </div></body>
 </html>
