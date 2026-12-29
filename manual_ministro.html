@@ -187,7 +187,7 @@ html body :is(.mini.tira,.acoes button:first-child,.olha,.bt.sim){color:#0a101c;
 :is(.ferr,.nov,.grupo,.ordem) h2::before{content:"";flex:none;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff,color-mix(in srgb,var(--c,#ffab1f) 50%,#fff) 30%,var(--c,#ffab1f) 75%);box-shadow:0 0 0 2px #000,0 0 0 3px #6a7178,0 0 10px 3px color-mix(in srgb,var(--c,#ffab1f) 70%,transparent)}
 .ferr{padding:26px 26px 32px;margin-top:34px}.ferr h2{margin-bottom:22px}
 .ferr div{gap:22px}.ferr a{padding:20px 18px 18px;color:#0a101c;font-size:1.02rem;font-weight:600!important}
-@media(min-width:901px){.ferr a:nth-child(9):last-child{grid-column:span 2}}.ferr a:nth-child(9){--c:#1fbf5f}.ferr a:nth-child(10){--c:#e8604c}.ferr a:nth-child(11){--c:#9a6bf0}@media(min-width:901px){.ferr a:nth-child(11):last-child{grid-column:1/-1}}@media(min-width:501px) and (max-width:900px){.ferr a:nth-child(10):last-child{grid-column:span 2}}
+@media(min-width:901px){.ferr a:nth-child(9):last-child{grid-column:span 2}}.ferr a:nth-child(9){--c:#1fbf5f}.ferr a:nth-child(10){--c:#e8604c}.ferr a:nth-child(11){--c:#9a6bf0}.ferr a:nth-child(12){--c:#d06ad8}@media(min-width:501px){.ferr a:nth-child(12):last-child{grid-column:span 2}}@media(min-width:901px){.ferr a:nth-child(11):last-child{grid-column:1/-1}}@media(min-width:501px) and (max-width:900px){.ferr a:nth-child(10):last-child{grid-column:span 2}}
 .ferr b{color:#0a101c;font-size:1.32rem}.ferr a:first-child{--c:#f2762e;grid-column:1/-1}.ferr a:nth-child(2){--c:#2f74ee}.ferr a:nth-child(3){--c:#1fbf5f}.ferr a:nth-child(4){--c:#f5b52a}.ferr a:nth-child(5){--c:#8b63f0}.ferr a:nth-child(7){--c:#27a9dc}
 .mm-hoje{display:grid;gap:8px;margin-top:30px;padding:22px 26px;border-radius:3px;color:#14213d;text-decoration:none;background:var(--papel);box-shadow:var(--resma)}.mm-hoje b{font-size:1.3rem;color:#0a2f7a}.mm-hoje i{font-style:normal;font-weight:700;color:#0f4fc4}.mm-hoje i::first-letter{text-transform:uppercase}.mm-hoje+*{margin-top:0}
 /* chaves de seleção com luz */
@@ -271,8 +271,8 @@ html body>header #procura{flex:none;width:auto;min-width:0;padding:0 14px}@media
 <header><div class="w"><a href="#">Manual do Ministro FCosta</a><button id="procura">Buscar</button><button id="menos" aria-label="Diminuir a letra">A−</button><button id="mais" aria-label="Aumentar a letra">A+</button></div><nav id="abas" aria-label="Ferramentas do pastor"></nav></header>
 <main id="tela"></main>
 <footer><div class="w"><p>Textos bíblicos: Bíblia Livre, <a href="https://creativecommons.org/licenses/by/3.0/br/">CC BY 3.0 BR</a>, com pequenas correções de digitação e sem os títulos dos salmos. Siga também o estatuto da sua igreja e o regimento da sua convenção.</p><p data-versao></p></div></footer>
-<script src="manual-dentro.js?v=42" data-v="42" data-d="27/12/2026"></script>
-<script src="agenda-base.js?v=42"></script>
+<script src="manual-dentro.js?v=43" data-v="43" data-d="29/12/2026"></script>
+<script src="agenda-base.js?v=43"></script>
 <script>
 // [nome, grupo, preparo[], passos[[título, texto]]]   "FALA:" = palavras do ministro
 const CERIMONIAS = [
@@ -1682,9 +1682,13 @@ const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const mem={get(k){try{return localStorage.getItem('mm-'+k)}catch{return null}},set(k,v){try{localStorage.setItem('mm-'+k,v)}catch{}}};
 const GRUPOS=[['Ordenanças','O que Jesus mandou fazer.'],['Família','Do noivado às bodas.'],['Consolo','Doença, luto e visitas.'],['Igreja','Vida dos membros.'],['Ministério','Obreiros e líderes.'],['Templo','Obra e casa de oração.'],['Cultos','Roteiros para cada reunião.'],['Datas especiais','O calendário da igreja.'],['Documentos','Cartas com a logo e a assinatura, em PDF.'],['Textos bíblicos','Versículos já separados.'],['Doutrina','A base da nossa fé.']];
 const FERR=[['agenda.html','Agenda e anotações','Calendário, lembretes e notas.'],['pedidos-oracao.html','Pedidos de oração','Anote, ore e registre as respostas.'],['visitas-pastorais.html','Visitas e aconselhamento','Quem visitar e quando.'],['gerador-esboco.html','Gerador de esboço','Do texto bíblico ao esboço.'],['biblia-explicada.html','Bíblia explicada','Livros, capítulos e versículos.'],['resumo-biblia.html','Resumo da Bíblia','A história, a ordem dos fatos, os reis e os profetas.'],['estudos.html','Estudos bíblicos','100 personagens e 100 perguntas difíceis da Bíblia.'],['estudos.html#livros','Atlas da Bíblia','O mapa das ideias de cada um dos 66 livros.'],['plano-leitura.html','Plano de leitura','A Bíblia toda em 365 dias, na ordem dos fatos.'],['curiosidades.html','Perguntas e curiosidades','Converse sobre a Bíblia e conheça os 66 livros.'],['conselhos.html','Ajuda e conselhos para o pregador','Memória, oratória, postura e calma no púlpito.']];
+// abre o cofre do Obsidian no computador do pastor; no celular não há cofre, por isso o botão não aparece
+const OBS='obsidian://open?vault=Obsidian%20Vault&file=Manual%20do%20Ministro',CELULAR=/Android|iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+if(!CELULAR)FERR.push([OBS,'Obsidian','Abre a cópia do manual que está neste computador.']);
 // cada ferramenta abre como aba, dentro desta página
 // Novidades: [data, título, frase, aonde leva, páginas novas do manual]. Pôr a mais nova em cima; o selo "Novo" some sozinho 30 dias depois
 const NOVIDADES=[
+['2026-12-29','Obsidian','Um botão para abrir a cópia do manual no seu computador.',OBS],
 ['2026-12-27','Respiração no seu ritmo','Você controla o tempo de puxar e de soltar o ar.','conselhos.html#ritmo'],
 ['2026-12-27','Esboços em 15 x 23 cm','Todo esboço agora sai em uma página só, de 15 x 23 cm.','gerador-esboco.html'],
 ['2026-12-27','Adaptar meu esboço','Cole o texto, ou mande foto ou arquivo, e passe para qualquer tipo.','gerador-esboco.html#adaptar'],
@@ -1696,7 +1700,7 @@ const NOVIDADES=[
 ['2026-12-25','Modelos de esboço','Modelos prontos e em branco no gerador, e a lista dos esboços guardados.','gerador-esboco.html'],
 ['2026-12-25','Textos bíblicos por tema','31 temas: dízimos, ofertas, amor, consolo, fé e outros.','@Textos bíblicos',[83,113]],
 ['2026-12-25','Agenda e anotações','Calendário, lembretes e notas.','agenda.html'],
-['2026-12-25','Aulas para o batismo','Preparação dos candidatos.','#33',[33,33]]].filter(n=>Date.now()-new Date(n[0]+'T00:00')<30*864e5);
+['2026-12-25','Aulas para o batismo','Preparação dos candidatos.','#33',[33,33]]].filter(n=>!(CELULAR&&n[3]===OBS)&&Date.now()-new Date(n[0]+'T00:00')<30*864e5);
 const SELO=' <span class="selo">Novo</span>',selo=x=>NOVIDADES.some(n=>typeof x==='string'?n[3]===x:n[4]&&x>=n[4][0]&&x<=n[4][1])?SELO:'';
 const ABAS=[['agenda','agenda.html','Agenda'],['gerador','gerador-esboco.html','Esboço'],['conselhos','conselhos.html','Conselhos'],['biblia','biblia-explicada.html','Bíblia explicada'],['resumo','resumo-biblia.html','Resumo da Bíblia'],['estudos','estudos.html','Estudos'],['plano','plano-leitura.html','Plano de leitura'],['curiosidades','curiosidades.html','Perguntas'],['oracao','pedidos-oracao.html','Oração'],['visitas','visitas-pastorais.html','Visitas']];
 // arquivo baixado e aberto sozinho: as ferramentas abrem no site
@@ -1719,7 +1723,7 @@ async function copiar(t,bt){const o=bt.textContent;let ok=true;try{await navigat
 const versao=(v=>v?'Versão '+v.v+', de '+v.d:'')(document.querySelector('script[data-v]')?.dataset);
 // início
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1; // no iPhone a impressão de aba embutida falha
-const link=f=>{const [p,h]=f.split('#');return BASE||IOS?BASE+f:'#'+ABAS.find(a=>a[1]===p)[0]+(h?'/'+h:'')};
+const link=f=>{if(f===OBS)return f;const [p,h]=f.split('#');return BASE||IOS?BASE+f:'#'+ABAS.find(a=>a[1]===p)[0]+(h?'/'+h:'')};
 let grupo='',termo='';
 function listar(){$('lista').innerHTML=GRUPOS.map(([g,d])=>{if(grupo&&g!==grupo)return'';
   const l=CERIMONIAS.map((c,i)=>c[1]===g?'<a href="#'+(i+1)+'">'+esc(c[0])+selo(i+1)+'</a>':'').join('');
@@ -1728,7 +1732,7 @@ function listar(){$('lista').innerHTML=GRUPOS.map(([g,d])=>{if(grupo&&g!==grupo)
 // busca da capa: ferramentas, estudos, atlas, curiosidades e todas as páginas do manual. Os estudos só são carregados quando a pessoa vai buscar
 const ATALHOS=[['estudos.html#personagens','100 personagens da Bíblia','Quem foi, o que fez e o que aprendemos.','homens mulheres profetas reis apóstolos'],['estudos.html#perguntas','100 perguntas difíceis','Resposta curta e a passagem para conferir.','dúvidas'],['resumo-biblia.html#fatos','Ordem dos fatos','Da criação ao Apocalipse, do mais antigo ao mais novo.','linha do tempo cronologia história'],['resumo-biblia.html#reis','Reis e profetas','Israel e Judá lado a lado.','reino'],
 ['conselhos.html#hoje','Vou pregar hoje','Calma, lista e caminho da mensagem.','nervosismo branco surpresa'],['conselhos.html#ritmo','Respiração no seu ritmo','Você controla o tempo de puxar e de soltar.','respirar calma nervosismo ansiedade calibrar'],['conselhos.html#montar','Montar um sermão fácil','O caminho em 7 passos.','esboço pregação mensagem'],['conselhos.html#atencao','Prender a atenção','Começo, exemplos e objetos.','ilustração interesse povo'],['conselhos.html#voz','Voz e fala','Exercícios e conselhos de oratória.','falar dicção'],['conselhos.html#postura','Postura no púlpito','Mãos, olhar e corpo.','gestos'],['conselhos.html#calma','Controlar o nervosismo','Técnicas para treinar em casa.','ansiedade medo respiração'],['conselhos.html#memoria','Treinar a memória','O sermão dentro de casa e versículos.','decorar memorização lembrar'],['conselhos.html#ensaio','Ensaiar com o relógio','Tempo, gravação e repetição.','treinar minutos'],['conselhos.html#semana','Plano da semana','O que fazer em cada dia até o culto.','preparo']];
-const MAISPAL={'agenda.html':'lembrete aviso anotação compromisso data','pedidos-oracao.html':'orar intercessão','visitas-pastorais.html':'visita hospital aconselhar família','gerador-esboco.html':'sermão pregação mensagem modelos esboços guardados imprimir adaptar colar meu esboço','biblia-explicada.html':'explicação ler versículo','resumo-biblia.html':'história linha do tempo','estudos.html':'personagem pergunta','estudos.html#livros':'mapas livro','plano-leitura.html':'ler ano diário','curiosidades.html':'autores datas conversa inteligência','conselhos.html':'nervosismo ansiedade sermão'};
+const MAISPAL={[OBS]:'obsidia obsidiam cofre notas computador sem internet','agenda.html':'lembrete aviso anotação compromisso data','pedidos-oracao.html':'orar intercessão','visitas-pastorais.html':'visita hospital aconselhar família','gerador-esboco.html':'sermão pregação mensagem modelos esboços guardados imprimir adaptar colar meu esboço','biblia-explicada.html':'explicação ler versículo','resumo-biblia.html':'história linha do tempo','estudos.html':'personagem pergunta','estudos.html#livros':'mapas livro','plano-leitura.html':'ler ano diário','curiosidades.html':'autores datas conversa inteligência','conselhos.html':'nervosismo ansiedade sermão'};
 const VAZIAS=new Set('a o as os e de da do das dos um uma em no na nos nas para pra por com que quem qual quais como onde quando foi foram era eram ser sobre se ao aos meu minha quero preciso'.split(' '));
 let INDICE=null,EXTRA=null,cresce=new Set();
 const junta=x=>typeof x==='string'?x:Array.isArray(x)?x.map(junta).join(' '):x&&typeof x==='object'?junta(Object.values(x)):'';
