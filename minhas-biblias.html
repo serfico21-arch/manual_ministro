@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><script src="manual-dentro.js?v=44" data-v="44" data-d="30/12/2026" data-aba="minhas"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script src="manual-copias.js?v=44"></script><script src="manual-nuvem.js?v=44"></script>
+<title>Minhas Bíblias de estudo</title>
+<meta name="theme-color" content="#c9ced2"><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Figtree:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="ferramentas.css?v=44">
+<style>
+.b{border:0;border-radius:12px;min-height:48px;padding:10px 20px;font-size:17px;font-weight:700;cursor:pointer}
+.b:disabled{opacity:.5;cursor:default}
+.ac{display:flex;flex-wrap:wrap;gap:18px;margin:18px 4px 8px}
+.mm-corpo>.c h2{font-size:26px;line-height:1.2;margin:0 0 8px;color:#0a2f7a;font-weight:800}.mm-corpo>.c p{margin:0 0 10px}
+.livro{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;padding:16px 4px;border-top:1px solid #a9b1b8}
+.livro b{display:block;font-size:21px;line-height:1.25;color:#0a2f7a}.livro small{font-size:16px;color:#2f3b55}.livro .ac{margin:0 4px}
+#recado{font-weight:700}#recado:empty{display:none}#recado.mal{color:#a3170e}
+.campos{display:grid;grid-template-columns:2fr 1fr;gap:14px;margin:12px 0 4px}.campos label,.acha label{font-weight:700}
+.campos select,.acha input{display:block;width:100%;min-height:52px;margin-top:6px;padding:8px 12px;font-size:18px}
+.acha{display:flex;gap:16px;align-items:flex-end;margin-top:16px}.acha label{flex:1;min-width:0}.acha .b{flex:none;margin-right:4px}
+#acertos button{display:block;width:100%;text-align:left;border:0;border-top:1px solid #a9b1b8;background:none;color:#14213d;font-size:17px;line-height:1.45;padding:12px 4px;cursor:pointer}#acertos b{color:#0f4fc4}
+#d{padding:clamp(12px,3vw,28px)}#d h2{font-size:23px;color:#0a2f7a;margin:0 0 4px}#ond{margin:0 0 12px;color:#4b5a78;font-weight:600}
+#folha{overflow:auto;-webkit-overflow-scrolling:touch;min-height:200px}.pg{position:relative;margin:auto}.pg canvas{display:block;background:#fff}.pg button{position:absolute;border:0;border-radius:8px;background:rgba(255,179,46,.28);cursor:pointer}
+.esb{border:0;border-radius:8px;padding:8px 14px;background:#ffd98f;color:#14213d;font-size:.85em;font-weight:700;cursor:pointer}
+#texto p{line-height:1.6;margin:0 0 14px;overflow-wrap:break-word}
+.fim{font-size:16px;padding:14px 18px;border-radius:10px;background:rgba(255,255,255,.88);margin-top:24px}
+@media(max-width:560px){.acha{flex-wrap:wrap}.acha label{flex-basis:100%}#d .ac{gap:16px 14px}#d .b{padding:10px 14px}}
+</style>
+</head><body>
+<header class="mm-topo"><div><a href="manual_ministro.html">Voltar ao manual</a><h1>Minhas Bíblias de estudo</h1><p>Genebra, Pentecostal e Pregador, guardadas só neste aparelho.</p></div></header>
+<div class="mm-corpo">
+<section class="c" id="estante"><h2>Suas Bíblias</h2><div id="lista"></div>
+<p id="ajuda">Toque no botão e escolha os arquivos PDF. Pode escolher os três juntos. É só uma vez em cada aparelho.</p>
+<div class="ac"><button class="b" type="button" id="pega">Escolher os arquivos</button></div><input type="file" id="arq" accept="application/pdf,.pdf" multiple hidden>
+<p id="recado" role="status"></p></section>
+<section class="c" id="painel" hidden><h2 id="qual"></h2>
+<div class="campos"><label>Livro<select id="sl"></select></label><label>Capítulo<select id="sc"></select></label></div>
+<form class="acha" id="fa"><label>Procurar palavra nesta Bíblia<input id="pal" type="search" autocomplete="off" enterkeyhint="search" placeholder="Ex.: perdão"></label><button class="b" id="ba">Procurar</button></form>
+<p id="conta" role="status"></p><div id="acertos"></div></section>
+<article id="d" tabindex="-1" hidden><h2 id="tit"></h2><p id="ond"></p>
+<div class="ac"><button class="b" type="button" data-n="-1">Voltar página</button><button class="b" type="button" data-n="1">Próxima página</button><button class="b s" type="button" id="menor" aria-label="Diminuir">A−</button><button class="b s" type="button" id="maior" aria-label="Aumentar">A+</button><button class="b s" type="button" id="modo"></button></div>
+<div class="ac" id="volta" hidden><button class="b" type="button">Voltar ao texto bíblico</button></div>
+<div id="folha"></div><div id="texto"></div>
+<div class="ac"><button class="b" type="button" data-n="-1">Voltar página</button><button class="b" type="button" data-n="1">Próxima página</button></div></article>
+<p class="fim">Estas Bíblias têm direitos autorais. Por isso o manual não traz o texto delas: ele abre os seus arquivos, que não saem do seu aparelho. Ninguém mais vê.</p>
+</div>
+<script src="minhas-biblias-indice.js?v=44"></script><script src="minhas-biblias.js?v=44"></script>
+</body></html>
