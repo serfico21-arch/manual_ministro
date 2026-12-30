@@ -269,6 +269,7 @@ html body>header #procura{flex:none;width:auto;min-width:0;padding:0 14px}@media
 /* início em poucos botões, e a página de cada assunto */
 html body .secoes.ferr{margin-top:26px;padding:28px 26px 32px}html body .secoes.ferr a:nth-child(n){grid-column:auto;padding:20px 20px 18px;font-size:1.08rem;line-height:1.35}html body .secoes.ferr b{font-size:1.45rem}
 html body .secoes.ferr a:nth-child(6){--c:#e8604c}
+html body nav.secoes.ferr a:first-child{grid-column:1/-1;--c:#27a9dc}html body nav.secoes.ferr a:nth-child(2){--c:#f2762e}html body nav.secoes.ferr a:nth-child(3){--c:#2f74ee}html body nav.secoes.ferr a:nth-child(4){--c:#1fbf5f}html body nav.secoes.ferr a:nth-child(5){--c:#f5b52a}html body nav.secoes.ferr a:nth-child(6){--c:#8b63f0}html body nav.secoes.ferr a:nth-child(7){--c:#e8604c}
 .fim{margin-top:30px;padding:18px 24px;border-radius:8px;background:#fffdf6;box-shadow:0 2px 5px rgba(60,36,6,.35)}.fim .bt{margin:4px}@media(min-width:961px){.capa .w{min-height:36vw}}
 .topo .w>p{margin-top:12px;font-size:1.12rem;font-weight:500}
 details.grupo{display:block;padding:0!important}details.grupo summary{list-style:none;cursor:pointer;padding:22px 26px 24px;border-radius:14px}details.grupo summary::-webkit-details-marker{display:none}
@@ -281,8 +282,8 @@ details.grupo .lista{padding:4px 26px 32px}.grupo.so{display:block}
 <header><div class="w"><a href="#">Manual do Ministro Sérgio Costa</a><button id="procura">Buscar</button><button id="menos" aria-label="Diminuir a letra">A−</button><button id="mais" aria-label="Aumentar a letra">A+</button></div><nav id="abas" aria-label="Ferramentas do pastor"></nav></header>
 <main id="tela"></main>
 <footer><div class="w"><p>Textos bíblicos: Bíblia Livre, <a href="https://creativecommons.org/licenses/by/3.0/br/">CC BY 3.0 BR</a>, com pequenas correções de digitação e sem os títulos dos salmos. Siga também o estatuto da sua igreja e o regimento da sua convenção.</p><p data-versao></p></div></footer>
-<script src="manual-dentro.js?v=47" data-v="47" data-d="30/12/2026"></script>
-<script src="agenda-base.js?v=47"></script>
+<script src="manual-dentro.js?v=48" data-v="48" data-d="30/12/2026"></script>
+<script src="agenda-base.js?v=48"></script>
 <script>
 // [nome, grupo, preparo[], passos[[título, texto]]]   "FALA:" = palavras do ministro
 const CERIMONIAS = [
@@ -1701,6 +1702,7 @@ if(!CELULAR)FERR.push([OBS,'Obsidian','Abre a cópia do manual que está neste c
 // cada ferramenta abre como aba, dentro desta página
 // Novidades: [data, título, frase, aonde leva, páginas novas do manual]. Pôr a mais nova em cima; o selo "Novo" some sozinho 30 dias depois
 const NOVIDADES=[
+['2026-12-30','Botão Ferramentas','Todas as ferramentas do pastor em um lugar só, logo no início.','#ferramentas'],
 ['2026-12-30','Início mais simples','O manual agora começa com poucos botões grandes. Toque em um e veja só aquele assunto.','#'],
 ['2026-12-30','App do Pregador','Um botão para abrir o aplicativo direto do manual.',APP],
 ['2026-12-30','Minhas Bíblias de estudo','Genebra, Pentecostal e Pregador: abra os seus arquivos dentro do manual.','minhas-biblias.html'],
@@ -1744,7 +1746,8 @@ const link=f=>{if(f===OBS||f===APP)return f;const [p,h]=f.split('#');return BASE
 let termo='';
 // Início: poucos botões grandes; cada um abre só o seu assunto (#pregar, #cerimonias/1). [endereço, nome, frase, ferramentas, grupos de páginas]
 // Ferramenta ou grupo novo tem de entrar em uma destas listas, senão só aparece na busca
-const SECOES=[['pregar','Preparar a pregação','Esboço, conselhos e App do Pregador.',['gerador-esboco.html','gerador-esboco.html#adaptar','conselhos.html',APP],[]],
+const SECOES=[['ferramentas','Ferramentas','Todas em um lugar só: esboço, Bíblias, agenda, oração e mais.',FERR.map(f=>f[0]),[]],
+['pregar','Preparar a pregação','Esboço, conselhos e App do Pregador.',['gerador-esboco.html','gerador-esboco.html#adaptar','conselhos.html',APP],[]],
 ['estudar','Bíblia e estudos','Bíblias, Atlas, personagens, plano de leitura e versículos por tema.',['biblia-explicada.html','minhas-biblias.html','estudos.html','estudos.html#livros','resumo-biblia.html','plano-leitura.html','curiosidades.html'],['Textos bíblicos','Doutrina']],
 ['cerimonias','Cerimônias e cultos','Batismo, Ceia, casamento, funeral, cultos e datas especiais.',[],['Ordenanças','Família','Consolo','Igreja','Ministério','Templo','Cultos','Datas especiais']],
 ['cartas','Cartas e documentos','Prontas para preencher e mandar em PDF.',[],['Documentos']],
@@ -1805,7 +1808,7 @@ async function instalar(){if(pedido){const p=pedido;pedido=null;p.prompt();await
  const dentroDeApp=/; wv\)|FBAN|FBAV|Instagram|WhatsApp/.test(navigator.userAgent);
  $('como').innerHTML=IOS?'<ol><li>Abra esta página no Safari.</li><li>Toque no botão Compartilhar.</li><li>Toque em "Adicionar à Tela de Início".</li></ol>':'<ol>'+(dentroDeApp?'<li>Abra esta página no Chrome.</li>':'')+'<li>Toque nos três pontinhos, no alto do Chrome.</li><li>Toque em "Instalar app" ou "Adicionar à tela inicial".</li><li>Confirme em "Instalar".</li></ol>'}
 function inicio(){
- $('tela').innerHTML='<section class="capa"><div class="w"><div class="texto"><h1>Manual do Ministro Sérgio Costa</h1><form class="busca" id="fb" role="search"><label for="q">Buscar no manual</label><div><input type="search" id="q" placeholder="Ex.: atlas, Davi, dízimo" autocomplete="off" enterkeyhint="search"><button class="bt">Buscar</button></div><button class="bt fecha" type="button" id="fecha">Fechar a busca</button></form></div></div></section><div class="w"><div id="achados"></div><div id="hoje"></div><nav class="ferr secoes" aria-label="Assuntos do manual"><div>'+SECOES.map(s=>'<a href="#'+s[0]+'"><b>'+s[1]+(s[0]==='novidades'&&NOVIDADES.length?SELO:'')+'</b>'+s[2]+'</a>').join('')+'</div></nav>'+(podeInst()?'<div class="fim"><button class="bt" id="inst">Instalar no celular</button><div id="como" role="status"></div></div>':'')+'</div>';
+ $('tela').innerHTML='<section class="capa"><div class="w"><div class="texto"><h1>Manual do Ministro Sérgio Costa</h1><form class="busca" id="fb" role="search"><label for="q">Buscar no manual</label><div><input type="search" id="q" placeholder="Ex.: atlas, Davi, dízimo" autocomplete="off" enterkeyhint="search"><button class="bt">Buscar</button></div><button class="bt fecha" type="button" id="fecha">Fechar a busca</button></form></div></div></section><div class="w"><div id="achados"></div><div id="hoje"></div><nav class="ferr secoes" aria-label="Assuntos do manual"><div>'+SECOES.map(s=>'<a href="#'+s[0]+'"><b>'+s[1]+(s[0]==='novidades'&&NOVIDADES.length?SELO:selo('#'+s[0]))+'</b>'+s[2]+'</a>').join('')+'</div></nav>'+(podeInst()?'<div class="fim"><button class="bt" id="inst">Instalar no celular</button><div id="como" role="status"></div></div>':'')+'</div>';
  if(!BASE&&window.MMAgenda)MMAgenda.faixa($('hoje'),link('agenda.html'));
  if($('inst'))$('inst').onclick=instalar;
  $('q').value=termo;$('q').onfocus=carregaEstudos;$('q').oninput=e=>{termo=e.target.value;cresce.clear();achar()};
